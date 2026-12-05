@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>花蓮靈糧堂週報｜1110期</title>
+<style>
+:root{
+  --fs:17px;
+  --c-primary:#6F9CC6;--c-primary-light:#DEE2E9;
+  --c-gold:#8EA2BE;--c-gold-light:#DEE2E9;
+  --c-text:#2C2C2A;--c-muted:#8EA2BE;
+  --c-border:#A4C4D8;--c-bg:#F4F7FA;--c-white:#FFFFFF;
+  --r:12px;--r-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;font-size:var(--fs);background:var(--c-bg);color:var(--c-text);line-height:1.8;-webkit-text-size-adjust:100%;}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:100;background:#6F9CC6;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px;}
+.topbar-left{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.topbar-label{color:#FFFFFF;font-size:12px;font-weight:700;}
+.tb-btn{background:rgba(255,255,255,.2);border:none;color:#FFFFFF;border-radius:6px;padding:5px 11px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;transition:background .15s;white-space:nowrap;}
+.tb-btn.active{background:rgba(255,255,255,.45);font-weight:700;}
+.tb-btn:active{background:rgba(255,255,255,.6);}
+.topbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+/* header */
+.header{background:var(--c-primary);color:#FFFFFF;padding:20px 18px 18px;text-align:center;}
+.header-name{font-size:1.2em;font-weight:700;letter-spacing:.05em;color:#FFFFFF;}
+.header-issue{font-size:1em;color:#FFFFFF;margin-top:4px;}
+/* goal */
+.goal{background:var(--c-gold-light);border-left:4px solid var(--c-gold);padding:14px 16px;text-align:center;}
+.goal .g-label{font-size:1em;font-weight:700;color:#2C2C2A;margin-bottom:4px;text-align:center;}
+.goal .g-main{font-size:1em;font-weight:700;color:#2C2C2A;margin-bottom:4px;text-align:center;}
+.goal ol{list-style:none;padding:0;}
+.goal li{font-size:1em;color:#2C2C2A;margin-bottom:3px;font-weight:400;text-align:center;}
+/* vision */
+.vision{background:#fff;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);padding:12px 16px;text-align:center;}
+.vision .v-label{font-size:1em;font-weight:700;color:#2C2C2A;display:block;margin-bottom:4px;text-align:center;}
+.vision .v-main{font-size:1em;font-weight:700;color:#2C2C2A;line-height:1.6;text-align:center;}
+.vision .v-sub{font-size:1em;color:#2C2C2A;line-height:1.75;text-align:center;}
+/* section */
+.section{margin:10px 10px 0;background:var(--c-white);border-radius:var(--r);overflow:hidden;border:1px solid var(--c-border);}
+/* accordion */
+.acc-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;gap:10px;}
+.acc-hd:active{background:var(--c-bg);}
+.acc-title{font-weight:700;font-size:1.2em;color:#2C2C2A;flex:1;text-align:center;}
+.acc-chev{width:18px;height:18px;border-right:2.5px solid #A4C4D8;border-bottom:2.5px solid #A4C4D8;transform:rotate(45deg);margin-top:-4px;transition:transform .2s;flex-shrink:0;}
+.acc-hd.open .acc-chev{transform:rotate(-135deg);margin-top:4px;}
+.acc-body{display:none;padding:0 15px 15px;border-top:1px solid var(--c-border);}
+.acc-body.open{display:block;}
+/* paragraph text */
+p,li{text-align:justify;}
+/* tables base */
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:1em;table-layout:fixed;}
+th{background:var(--c-primary-light);color:#2C2C2A;padding:8px 6px;font-weight:700;border:1px solid var(--c-border);text-align:center;vertical-align:middle;}
+td{padding:8px 6px;border:1px solid var(--c-border);vertical-align:middle;line-height:1.6;text-align:center;color:#2C2C2A;}
+tr:nth-child(even) td{background:#EEF2F6;}
+.td-left{text-align:left !important;}
+/* sub heading */
+.sub-hd{font-size:1em;font-weight:700;color:#2C2C2A;letter-spacing:.04em;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--c-border);}
+.sub-hd:first-child{margin-top:12px;}
+/* sermon card */
+.sermon-card{background:var(--c-primary-light);border-radius:var(--r-sm);padding:14px;margin-top:12px;}
+.sermon-card .speaker{font-size:1em;color:#2C2C2A;margin-bottom:4px;}
+.sermon-card .title{font-size:1.2em;font-weight:700;color:#2C2C2A;}
+.sermon-card .ref{font-size:1em;color:#2C2C2A;margin-top:4px;}
+/* prayer */
+.prayer-cat{margin-top:14px;}
+.prayer-cat h3{font-size:1em;font-weight:700;color:#2C2C2A;letter-spacing:.04em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--c-border);}
+.prayer-item{padding:10px 0;border-bottom:1px dashed var(--c-border);font-size:1em;line-height:1.75;color:#2C2C2A;}
+.prayer-item:last-child{border-bottom:none;}
+/* offering */
+.offering-total{margin-top:8px;background:var(--c-primary-light);border-radius:var(--r-sm);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1em;}
+.offering-total .ol{color:#2C2C2A;font-weight:700;}
+.offering-total .ov{color:#2C2C2A;font-size:1.2em;font-weight:700;}
+/* devotional */
+.devot{margin-top:12px;font-size:1em;line-height:1.85;color:#2C2C2A;}
+.devot .book-title{display:block;text-align:center;font-weight:700;color:#2C2C2A;margin-bottom:10px;}
+.devot .sc{font-style:italic;color:#2C2C2A;font-weight:700;display:block;margin-bottom:10px;text-align:justify;}
+.devot p{margin-bottom:.85em;color:#2C2C2A;}
+.devot .author{text-align:right;color:#2C2C2A;font-size:1em;margin-top:4px;}
+/* discussion */
+.disc-wrap{margin-top:10px;}
+.disc-q{padding:4px 0 8px 1em;border-bottom:1px dashed var(--c-border);color:#2C2C2A;}
+.disc-q:last-of-type{border-bottom:none;}
+/* link */
+a{color:#2C2C2A;text-decoration:underline;}
+</style>
+</head>
+<body>
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-label">字級</span>
+    <button class="tb-btn" id="fS" onclick="setFont(14)">小</button>
+    <button class="tb-btn active" id="fM" onclick="setFont(17)">中</button>
+    <button class="tb-btn" id="fL" onclick="setFont(20)">大</button>
+    <button class="tb-btn" id="fXL" onclick="setFont(23)">特大</button>
+  </div>
+  <div class="topbar-right">
+    <button class="tb-btn" onclick="collapseAll()">收合</button>
+    <button class="tb-btn" onclick="expandAll()">展開</button>
+  </div>
+</div>
+<!-- Header -->
+<div class="header">
+  <div class="header-name">基督教會花蓮靈糧堂</div>
+  <div class="header-issue">主後 2026 年 11 月 29 日　第 1110 期週報</div>
+</div>
+<!-- 教會異象（固定） -->
+<div class="vision">
+  <p class="v-label">【教會異象】</p>
+  <p class="v-main">倚靠聖靈的大能和引導</p>
+  <p class="v-main">創建在四方面榮耀神的健康教會</p>
+  <p class="v-sub">盡力促進基督身體的合一</p>
+  <p class="v-sub">生活中竭力遵行聖經教訓</p>
+  <p class="v-sub">禱告敬拜恩膏化與國度化</p>
+  <p class="v-sub">不斷拓展本地與海外宣教</p>
+</div>
+<!-- 年度目標（固定） -->
+<div class="goal">
+  <p class="g-label">【年度目標】</p>
+  <p class="g-main">活出神兒女的尊榮</p>
+  <ol>
+    <li>擺對關係：修復與神和與神家人的關係</li>
+    <li>活出身分：在生活各層面中遵行神的話</li>
+    <li>得地為業：透過傳福音作見證領人歸主</li>
+  </ol>
+</div>
+<!-- ① 守望禱告 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">守望禱告</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div class="prayer-cat">
+      <h3>守望以色列</h3>
+      <div class="prayer-item"><p>為猶宣禱告：對許多猶太人來說，"相信耶穌"似乎是不可碰觸的禁忌，耶穌長久以來被誤解、被扭曲、被外邦化、被遠遠地推離自己的猶太同胞；祈求聖靈帶領全球猶太人除去心中的帕子，開始思考耶穌是誰？讓他們知道"相信耶穌無須放棄自己的猶太身分"！</p></div>
+      <div class="prayer-item"><p>為猶太人歸主禱告：對於某些出身極端正統猶太教派家庭的小孩，由於以宗教之名、遭受高度控制和情感壓抑，"上帝"是一段受創的記憶，甚至因此離家出走成為「走出宗教者」，願聖靈藉著福音使他們的心靈得著醫治，被耶穌的愛所充滿，回到父神的家！</p></div>
+    </div>
+    <div class="prayer-cat">
+      <h3>普世代求</h3>
+      <div class="prayer-item"><p>為海地禱告：當前最嚴重的危機是失控黑幫暴力與全面崩潰的治安，基督徒成為武裝幫派殘害與襲擊的直接受害者，避難所設在教會的難民營、祈禱中心被當成攻擊目標，曾發生過多起駭人聽聞的教堂遭襲、神職人員被殺害或綁架的慘劇，願聖靈工作保護！</p></div>
+      <div class="prayer-item"><p>為巴基斯坦穆宣禱告：求主在嚴峻的宗教與社會環境中，保護當地的宣教士與秘密信徒，賜他們剛強壯膽的心與屬天的智慧，願聖靈動工，透過異夢、異象與基督徒無私的愛，軟化剛硬的心田，帶領渴慕真理的穆斯林遇見耶穌，求主在巴基斯坦興起復興的火。</p></div>
+    </div>
+    <div class="prayer-cat">
+      <h3>本地守望</h3>
+      <div class="prayer-item"><p>為台灣的罪守望：我們為台灣百姓向祢作認同性的認罪，求祢赦免我們拜偶像、貪戀物質虛榮、沉迷淫亂色情、違背婚姻盟約，以及墮胎情殺等流無辜人血的罪，求主潔淨這地，喚醒人心，使我們離棄罪惡，單單敬畏歸向主，重新走在父神公義聖潔的道路上。</p></div>
+      <div class="prayer-item"><p>為國安風險禱告：為兩岸緊繃衝擊台灣國際活動空間與軍事壓力，執政者欲借外力為安全防護網卻付出極大經濟與科技資源而無果效，內部又為權位利益而爭鬥不已，宛如南國猶大末期的景象，求神甦醒台灣教會與社會進入悔改，也引導朝野有智慧和遠見共謀台灣的安全未來。</p></div>
+    </div>
+    <div class="prayer-cat">
+      <h3>教會代禱</h3>
+      <div class="prayer-item"><p>為教會義賣與宣教訓練中心建置禱告：求主賜福教會常態義賣事工，藉此凝聚全體愛心，與宣教工人訓練中心建置同行。求主紀念巴拿巴小組的籌備辛勞，及預備與奉獻物資的兄姐們的擺上，保守 12/6 展開的義賣及 12/27 親子互動攤位順利進行，使每次付出都成為宣教禾場的祝福。</p></div>
+      <div class="prayer-item"><p>為新秀的植堂事工禱告：求主在 12 月愛的季節，使我們更深經歷主愛，渴慕主道、委身主日與小組，建立火熱禱告祭壇。願主賜福 12/19 福音茶會及 12/24 報佳音，恩膏我們勇敢傳福音，得人如魚，讓主愛傳遍新秀！</p></div>
+    </div>
+  </div>
+</div>
+<!-- ② 主日信息：單一講員版本 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">主日信息</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div class="sermon-card">
+      <div class="speaker">講員：陽振君 牧師</div>
+      <div class="title">警報解除之後</div>
+      <div class="ref">經文：歷代志上 5:18-26</div>
+    </div>
+    <p class="sub-hd">信息要點</p>
+    <ol style="padding-left:1.5em;line-height:2.1;">
+      <li>在陣上呼求</li>
+      <li>住進那地</li>
+      <li>心先被擄</li>
+      <li>肯被懇求的神</li>
+    </ol>
+    <p class="sub-hd">小組討論</p>
+    <div class="disc-wrap">
+      <p class="disc-q">1. 代上 5:20 說，他們「在陣上呼求神，倚賴神」。呼求是把需要說出來，倚賴是把決定權交給神。回想你最近一次迫切禱告的事，你是在求神成全你的計畫，還是把計畫交在祂手裡？</p>
+      <p class="disc-q">2. 河東支派沒有說不要神，只是在神旁邊多放了別的倚靠。今天取代神的，常常是業績、成績、存款，或別人的肯定。在你目前的工作或生活中，什麼最容易悄悄坐上神的位子？</p>
+    </div>
+    <p class="sub-hd">行動方案</p>
+    <ol style="padding-left:1.5em;margin-top:6px;">
+      <li>這週每天選一個固定、安靜的時間，用三分鐘來到神面前：為一件恩典感謝，把一件擔心交託，再選一件事照神的心意去做。你打算把這三分鐘放在一天中的哪個時段？</li>
+      <li>河東支派是一起漂走的，信仰也需要一起守。不要等到下一次警報響，才想到要一起禱告。這週，你想邀請誰和你一起，固定為哪一件事禱告？</li>
+    </ol>
+  </div>
+</div>
+<!-- ③ 奉獻報告 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">奉獻報告</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p style="color:#2C2C2A;margin-top:10px;">含支票、11/20～11/27銀行轉帳</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:35%;"><col style="width:20%;"><col style="width:30%;"></colgroup>
+      <tbody>
+        <tr><td>十一奉獻</td><td style="text-align:right;">14,400</td><td>建堂奉獻</td><td style="text-align:right;">2,155</td></tr>
+        <tr><td>主日奉獻</td><td style="text-align:right;">6,460</td><td>植堂奉獻</td><td style="text-align:right;">5,000</td></tr>
+        <tr><td>其他奉獻</td><td style="text-align:right;">12,000</td><td>慈惠奉獻</td><td style="text-align:right;"></td></tr>
+        <tr><td>代轉奉獻</td><td style="text-align:right;"></td><td>感恩奉獻</td><td style="text-align:right;">400</td></tr>
+        <tr><td>宣教奉獻</td><td style="text-align:right;"></td><td>宣教奉獻－緬甸</td><td style="text-align:right;"></td></tr>
+      </tbody>
+    </table>
+    <div class="offering-total">
+      <span class="ol">主日奉獻總計</span>
+      <span class="ov">NT$ 40,415</span>
+    </div>
+    <p class="sub-hd">奉獻袋上的說明</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:85%;"></colgroup>
+      <tbody>
+        <tr><td style="font-weight:700;">十一奉獻</td><td class="td-left">收入的十分之一，用於教會經常費支出</td></tr>
+        <tr><td style="font-weight:700;">宣教奉獻</td><td class="td-left">對宣教的支持（包含福音隊、崇拜點設立、對其他福音機構或分堂的支持等）</td></tr>
+        <tr><td style="font-weight:700;">植堂奉獻</td><td class="td-left">為教會將來設立分堂的所有費用</td></tr>
+        <tr><td style="font-weight:700;">建堂奉獻</td><td class="td-left">為教會將來購地並建築物等費用</td></tr>
+        <tr><td style="font-weight:700;">慈惠奉獻</td><td class="td-left">針對教會的一些慈惠行動（關懷會友的急難救助）</td></tr>
+        <tr><td style="font-weight:700;">感恩奉獻</td><td class="td-left">對神的感恩，用於教會經常費支出</td></tr>
+        <tr><td style="font-weight:700;">學生事工</td><td class="td-left">針對學生事工</td></tr>
+        <tr><td style="font-weight:700;">兒童事工</td><td class="td-left">針對兒童事工</td></tr>
+        <tr><td style="font-weight:700;">其他奉獻</td><td class="td-left">不在以上所列的項目裡（項目：可加以說明是為何項目奉獻）</td></tr>
+        <tr><td style="font-weight:700;">代轉奉獻</td><td class="td-left">對人的代轉奉獻教會不開立奉獻收據。對機構奉獻，會把奉獻轉給該機構，由該機構開立收據給奉獻者</td></tr>
+      </tbody>
+    </table>
+    <p class="sub-hd">網路銀行／ATM 轉帳奉獻提醒</p>
+    <p style="margin-top:6px;">匯款或轉帳後，請點以下按鈕填寫奉獻回報表，以便核對資料及寄發年度奉獻收據。</p>
+    <div style="text-align:center;margin:12px 0 4px;">
+      <a href="https://liff.line.me/2007843015-NEr42O8P" target="_blank"
+         style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">填寫奉獻回報表</a>
+    </div>
+    <table style="table-layout:fixed;margin-top:8px;">
+      <colgroup><col style="width:15%;"><col style="width:85%;"></colgroup>
+      <tbody>
+        <tr><td style="color:#2C2C2A;">戶名</td><td class="td-left">社團法人花蓮縣基督教會花蓮靈糧堂宣教協會</td></tr>
+        <tr><td style="color:#2C2C2A;">統一編號</td><td class="td-left">87525741</td></tr>
+        <tr><td style="color:#2C2C2A;">銀行</td><td class="td-left">玉山銀行（808）－花蓮分行</td></tr>
+        <tr><td style="color:#2C2C2A;">帳號</td><td class="td-left">1023-940-031122</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- ④ 線上奉獻（固定） -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">線上奉獻</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div style="text-align:center;margin:16px 0 8px;">
+      <a href="https://liff.line.me/2007843015-fXuocgGs" target="_blank"
+         style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">點我進行線上奉獻</a>
+    </div>
+    <table style="table-layout:fixed;margin-top:12px;">
+      <colgroup><col style="width:15%;"><col style="width:85%;"></colgroup>
+      <tbody>
+        <tr><td style="color:#2C2C2A;">登入</td><td class="td-left">Google 或 LINE</td></tr>
+        <tr><td style="color:#2C2C2A;">支付</td><td class="td-left">信用卡、ATM、Google Pay、Apple Pay</td></tr>
+        <tr><td style="color:#2C2C2A;">說明</td><td class="td-left">線上支付產生的金流手續費由教會吸收</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;color:#2C2C2A;">代轉奉獻請勿使用線上奉獻。請使用現金奉獻袋或轉入教會玉山銀行帳戶，以確保款項全額轉交。</p>
+  </div>
+</div>
+<!-- ⑤ 事工消息 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">事工消息</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p class="sub-hd">1. 【幸福聖誕城《浪子回頭》招募演員與幕後同工】</p>
+    <p style="margin-top:6px;">今年幸福聖誕城以「浪子回頭」為主題，推出約 20 分鐘、共四幕的沉浸式聖經戲劇，傳遞「無論走得多遠，天父一直在等你回家」的愛。戲劇招募兩種同工：喜歡表演、樂於和觀眾互動的戲劇演員，還有協助排練與化妝造型的幕後同工。邀請弟兄姐妹勇敢踏出一步，和眾教會同心配搭！排練時間、演出日期及報名方式等詳細資訊，請在教會官方 LINE@留言詢問。</p>
+    <div style="text-align:center;margin:12px 0;">
+      <img src="images/2026-浪子回頭招募.jpg" style="width:100%;border-radius:8px;" alt="幸福聖誕城《浪子回頭》招募演員與幕後同工">
+    </div>
+    <p class="sub-hd">2. 【宣教工人訓練中心建地・感恩禮拜】</p>
+    <p style="margin-top:6px;">11/29（日）下午 2:00 開始，聚會約 30–40 分鐘。邀請弟兄姐妹自由參與、自行前往，一同數算主恩、獻上感恩，並為土地後續規劃與異象開展同心守望禱告！</p>
+    <div style="text-align:center;margin:12px 0;">
+      <img src="images/2026-工人訓練中心感恩禮拜.jpg" style="width:100%;border-radius:8px;" alt="宣教工人訓練中心建地・感恩禮拜">
+    </div>
+    <p class="sub-hd">3. 【讓家偉大｜教會義賣品募集】</p>
+    <p style="margin-top:6px;">為宣教工人訓練中心建置事工，義賣轉為常態推展。首次主責為巴拿巴小組，12/6（日）主日後於會議室、主日學走道及圖書館開賣；12/27（日）愛宴後加設親子互動攤位。11 月起主日後開始募集物資，相關事項請洽詢惠珍小組長。</p>
+    <div style="text-align:center;margin:12px 0;">
+      <img src="images/2026-讓家偉大義賣.jpg" style="width:100%;border-radius:8px;" alt="讓家偉大｜教會義賣品募集">
+    </div>
+    <p class="sub-hd">4. 【招募兒主老師】</p>
+    <p style="margin-top:6px;">今天請兒主所有孩子都進副堂，家瑜老師帶大家藝術創作-黏土作畫。</p>
+    <p class="sub-hd">5. 新秀【聖經速讀獎勵】</p>
+    <p style="margin-top:6px;">凡 9/1～12/13 完成每日速讀進度的兄姊，請於 12/16（三）前回覆慧祺傳道（原 12/21 截止），並改於 12/20（日）主日領取精美小禮物，一起天天親近神，在真理中扎根！</p>
+    <p class="sub-hd">6. 新秀【聖誕福音茶會 Vs 聖誕報佳音】</p>
+    <p style="margin-top:6px;">12/19（六）晚間舉辦聖誕福音茶會，邀請親友一同聆聽「為愛而降」的好消息；12/24（四）晚間前往加灣、三棧、秀林、富世、崇德報佳音，以詩歌將主愛與祝福暖進部落與社區，福音傳遍新秀！</p>
+    <p class="sub-hd">7. 本堂【靈糧午餐】</p>
+    <p style="margin-top:6px;">需要訂購靈糧午餐的弟兄姐妹，請點以下按鈕加入 LINE 群組訂餐，訂餐截止日為每週五晚上九點前。</p>
+    <div style="text-align:center;margin:12px 0 4px;">
+      <a href="https://line.me/ti/g/n-BP4caNxM" target="_blank"
+         style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">花蓮鳳姐美食 LINE 群組</a>
+    </div>
+  </div>
+</div>
+<!-- ⑥ 靈修進度 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">靈修進度</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:25%;"><col style="width:60%;"></colgroup>
+      <thead>
+        <tr><th>日期</th><th>靈修進度</th><th>速讀進度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>11/29</td><td class="td-left">歷代志上 3:1-24</td><td class="td-left">何西阿書 7-11</td></tr>
+        <tr><td>11/30</td><td class="td-left">歷代志上 4:1-43</td><td class="td-left">何西阿書 12-14、約珥書 1-2</td></tr>
+        <tr><td>12/01</td><td class="td-left">歷代志上 5:1-26</td><td class="td-left">約珥書 3、阿摩司書 1-4</td></tr>
+        <tr><td>12/02</td><td class="td-left">歷代志上 6:1-48</td><td class="td-left">阿摩司書 5-9</td></tr>
+        <tr><td>12/03</td><td class="td-left">歷代志上 6:49-81</td><td class="td-left">俄巴底亞書、約拿書</td></tr>
+        <tr><td>12/04</td><td class="td-left">歷代志上 7:1-40</td><td class="td-left">彌迦書 1-5</td></tr>
+        <tr><td>12/05</td><td class="td-left">歷代志上 8:1-40</td><td class="td-left">彌迦書 6-7、那鴻書</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- ⑦ 靈修小品 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">靈修小品</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div class="devot">
+      <span class="book-title">《荒漠甘泉》</span>
+      <p style="text-align:center;font-weight:700;margin-bottom:10px;">暴風中的音樂</p>
+      <span class="sc">凡管教的事……不覺得快樂……後來卻……。（來十二 11）</span>
+      <p>相傳有位德國男爵，住在萊因河畔的宮堡裡，他在樓塔之間，搭上了若干金屬線，希望這些線，因風吹拂而自然發音，成爲一種類似「伊奧良」式之弦琴。但威風在宮堡之間吹過，那些金屬線沒有産生音樂。</p>
+      <p>某晚，起了暴風，宮堡和附近山地都遭襲擊，男爵走到門口去觀看暴風帶來的恐怖景象，而空中正彌漫著「伊奧良」琴的弦音，蓋過了粗暴的風聲，它需要暴風來奏出音樂。</p>
+      <p>我們知道有許多人，他們在平安順利的時候，從來不會奏出優美的人生音樂來的；但是一遭遇了狂風暴雨，就奏出悠揚絕倫的音樂來了──這音樂精美得會叫我們驚奇！</p>
+      <p>如果你用正當的方法去對付現在的困難，上帝必使你「後來」所結的果子比先前更豐更美。──選</p>
+    </div>
+  </div>
+</div>
+<!-- ⑧ 聚會資訊 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">聚會資訊</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p class="sub-hd">聚會時間</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:85%;"></colgroup>
+      <thead>
+        <tr><th>聚會內容</th><th>聚會時間（本堂與新秀福音中心同步）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>主日崇拜</td><td class="td-left">週日早上 10:30（會前禱告 10:15）</td></tr>
+        <tr><td>兒童主日</td><td class="td-left">週日早上 10:30</td></tr>
+        <tr><td>裝備訓練</td><td class="td-left">週六上午</td></tr>
+        <tr><td>宣教禱告會</td><td class="td-left">12/08（二）晚上 7:30–9:00</td></tr>
+        <tr><td>同工月會</td><td class="td-left">12/20（日）下午 2:00 起</td></tr>
+      </tbody>
+    </table>
+    <p class="sub-hd">主日講員</p>
+    <table style="table-layout:fixed;">
+      <thead>
+        <tr><th style="width:15%;">地點／日期</th><th style="width:21.25%;">12/6</th><th style="width:21.25%;">12/13</th><th style="width:21.25%;">12/20</th><th style="width:21.25%;">12/27</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>本堂</td><td>蔡俊杰 牧師</td><td>林大偉 牧師</td><td>蔡俊杰 牧師</td><td>感恩主日</td></tr>
+        <tr><td>新秀</td><td>鍾慧祺 傳道</td><td>直播</td><td>直播</td><td>至本堂聯合聚會</td></tr>
+      </tbody>
+    </table>
+    <p class="sub-hd">服事人員</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:21.25%;"><col style="width:21.25%;"><col style="width:21.25%;"><col style="width:21.25%;"></colgroup>
+      <thead>
+        <tr><th rowspan="2">服事人員</th><th colspan="2">本堂</th><th colspan="2">新秀</th></tr>
+        <tr><th>11/29</th><th>12/6</th><th>11/29</th><th>12/6</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>招待</td><td>豐盛小組</td><td>愛家&amp;A+小組</td><td>郭秀蘭、江韶雲</td><td>李芝吟、金阿紅</td></tr>
+        <tr><td>攝影直播</td><td>黎雅文</td><td>林感恩</td><td></td><td></td></tr>
+        <tr><td>音控</td><td>鄧文豪</td><td>鄧文豪（蔣仕軒）</td><td>溫聖民</td><td>林志祥（葉聖榮）</td></tr>
+        <tr><td>字幕</td><td>陳曉琪</td><td>王姿云</td><td>王馨怡</td><td>謝雅玲</td></tr>
+        <tr><td>敬拜主領</td><td>劉瑞華</td><td>陽振君</td><td>鍾慧祺</td><td>申秀雯</td></tr>
+        <tr><td>敬拜歌手</td><td>曹金花、胡浩偉</td><td>陳勇誠、李忠祥</td><td>申秀雯、謝雅玲</td><td>申婷婷</td></tr>
+        <tr><td>司琴</td><td>趙郡頡</td><td>黃欣慈</td><td></td><td>曾麒恩</td></tr>
+        <tr><td>司鼓／吉他</td><td>曾麒恩</td><td>林庭軒</td><td>鍾慧祺</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="sub-hd">上週聚會報告</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:42.5%;"><col style="width:42.5%;"></colgroup>
+      <thead>
+        <tr><th>聚會／地點</th><th>本堂</th><th>新秀</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>主日崇拜</td><td>97 人</td><td>40 人</td></tr>
+        <tr><td>兒童主日</td><td>12 人</td><td>13 人</td></tr>
+        <tr><td>視訊崇拜</td><td></td><td></td></tr>
+        <tr><td>成人小組</td><td>7 組 58 人</td><td></td></tr>
+        <tr><td>學生小組</td><td>6 人</td><td>2 人</td></tr>
+        <tr><td>禱告會</td><td></td><td></td></tr>
+        <tr><td>裝備課程</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="sub-hd">本堂小組聚會資訊</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:28.3333%;"><col style="width:28.3333%;"><col style="width:28.3333%;"></colgroup>
+      <thead><tr><th>小組</th><th>時間</th><th>小組</th><th>時間</th></tr></thead>
+      <tbody>
+        <tr><td>愛家</td><td>每週三 19:30</td><td>水源畢士大</td><td>每週三 19:30</td></tr>
+        <tr><td>嗎哪</td><td>每週三 19:00</td><td>巴拿巴</td><td>每週四 09:30</td></tr>
+        <tr><td>以琳</td><td>每週三 19:00</td><td>豐盛</td><td>每週五 19:30</td></tr>
+        <tr><td>A+</td><td>每週五 20:00</td><td>得力</td><td>每週四 19:30</td></tr>
+        <tr><td>盼望</td><td>每週五 20:00</td><td>社青</td><td>隔週三 19:00</td></tr>
+        <tr><td>標竿親子</td><td>一、三週週五 19:30</td><td>學生</td><td>每週六 17:00</td></tr>
+      </tbody>
+    </table>
+    <p class="sub-hd">新秀小組聚會資訊</p>
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:28.3333%;"><col style="width:28.3333%;"><col style="width:28.3333%;"></colgroup>
+      <thead><tr><th>小組</th><th>時間</th><th>小組</th><th>時間</th></tr></thead>
+      <tbody>
+        <tr><td>約書亞</td><td>每週三 19:30</td><td>學生</td><td>每週六 17:30</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- ⑨ 教會立場（固定） -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">教會立場</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <table style="table-layout:fixed;margin-top:12px;">
+      <colgroup><col style="width:15%;"><col style="width:85%;"></colgroup>
+      <tbody>
+        <tr><td style="font-weight:700;vertical-align:middle;text-align:center;">政治</td><td class="td-left" style="text-align:justify;">我們要常常為國家及政治領袖禱告（提摩太前書 2:1~2），也尊重每個人的政治立場；但請不要在教會及小組中，從事政治活動或發表個人立場言論，避免引發不必要的衝突或對立。</td></tr>
+        <tr><td style="font-weight:700;vertical-align:middle;text-align:center;">奉獻</td><td class="td-left" style="text-align:justify;">這是每位基督徒蒙福的途徑及應盡的責任（瑪拉基書 3:10）；但若還不是基督徒，可以不奉獻；我們竭誠歡迎您早日成為主的兒女，在奉獻中蒙福。</td></tr>
+        <tr><td style="font-weight:700;vertical-align:middle;text-align:center;">推銷</td><td class="td-left" style="text-align:justify;">我們相信基金、保險、理財、直銷等行業是神聖，也相信從事這些行業人員對社會人群的貢獻，他們可以在初入教會及小組時，簡單介紹自己的職業，但不宜主動或強力向組員推銷，若兄姐有需要，再自願性的向他們詢問或購買。</td></tr>
+        <tr><td style="font-weight:700;vertical-align:middle;text-align:center;">借貸</td><td class="td-left" style="text-align:justify;">我們鼓勵會友見到其他弟兄姐妹在衣食上短缺時，甘心樂意資助；會友間若有借貸或其他金錢來往時，請讓直屬小組長和牧師知道，以做遮蓋。</td></tr>
+        <tr><td style="font-weight:700;vertical-align:middle;text-align:center;">互助會</td><td class="td-left" style="text-align:justify;">若有會友起會或跟會，純屬個人行為，請勿在教會及小組中主動邀人加入互助會。</td></tr>
+        <tr><td style="font-weight:700;vertical-align:middle;text-align:center;">禮儀</td><td class="td-left" style="text-align:justify;">教會主理的各項禮儀（婚禮、喪禮、新居落成、開工、各型式的家庭禮拜等等）均為理所當然的服事，不個別接受任何謝禮；但若受服事者要致謝，可以支持教會宣教奉獻一項。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- ⑩ 堂點資訊（固定） -->
+<div class="section" style="margin-bottom:10px;">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">堂點資訊</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <table style="table-layout:fixed;">
+      <colgroup><col style="width:15%;"><col style="width:42.5%;"><col style="width:42.5%;"></colgroup>
+      <thead><tr><th>堂點</th><th>本堂</th><th>新秀</th></tr></thead>
+      <tbody>
+        <tr><td>主責牧者</td><td>蔡俊杰 牧師</td><td>鍾慧祺 傳道</td></tr>
+        <tr><td>手機</td><td>0958-744-744</td><td>0917-993-807</td></tr>
+        <tr><td>地址</td><td>花蓮市中美路 148 號 4 樓</td><td>花蓮縣新城鄉中山路 6-6 號</td></tr>
+        <tr><td>電話</td><td>03-8234640</td><td>03-8610071</td></tr>
+        <tr><td>傳真</td><td>03-8234641</td><td></td></tr>
+        <tr><td>電郵</td><td>hlllc@hualienllc.org</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+function toggle(hd){
+  hd.classList.toggle('open');
+  hd.nextElementSibling.classList.toggle('open');
+}
+function expandAll(){
+  document.querySelectorAll('.acc-hd').forEach(h=>{
+    h.classList.add('open');
+    h.nextElementSibling.classList.add('open');
+  });
+}
+function collapseAll(){
+  document.querySelectorAll('.acc-hd').forEach(h=>{
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+}
+const fontMap={fS:14,fM:17,fL:20,fXL:23};
+function setFont(sz){
+  document.documentElement.style.setProperty('--fs',sz+'px');
+  Object.entries(fontMap).forEach(([id,s])=>{
+    document.getElementById(id).classList.toggle('active',s===sz);
+  });
+}
+</script>
+</body>
+</html>
