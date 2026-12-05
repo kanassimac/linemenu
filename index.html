@@ -85,6 +85,38 @@ tr:nth-child(even) td{background:#EEF2F6;}
 .disc-q:last-of-type{border-bottom:none;}
 /* link */
 a{color:#2C2C2A;text-decoration:underline;}
+/* building project（籌建消息） */
+.bp-hero{margin-top:12px;background:linear-gradient(135deg,#46739F 0%,#6F9CC6 65%,#94B8D8 100%);border-radius:var(--r-sm);padding:18px 16px 16px;color:#FFFFFF;text-align:center;}
+.bp-hero p{text-align:center;color:#FFFFFF;}
+.bp-hero .bp-kicker{font-size:.85em;letter-spacing:.3em;opacity:.9;}
+.bp-hero .bp-head{font-size:1.35em;font-weight:700;line-height:1.5;margin:6px 0 8px;}
+.bp-hero .bp-line{font-size:.95em;line-height:1.7;}
+.bp-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
+.bp-tag{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);color:#FFFFFF;border-radius:999px;padding:2px 12px;font-size:.9em;font-weight:700;}
+.bp-tl{list-style:none;margin:14px 0 4px 8px;padding:0 0 0 18px;border-left:3px solid var(--c-border);}
+.bp-tl li{position:relative;padding:0 0 12px 6px;text-align:left;}
+.bp-tl li::before{content:"";position:absolute;left:-27px;top:.4em;width:15px;height:15px;border-radius:50%;background:#FFFFFF;border:3px solid var(--c-primary);box-sizing:border-box;}
+.bp-tl li.now::before{background:var(--c-primary);}
+.bp-tl li:last-child{padding-bottom:0;}
+.bp-tl .yr{display:block;font-weight:700;color:#46739F;}
+.bp-tl li.now .yr{color:#2C2C2A;}
+.bp-quote{margin-top:12px;background:var(--c-bg);border-left:4px solid var(--c-primary);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 12px;font-weight:700;text-align:left;}
+.bp-text p{margin-top:8px;text-indent:2em;}
+/* stat tiles */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.stat{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:10px 6px;text-align:center;}
+.stat .k{display:block;font-size:.85em;color:#2C2C2A;}
+.stat .v{display:block;font-size:1.25em;font-weight:700;color:#2C2C2A;line-height:1.4;}
+.stat.wide{grid-column:1/-1;}
+.stat.hl{background:var(--c-primary);border-color:var(--c-primary);}
+.stat.hl .k,.stat.hl .v{color:#FFFFFF;}
+/* progress bar */
+.progress{margin-top:12px;}
+.progress .lbl{display:flex;justify-content:space-between;font-size:.9em;margin-bottom:4px;gap:8px;}
+.progress .bar{height:.85em;background:var(--c-primary-light);border-radius:999px;overflow:hidden;}
+.progress .fill{height:100%;background:var(--c-primary);border-radius:999px;}
+.calc-note{font-size:.8em;color:#5F6B7A;margin-top:4px;text-align:left;}
+.mini-hd{font-weight:700;margin-top:12px;text-align:left;}
 </style>
 </head>
 <body>
@@ -212,19 +244,40 @@ a{color:#2C2C2A;text-decoration:underline;}
   <div class="acc-body">
     <p style="color:#2C2C2A;margin-top:10px;">含支票、11/27～12/04銀行轉帳</p>
     <table style="table-layout:fixed;">
-      <colgroup><col style="width:15%;"><col style="width:35%;"><col style="width:20%;"><col style="width:30%;"></colgroup>
+      <colgroup><col style="width:27%;"><col style="width:23%;"><col style="width:27%;"><col style="width:23%;"></colgroup>
+      <thead>
+        <tr><th colspan="2">經常費奉獻</th><th colspan="2">指定奉獻</th></tr>
+      </thead>
       <tbody>
         <tr><td>十一奉獻</td><td style="text-align:right;">110,617</td><td>建堂奉獻</td><td style="text-align:right;">400</td></tr>
         <tr><td>主日奉獻</td><td style="text-align:right;">4,770</td><td>植堂奉獻</td><td style="text-align:right;">1,000</td></tr>
         <tr><td>其他奉獻</td><td style="text-align:right;">200</td><td>慈惠奉獻</td><td style="text-align:right;"></td></tr>
         <tr><td>感恩奉獻</td><td style="text-align:right;">600</td><td>代轉奉獻</td><td style="text-align:right;"></td></tr>
-        <tr><td>宣教奉獻</td><td style="text-align:right;"></td><td></td><td style="text-align:right;"></td></tr>
+        <tr><td></td><td style="text-align:right;"></td><td>宣教奉獻</td><td style="text-align:right;"></td></tr>
         <tr><td style="font-weight:700;">小計</td><td style="text-align:right;font-weight:700;">116,187</td><td style="font-weight:700;">小計</td><td style="text-align:right;font-weight:700;">1,400</td></tr>
       </tbody>
     </table>
     <div class="offering-total">
-      <span class="ol">主日奉獻總計</span>
+      <span class="ol">合計</span>
       <span class="ov">NT$ 117,587</span>
+    </div>
+    <p class="sub-hd">經常費奉獻概況</p>
+    <p class="mini-hd">本月經常費（12 月）</p>
+    <table style="table-layout:fixed;margin-top:6px;">
+      <colgroup><col style="width:34%;"><col style="width:33%;"><col style="width:33%;"></colgroup>
+      <thead><tr><th>每月經常費需要</th><th>上週奉獻</th><th>12 月累計</th></tr></thead>
+      <tbody><tr><td style="font-weight:700;">85 萬元</td><td></td><td></td></tr></tbody>
+    </table>
+    <p class="mini-hd">上月經常費（11 月）</p>
+    <table style="table-layout:fixed;margin-top:6px;">
+      <colgroup><col style="width:50%;"><col style="width:50%;"></colgroup>
+      <thead><tr><th>11 月累計</th><th>11 月不足</th></tr></thead>
+      <tbody><tr><td style="font-weight:700;">51 萬 3587 元</td><td style="font-weight:700;">33 萬 6413 元</td></tr></tbody>
+    </table>
+    <div class="progress">
+      <div class="lbl"><span>11 月經常費達成率</span><span style="font-weight:700;">60.4%</span></div>
+      <div class="bar"><div class="fill" style="width:60.4%;"></div></div>
+      <p class="calc-note">達成率＝11 月累計 ÷ 每月經常費需要 85 萬元</p>
     </div>
     <p class="sub-hd">奉獻袋上的說明</p>
     <table style="table-layout:fixed;">
@@ -281,6 +334,51 @@ a{color:#2C2C2A;text-decoration:underline;}
     <p style="margin-top:12px;color:#2C2C2A;">代轉奉獻請勿使用線上奉獻。請使用現金奉獻袋或轉入教會玉山銀行帳戶，以確保款項全額轉交。</p>
   </div>
 </div>
+<!-- 籌建消息 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">宣教工人訓練中心暨新秀福音中心會堂｜籌建消息</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div class="bp-hero">
+      <p class="bp-kicker">異象與使命</p>
+      <p class="bp-head">這塊地是神託付的宣教前哨</p>
+      <p class="bp-line">培育並差派跨文化宣教（特別是穆宣）<br>與偏鄉植堂的工人</p>
+      <div class="bp-tags"><span class="bp-tag">共同經營</span><span class="bp-tag">一同關顧</span><span class="bp-tag">聯合差派</span><span class="bp-tag">特定督導</span></div>
+    </div>
+    <p class="sub-hd">異象的足跡</p>
+    <ul class="bp-tl">
+      <li><span class="yr">2005 年 7 月</span>開始主日崇拜，每週為國度（以色列與穆斯林群體）禱告，並主動參與海外宣教與植堂</li>
+      <li><span class="yr">2016 年</span>與專注穆斯林宣教的「台灣前線差會」在穆宣路上同行</li>
+      <li><span class="yr">2024 年 9 月 22 日</span>在花蓮靈糧堂設立「前線穆宣工人訓練中心（FCP）」</li>
+      <li><span class="yr">2025 年下半年</span>憑信心購置台九線上、鄰近新城火車站的土地，作為異象工程用地</li>
+      <li class="now"><span class="yr">接下來</span>建造宣教工人訓練中心，裝備工人，差派到偏鄉與列國</li>
+    </ul>
+    <p class="sub-hd">異象說明</p>
+    <div class="bp-text">
+      <p>蔡牧師全家受差派到花蓮開拓教會，不是為台北靈糧堂填補花蓮縣版圖的空缺；而是領受神所呼召的異象：建立「宣教工人訓練中心」，來開設花蓮靈糧堂。為此，從 2005 年七月開始主日崇拜以來，教會就藉著每週主日國度性（主要為以色列和穆斯林群體）的禱告、以及海外宣教和植堂事工的主動參與，使這異象的輪廓逐漸成形。在 2016 年開始與專注穆斯林宣教的「台灣前線差會」在穆宣的路上走在一起，也在 2024 年 9 月 22 日在花蓮靈糧堂一同設立「前線穆宣工人訓練中心（FCP）」，使這異象更明朗化。</p>
+      <p>我們確信這是一所跨教會和有負擔的個人或群體所「共同經營、一同關顧、聯合差派和特定督導」的宣教工人訓練平台，它鎖定在培育和差派跨文化宣教（特別是穆宣）與偏鄉植堂的工人。因此，作為異象啟動者的花蓮靈糧堂，我們在 2025 年的下半年，於同心禱告中領受要進入這異象的落實，就憑信心購置一塊座落台九線上又鄰近新城火車站的土地作為異象工程用地。但我們也深知這事是由我們開始，卻不是由我們獨力承擔，而是賜下這異象的神要召聚祂早已預備的教會群體一同來完成。</p>
+    </div>
+    <p class="bp-quote">由我們開始，卻不由我們獨力承擔；賜下異象的神，要召聚祂早已預備的教會群體一同完成。</p>
+    <p class="sub-hd">現況代禱</p>
+    <div class="prayer-item"><p>求神興起我們有更多向眾教會或宣教負擔群體來傳遞這「宣教工人訓練中心」異象的機會，以及後續能產生更大的回應果效。</p></div>
+    <div class="prayer-item"><p>為建造資金的需求（土地借款的歸還、硬體工程的籌畫和建造費用），求神感動我們教會以及各地教會的肢體樂意積極為此作奉獻。</p></div>
+    <p class="sub-hd">奉獻更新</p>
+    <div class="stat-grid">
+      <div class="stat hl wide"><span class="k">每月奉獻目標</span><span class="v">50 萬元</span></div>
+      <div class="stat"><span class="k">上週奉獻</span><span class="v">1,400 元</span></div>
+      <div class="stat"><span class="k">11 月奉獻累計</span><span class="v">7 萬 4275 元</span></div>
+      <div class="stat"><span class="k">購地總價</span><span class="v">4039 萬元</span></div>
+      <div class="stat"><span class="k">無息借款</span><span class="v">2977 萬元</span></div>
+    </div>
+    <div class="progress">
+      <div class="lbl"><span>11 月奉獻達成率</span><span style="font-weight:700;">14.9%</span></div>
+      <div class="bar"><div class="fill" style="width:14.9%;"></div></div>
+      <p class="calc-note">達成率＝11 月奉獻累計 ÷ 每月奉獻目標 50 萬元</p>
+    </div>
+  </div>
+</div>
 <!-- ⑤ 事工消息 -->
 <div class="section">
   <div class="acc-hd" onclick="toggle(this)">
@@ -295,7 +393,19 @@ a{color:#2C2C2A;text-decoration:underline;}
     <p style="margin-top:6px;">為宣教工人訓練中心建置事工，義賣轉為常態推展。首次主責為巴拿巴小組，12/6（日）主日後於會議室、主日學走道及圖書館開賣；12/27（日）愛宴後加設親子互動攤位。11 月起主日後開始募集物資，相關事項請洽詢惠珍小組長。</p>
     <div style="text-align:center;margin:12px 0;"><img src="images/2026-讓家偉大義賣-2.jpg" style="width:100%;border-radius:8px;" alt="讓家偉大｜教會義賣品募集"></div>
     <p class="sub-hd">3. 【第三屆門徒培育系統開始報名】</p>
-    <p style="margin-top:6px;">渴望生命扎根真理、經歷突破、成為主耶穌門徒的兄姊，邀請您投入第三屆門徒培育系統。這不只是課程，更是回應呼召的行動。請至教會 LINE@ 點選「教會消息」查詢詳情並完成報名。</p>
+    <p style="margin-top:6px;">渴望生命扎根真理、經歷突破、成為主耶穌門徒的兄姊，邀請您投入第三屆門徒培育系統。這不只是課程，更是回應呼召的行動。邀請已經受洗並願意委身在花蓮靈糧堂主日與小組生活的弟兄姊妹一同接受裝備，建造教會，回應大使命。</p>
+    <p class="mini-hd">【日程】</p>
+    <table style="table-layout:fixed;margin-top:6px;">
+      <colgroup><col style="width:32%;"><col style="width:68%;"></colgroup>
+      <tbody>
+        <tr><td>一壘營會</td><td class="td-left">1/16　09:00～17:00</td></tr>
+        <tr><td>一壘週六上午實體班</td><td class="td-left">1/23、1/30、2/13、2/20、3/6、3/13、3/20<br>10:00～12:00</td></tr>
+        <tr><td>二壘營會</td><td class="td-left">4/10　09:00～17:00</td></tr>
+        <tr><td>二壘班</td><td class="td-left">4/17、4/24、5/8、5/15<br>09:00～12:00</td></tr>
+        <tr><td>三壘班</td><td class="td-left">5/22、5/29、6/5、6/12<br>09:00～12:00</td></tr>
+        <tr><td>結業典禮</td><td class="td-left">6/19　10:00～12:00</td></tr>
+      </tbody>
+    </table>
     <div style="text-align:center;margin:12px 0;"><img src="images/2026-第三屆門徒培育報名.jpg" style="width:100%;border-radius:8px;" alt="第三屆門徒培育系統開始報名"></div>
     <p class="sub-hd">4. 【12 月宣教工人訓練中心建地・感恩禮拜】</p>
     <p style="margin-top:6px;">這塊地是神託付的宣教前哨，將來工人要從這裡被裝備、差派到偏鄉與列國。12/20（日）下午 3:00，一同站上這片土地，數算主恩、獻上感恩，為土地規劃與供應同心守望。聚會約 45 分鐘，請自行前往，邀請你成為這片土地的守望者！</p>
@@ -304,6 +414,7 @@ a{color:#2C2C2A;text-decoration:underline;}
     <p style="margin-top:6px;">家人們，邀請你一起預備教會環境，迎接每週日回家的家人與新朋友！小組、團契、家庭或好友都可以自由組隊，認領一週一次的環境整理。認領區域分為大堂區與副堂區（含交誼區、會議室、兒主教室、圖書室、育兒室）。詳細資訊請進入認領表單查詢和進行認領。</p>
     <div style="text-align:center;margin:12px 0;"><img src="images/2026-一起來做家事.jpg" style="width:100%;border-radius:8px;" alt="我們的家，一起來做家事"></div>
     <div style="text-align:center;margin:12px 0 4px;"><a href="https://liff.line.me/2007843015-Jp3cQmGa" target="_blank" style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">一起來做家事</a></div>
+    <div style="text-align:center;margin:12px 0 4px;"><a href="https://liff.line.me/2007843015-Kv3Ipgbp" target="_blank" style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">家事認領查詢</a></div>
     <p class="sub-hd">6. 新秀【聖誕報佳音】</p>
     <p style="margin-top:6px;">12/24（四）晚間 7:00 於福音中心集合，前往新秀的兄姊家報佳音；12/23（三）晚間 7:30 練唱排練。邀請兄姊踴躍參與，帶著詩歌與愛，將聖誕平安與福音好消息傳遍新秀！</p>
     <p class="sub-hd">7. 新秀【聖誕福音感恩歡聚】</p>

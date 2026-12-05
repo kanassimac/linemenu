@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>花蓮靈糧堂週報｜1110期</title>
+<title>花蓮靈糧堂週報｜1111期</title>
 <style>
 :root{
   --fs:17px;
@@ -85,6 +85,38 @@ tr:nth-child(even) td{background:#EEF2F6;}
 .disc-q:last-of-type{border-bottom:none;}
 /* link */
 a{color:#2C2C2A;text-decoration:underline;}
+/* building project（籌建消息） */
+.bp-hero{margin-top:12px;background:linear-gradient(135deg,#46739F 0%,#6F9CC6 65%,#94B8D8 100%);border-radius:var(--r-sm);padding:18px 16px 16px;color:#FFFFFF;text-align:center;}
+.bp-hero p{text-align:center;color:#FFFFFF;}
+.bp-hero .bp-kicker{font-size:.85em;letter-spacing:.3em;opacity:.9;}
+.bp-hero .bp-head{font-size:1.35em;font-weight:700;line-height:1.5;margin:6px 0 8px;}
+.bp-hero .bp-line{font-size:.95em;line-height:1.7;}
+.bp-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
+.bp-tag{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);color:#FFFFFF;border-radius:999px;padding:2px 12px;font-size:.9em;font-weight:700;}
+.bp-tl{list-style:none;margin:14px 0 4px 8px;padding:0 0 0 18px;border-left:3px solid var(--c-border);}
+.bp-tl li{position:relative;padding:0 0 12px 6px;text-align:left;}
+.bp-tl li::before{content:"";position:absolute;left:-27px;top:.4em;width:15px;height:15px;border-radius:50%;background:#FFFFFF;border:3px solid var(--c-primary);box-sizing:border-box;}
+.bp-tl li.now::before{background:var(--c-primary);}
+.bp-tl li:last-child{padding-bottom:0;}
+.bp-tl .yr{display:block;font-weight:700;color:#46739F;}
+.bp-tl li.now .yr{color:#2C2C2A;}
+.bp-quote{margin-top:12px;background:var(--c-bg);border-left:4px solid var(--c-primary);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 12px;font-weight:700;text-align:left;}
+.bp-text p{margin-top:8px;text-indent:2em;}
+/* stat tiles */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.stat{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:10px 6px;text-align:center;}
+.stat .k{display:block;font-size:.85em;color:#2C2C2A;}
+.stat .v{display:block;font-size:1.25em;font-weight:700;color:#2C2C2A;line-height:1.4;}
+.stat.wide{grid-column:1/-1;}
+.stat.hl{background:var(--c-primary);border-color:var(--c-primary);}
+.stat.hl .k,.stat.hl .v{color:#FFFFFF;}
+/* progress bar */
+.progress{margin-top:12px;}
+.progress .lbl{display:flex;justify-content:space-between;font-size:.9em;margin-bottom:4px;gap:8px;}
+.progress .bar{height:.85em;background:var(--c-primary-light);border-radius:999px;overflow:hidden;}
+.progress .fill{height:100%;background:var(--c-primary);border-radius:999px;}
+.calc-note{font-size:.8em;color:#5F6B7A;margin-top:4px;text-align:left;}
+.mini-hd{font-weight:700;margin-top:12px;text-align:left;}
 </style>
 </head>
 <body>
@@ -105,7 +137,7 @@ a{color:#2C2C2A;text-decoration:underline;}
 <!-- Header -->
 <div class="header">
   <div class="header-name">基督教會花蓮靈糧堂</div>
-  <div class="header-issue">主後 2026 年 11 月 29 日　第 1110 期週報</div>
+  <div class="header-issue">主後 2026 年 12 月 6 日　第 1111 期週報</div>
 </div>
 <!-- 教會異象（固定） -->
 <div class="vision">
@@ -136,55 +168,71 @@ a{color:#2C2C2A;text-decoration:underline;}
   <div class="acc-body">
     <div class="prayer-cat">
       <h3>守望以色列</h3>
-      <div class="prayer-item"><p>為猶宣禱告：對許多猶太人來說，"相信耶穌"似乎是不可碰觸的禁忌，耶穌長久以來被誤解、被扭曲、被外邦化、被遠遠地推離自己的猶太同胞；祈求聖靈帶領全球猶太人除去心中的帕子，開始思考耶穌是誰？讓他們知道"相信耶穌無須放棄自己的猶太身分"！</p></div>
-      <div class="prayer-item"><p>為猶太人歸主禱告：對於某些出身極端正統猶太教派家庭的小孩，由於以宗教之名、遭受高度控制和情感壓抑，"上帝"是一段受創的記憶，甚至因此離家出走成為「走出宗教者」，願聖靈藉著福音使他們的心靈得著醫治，被耶穌的愛所充滿，回到父神的家！</p></div>
+      <div class="prayer-item"><p>為反猶攻擊禱告：德國警方破獲伊斯蘭聖戰組織疑似與伊朗聯繫，共同策劃針對德國與歐洲的恐攻襲擊，求主保護全球與歐洲的猶太群體、機構，拆毀一切仇恨與暴力陰謀，賜給執法單位智慧與能力及早防範，願主止息反猶浪潮，醫治受驚嚇與受傷的心靈。</p></div>
     </div>
     <div class="prayer-cat">
       <h3>普世代求</h3>
-      <div class="prayer-item"><p>為海地禱告：當前最嚴重的危機是失控黑幫暴力與全面崩潰的治安，基督徒成為武裝幫派殘害與襲擊的直接受害者，避難所設在教會的難民營、祈禱中心被當成攻擊目標，曾發生過多起駭人聽聞的教堂遭襲、神職人員被殺害或綁架的慘劇，願聖靈工作保護！</p></div>
-      <div class="prayer-item"><p>為巴基斯坦穆宣禱告：求主在嚴峻的宗教與社會環境中，保護當地的宣教士與秘密信徒，賜他們剛強壯膽的心與屬天的智慧，願聖靈動工，透過異夢、異象與基督徒無私的愛，軟化剛硬的心田，帶領渴慕真理的穆斯林遇見耶穌，求主在巴基斯坦興起復興的火。</p></div>
+      <div class="prayer-item"><p>為孟加拉禱告：求聖靈透過異象異夢使佔總人口九成的穆斯林能認識耶穌，領受救恩，為首都達卡打開福音之門；求主保守因信仰遭受排斥與逼迫的基督徒，堅固其信心，賜福當地教會、牧者同工及宣教士，使福音廣傳，並興起門徒帶來生命更新與屬靈復興。</p></div>
     </div>
     <div class="prayer-cat">
       <h3>本地守望</h3>
-      <div class="prayer-item"><p>為台灣的罪守望：我們為台灣百姓向祢作認同性的認罪，求祢赦免我們拜偶像、貪戀物質虛榮、沉迷淫亂色情、違背婚姻盟約，以及墮胎情殺等流無辜人血的罪，求主潔淨這地，喚醒人心，使我們離棄罪惡，單單敬畏歸向主，重新走在父神公義聖潔的道路上。</p></div>
-      <div class="prayer-item"><p>為國安風險禱告：為兩岸緊繃衝擊台灣國際活動空間與軍事壓力，執政者欲借外力為安全防護網卻付出極大經濟與科技資源而無果效，內部又為權位利益而爭鬥不已，宛如南國猶大末期的景象，求神甦醒台灣教會與社會進入悔改，也引導朝野有智慧和遠見共謀台灣的安全未來。</p></div>
+      <div class="prayer-item"><p>為國安風險守望：為兩岸緊繃衝擊台灣國際活動空間與軍事壓力，執政者欲借外力為安全防護網卻付出極大經濟與科技資源而無果效，內部又為權位利益而爭鬥不已，宛如南國猶大末期的景象，求神甦醒台灣教會與社會進入悔改，也引導朝野有智慧和遠見共謀台灣的安全未來。</p></div>
     </div>
     <div class="prayer-cat">
       <h3>教會代禱</h3>
       <div class="prayer-item"><p>為教會義賣與宣教訓練中心建置禱告：求主賜福教會常態義賣事工，藉此凝聚全體愛心，與宣教工人訓練中心建置同行。求主紀念巴拿巴小組的籌備辛勞，及預備與奉獻物資的兄姐們的擺上，保守 12/6 展開的義賣及 12/27 親子互動攤位順利進行，使每次付出都成為宣教禾場的祝福。</p></div>
-      <div class="prayer-item"><p>為新秀的植堂事工禱告：求主在 12 月愛的季節，使我們更深經歷主愛，渴慕主道、委身主日與小組，建立火熱禱告祭壇。願主賜福 12/19 福音茶會及 12/24 報佳音，恩膏我們勇敢傳福音，得人如魚，讓主愛傳遍新秀！</p></div>
+      <div class="prayer-item"><p>為新秀的植堂事工禱告：求主使我們在愛的季節裡，更深經歷主愛，渴慕順服主道、委身神家，建立火熱禱告祭壇。求主賜福 12/19 福音茶會及 12/24 報佳音，預備合宜天氣，勇敢傳揚福音、得人如魚，讓主愛與救恩臨到新秀！</p></div>
     </div>
   </div>
 </div>
-<!-- ② 主日信息：單一講員版本 -->
+<!-- ② 主日信息：雙講員版本 -->
 <div class="section">
   <div class="acc-hd" onclick="toggle(this)">
     <div class="acc-title">主日信息</div>
     <div class="acc-chev"></div>
   </div>
   <div class="acc-body">
+    <p class="sub-hd">本堂</p>
     <div class="sermon-card">
-      <div class="speaker">講員：陽振君 牧師</div>
-      <div class="title">警報解除之後</div>
-      <div class="ref">經文：歷代志上 5:18-26</div>
+      <div class="speaker">講員：蔡俊杰 牧師</div>
+      <div class="title">抓住神給的另一次更新機會</div>
+      <div class="ref">經文：歷代志上 9:1-16</div>
     </div>
     <p class="sub-hd">信息要點</p>
     <ol style="padding-left:1.5em;line-height:2.1;">
-      <li>在陣上呼求</li>
-      <li>住進那地</li>
-      <li>心先被擄</li>
-      <li>肯被懇求的神</li>
+      <li>不要遺忘導致失敗的罪惡行為（9:1）。</li>
+      <li>要對上帝的信實有十足的信心（9:2-9）。</li>
+      <li>要站起來承擔自己受託的責任（9:10-16）。</li>
     </ol>
     <p class="sub-hd">小組討論</p>
     <div class="disc-wrap">
-      <p class="disc-q">1. 代上 5:20 說，他們「在陣上呼求神，倚賴神」。呼求是把需要說出來，倚賴是把決定權交給神。回想你最近一次迫切禱告的事，你是在求神成全你的計畫，還是把計畫交在祂手裡？</p>
-      <p class="disc-q">2. 河東支派沒有說不要神，只是在神旁邊多放了別的倚靠。今天取代神的，常常是業績、成績、存款，或別人的肯定。在你目前的工作或生活中，什麼最容易悄悄坐上神的位子？</p>
+      <p class="disc-q">1. 如果可以重新來過，我需要改掉什麼？想想最近有哪件事，讓你發現自己又掉進同一個老問題？例如一被提醒就先辯解，或答應了別人卻一再拖延。回頭看，你需要在神面前承認什麼？下次遇到類似的情況，你可以怎麼做？</p>
+      <p class="disc-q">2. 相信神仍然信實，我今天可以踏出哪一步？想一想有沒有一件你知道自己該承擔的事，卻因為怕再失敗，或覺得自己做不好，一直擱著？想到百姓被擄後仍能回到家園，祭司和利未人也重新承擔服事，你可以把哪一個擔心交給神，又可以先把哪一件小事做起來？</p>
     </div>
     <p class="sub-hd">行動方案</p>
     <ol style="padding-left:1.5em;margin-top:6px;">
-      <li>這週每天選一個固定、安靜的時間，用三分鐘來到神面前：為一件恩典感謝，把一件擔心交託，再選一件事照神的心意去做。你打算把這三分鐘放在一天中的哪個時段？</li>
-      <li>河東支派是一起漂走的，信仰也需要一起守。不要等到下一次警報響，才想到要一起禱告。這週，你想邀請誰和你一起，固定為哪一件事禱告？</li>
+      <li>從家庭、學校、職場或教會選一件你想重新面對的事。用一句禱告向神說出自己需要改變的地方，也把你擔心的事交給祂。接著，訂下這週哪一天要做什麼。</li>
+      <li>到了週末，花五分鐘回顧：我實際做了什麼？如果又卡住了，我下次可以怎麼做，也可以請誰幫忙？</li>
     </ol>
+    <p class="sub-hd">新秀</p>
+    <div class="sermon-card">
+      <div class="speaker">講員：鍾慧祺 傳道</div>
+      <div class="title">有神同在，勇敢向前不害怕！</div>
+      <div class="ref">經文：歷代志上 11:1-9</div>
+    </div>
+    <p class="sub-hd">信息要點</p>
+    <ol style="padding-left:1.5em;line-height:2.1;">
+      <li>有神同在，耐心等候好時機</li>
+      <li>有神同在，勇敢面對大難關</li>
+      <li>有神同在，倚靠必得大幫助</li>
+    </ol>
+    <p class="sub-hd">小組討論</p>
+    <div class="disc-wrap">
+      <p class="disc-q">1. 在生活、家庭、職場或服事中，是否曾因「等不到神的時間」，急著用自己的方法來處理，導致更大問題或吃苦頭？目前有哪一件事，處於「神好像還沒動工或突破」的等候期，產生焦慮或掙扎？透過信息，在等候中，如何仍持守信心、忠心完成眼前的事？試分享與代禱。</p>
+      <p class="disc-q">2. 目前有哪一件事就像「耶布斯城」一樣，讓你想逃避或覺得「根本不可能攻破」，如：失敗經驗、家庭難處、被人否定、健康、關係、經濟壓力或服事？以致無法勇敢順服神？試分享與代禱。</p>
+    </div>
+    <p class="sub-hd">行動方案</p>
+    <p style="margin-top:6px;">這一週將目前最不敢面對、害怕、退縮、逃避或覺得不可能突破的難關，向主禱告或找禱告伙伴、或小組長、一起禱告交給主，並再做一具體、順服神的小行動，如：道歉、尋求幫助、修復關係、建立一好習慣、學習新技能或開始一項服事。</p>
   </div>
 </div>
 <!-- ③ 奉獻報告 -->
@@ -194,20 +242,42 @@ a{color:#2C2C2A;text-decoration:underline;}
     <div class="acc-chev"></div>
   </div>
   <div class="acc-body">
-    <p style="color:#2C2C2A;margin-top:10px;">含支票、11/20～11/27銀行轉帳</p>
+    <p style="color:#2C2C2A;margin-top:10px;">含支票、11/27～12/04銀行轉帳</p>
     <table style="table-layout:fixed;">
-      <colgroup><col style="width:15%;"><col style="width:35%;"><col style="width:20%;"><col style="width:30%;"></colgroup>
+      <colgroup><col style="width:27%;"><col style="width:23%;"><col style="width:27%;"><col style="width:23%;"></colgroup>
+      <thead>
+        <tr><th colspan="2">經常費奉獻</th><th colspan="2">指定奉獻</th></tr>
+      </thead>
       <tbody>
-        <tr><td>十一奉獻</td><td style="text-align:right;">14,400</td><td>建堂奉獻</td><td style="text-align:right;">2,155</td></tr>
-        <tr><td>主日奉獻</td><td style="text-align:right;">6,460</td><td>植堂奉獻</td><td style="text-align:right;">5,000</td></tr>
-        <tr><td>其他奉獻</td><td style="text-align:right;">12,000</td><td>慈惠奉獻</td><td style="text-align:right;"></td></tr>
-        <tr><td>代轉奉獻</td><td style="text-align:right;"></td><td>感恩奉獻</td><td style="text-align:right;">400</td></tr>
-        <tr><td>宣教奉獻</td><td style="text-align:right;"></td><td>宣教奉獻－緬甸</td><td style="text-align:right;"></td></tr>
+        <tr><td>十一奉獻</td><td style="text-align:right;">110,617</td><td>建堂奉獻</td><td style="text-align:right;">400</td></tr>
+        <tr><td>主日奉獻</td><td style="text-align:right;">4,770</td><td>植堂奉獻</td><td style="text-align:right;">1,000</td></tr>
+        <tr><td>其他奉獻</td><td style="text-align:right;">200</td><td>慈惠奉獻</td><td style="text-align:right;"></td></tr>
+        <tr><td>感恩奉獻</td><td style="text-align:right;">600</td><td>代轉奉獻</td><td style="text-align:right;"></td></tr>
+        <tr><td></td><td style="text-align:right;"></td><td>宣教奉獻</td><td style="text-align:right;"></td></tr>
+        <tr><td style="font-weight:700;">小計</td><td style="text-align:right;font-weight:700;">116,187</td><td style="font-weight:700;">小計</td><td style="text-align:right;font-weight:700;">1,400</td></tr>
       </tbody>
     </table>
     <div class="offering-total">
-      <span class="ol">主日奉獻總計</span>
-      <span class="ov">NT$ 40,415</span>
+      <span class="ol">合計</span>
+      <span class="ov">NT$ 117,587</span>
+    </div>
+    <p class="sub-hd">經常費奉獻概況</p>
+    <p class="mini-hd">本月經常費（12 月）</p>
+    <table style="table-layout:fixed;margin-top:6px;">
+      <colgroup><col style="width:34%;"><col style="width:33%;"><col style="width:33%;"></colgroup>
+      <thead><tr><th>每月經常費需要</th><th>上週奉獻</th><th>12 月累計</th></tr></thead>
+      <tbody><tr><td style="font-weight:700;">85 萬元</td><td></td><td></td></tr></tbody>
+    </table>
+    <p class="mini-hd">上月經常費（11 月）</p>
+    <table style="table-layout:fixed;margin-top:6px;">
+      <colgroup><col style="width:50%;"><col style="width:50%;"></colgroup>
+      <thead><tr><th>11 月累計</th><th>11 月不足</th></tr></thead>
+      <tbody><tr><td style="font-weight:700;">51 萬 3587 元</td><td style="font-weight:700;">33 萬 6413 元</td></tr></tbody>
+    </table>
+    <div class="progress">
+      <div class="lbl"><span>11 月經常費達成率</span><span style="font-weight:700;">60.4%</span></div>
+      <div class="bar"><div class="fill" style="width:60.4%;"></div></div>
+      <p class="calc-note">達成率＝11 月累計 ÷ 每月經常費需要 85 萬元</p>
     </div>
     <p class="sub-hd">奉獻袋上的說明</p>
     <table style="table-layout:fixed;">
@@ -264,6 +334,51 @@ a{color:#2C2C2A;text-decoration:underline;}
     <p style="margin-top:12px;color:#2C2C2A;">代轉奉獻請勿使用線上奉獻。請使用現金奉獻袋或轉入教會玉山銀行帳戶，以確保款項全額轉交。</p>
   </div>
 </div>
+<!-- 籌建消息 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">宣教工人訓練中心暨新秀福音中心會堂｜籌建消息</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div class="bp-hero">
+      <p class="bp-kicker">異象與使命</p>
+      <p class="bp-head">這塊地是神託付的宣教前哨</p>
+      <p class="bp-line">培育並差派跨文化宣教（特別是穆宣）<br>與偏鄉植堂的工人</p>
+      <div class="bp-tags"><span class="bp-tag">共同經營</span><span class="bp-tag">一同關顧</span><span class="bp-tag">聯合差派</span><span class="bp-tag">特定督導</span></div>
+    </div>
+    <p class="sub-hd">異象的足跡</p>
+    <ul class="bp-tl">
+      <li><span class="yr">2005 年 7 月</span>開始主日崇拜，每週為國度（以色列與穆斯林群體）禱告，並主動參與海外宣教與植堂</li>
+      <li><span class="yr">2016 年</span>與專注穆斯林宣教的「台灣前線差會」在穆宣路上同行</li>
+      <li><span class="yr">2024 年 9 月 22 日</span>在花蓮靈糧堂設立「前線穆宣工人訓練中心（FCP）」</li>
+      <li><span class="yr">2025 年下半年</span>憑信心購置台九線上、鄰近新城火車站的土地，作為異象工程用地</li>
+      <li class="now"><span class="yr">接下來</span>建造宣教工人訓練中心，裝備工人，差派到偏鄉與列國</li>
+    </ul>
+    <p class="sub-hd">異象說明</p>
+    <div class="bp-text">
+      <p>蔡牧師全家受差派到花蓮開拓教會，不是為台北靈糧堂填補花蓮縣版圖的空缺；而是領受神所呼召的異象：建立「宣教工人訓練中心」，來開設花蓮靈糧堂。為此，從 2005 年七月開始主日崇拜以來，教會就藉著每週主日國度性（主要為以色列和穆斯林群體）的禱告、以及海外宣教和植堂事工的主動參與，使這異象的輪廓逐漸成形。在 2016 年開始與專注穆斯林宣教的「台灣前線差會」在穆宣的路上走在一起，也在 2024 年 9 月 22 日在花蓮靈糧堂一同設立「前線穆宣工人訓練中心（FCP）」，使這異象更明朗化。</p>
+      <p>我們確信這是一所跨教會和有負擔的個人或群體所「共同經營、一同關顧、聯合差派和特定督導」的宣教工人訓練平台，它鎖定在培育和差派跨文化宣教（特別是穆宣）與偏鄉植堂的工人。因此，作為異象啟動者的花蓮靈糧堂，我們在 2025 年的下半年，於同心禱告中領受要進入這異象的落實，就憑信心購置一塊座落台九線上又鄰近新城火車站的土地作為異象工程用地。但我們也深知這事是由我們開始，卻不是由我們獨力承擔，而是賜下這異象的神要召聚祂早已預備的教會群體一同來完成。</p>
+    </div>
+    <p class="bp-quote">由我們開始，卻不由我們獨力承擔；賜下異象的神，要召聚祂早已預備的教會群體一同完成。</p>
+    <p class="sub-hd">現況代禱</p>
+    <div class="prayer-item"><p>求神興起我們有更多向眾教會或宣教負擔群體來傳遞這「宣教工人訓練中心」異象的機會，以及後續能產生更大的回應果效。</p></div>
+    <div class="prayer-item"><p>為建造資金的需求（土地借款的歸還、硬體工程的籌畫和建造費用），求神感動我們教會以及各地教會的肢體樂意積極為此作奉獻。</p></div>
+    <p class="sub-hd">奉獻更新</p>
+    <div class="stat-grid">
+      <div class="stat hl wide"><span class="k">每月奉獻目標</span><span class="v">50 萬元</span></div>
+      <div class="stat"><span class="k">上週奉獻</span><span class="v">1,400 元</span></div>
+      <div class="stat"><span class="k">11 月奉獻累計</span><span class="v">7 萬 4275 元</span></div>
+      <div class="stat"><span class="k">購地總價</span><span class="v">4039 萬元</span></div>
+      <div class="stat"><span class="k">無息借款</span><span class="v">2977 萬元</span></div>
+    </div>
+    <div class="progress">
+      <div class="lbl"><span>11 月奉獻達成率</span><span style="font-weight:700;">14.9%</span></div>
+      <div class="bar"><div class="fill" style="width:14.9%;"></div></div>
+      <p class="calc-note">達成率＝11 月奉獻累計 ÷ 每月奉獻目標 50 萬元</p>
+    </div>
+  </div>
+</div>
 <!-- ⑤ 事工消息 -->
 <div class="section">
   <div class="acc-hd" onclick="toggle(this)">
@@ -271,28 +386,40 @@ a{color:#2C2C2A;text-decoration:underline;}
     <div class="acc-chev"></div>
   </div>
   <div class="acc-body">
-    <p class="sub-hd">1. 【幸福聖誕城《浪子回頭》招募演員與幕後同工】</p>
-    <p style="margin-top:6px;">今年幸福聖誕城以「浪子回頭」為主題，推出約 20 分鐘、共四幕的沉浸式聖經戲劇，傳遞「無論走得多遠，天父一直在等你回家」的愛。戲劇招募兩種同工：喜歡表演、樂於和觀眾互動的戲劇演員，還有協助排練與化妝造型的幕後同工。邀請弟兄姐妹勇敢踏出一步，和眾教會同心配搭！排練時間、演出日期及報名方式等詳細資訊，請在教會官方 LINE@留言詢問。</p>
-    <div style="text-align:center;margin:12px 0;">
-      <img src="images/2026-浪子回頭招募.jpg" style="width:100%;border-radius:8px;" alt="幸福聖誕城《浪子回頭》招募演員與幕後同工">
-    </div>
-    <p class="sub-hd">2. 【宣教工人訓練中心建地・感恩禮拜】</p>
-    <p style="margin-top:6px;">11/29（日）下午 2:00 開始，聚會約 30–40 分鐘。邀請弟兄姐妹自由參與、自行前往，一同數算主恩、獻上感恩，並為土地後續規劃與異象開展同心守望禱告！</p>
-    <div style="text-align:center;margin:12px 0;">
-      <img src="images/2026-工人訓練中心感恩禮拜.jpg" style="width:100%;border-radius:8px;" alt="宣教工人訓練中心建地・感恩禮拜">
-    </div>
-    <p class="sub-hd">3. 【讓家偉大｜教會義賣品募集】</p>
+    <p class="sub-hd">1. 【12/27 聯合感恩主日暨會後愛宴】</p>
+    <p style="margin-top:6px;">12/27（日）為聯合主日，當週新秀福音中心暫停聚會，請弟兄姐妹一同回到本堂參加聯合主日。聚會後舉行愛宴，邀請每個家庭預備一道菜，一起分享神的恩典。本次愛宴由磐石小區主責，請各小組長協助彙整組員菜單，並在 12/20（日）前交給愛宴統籌惠珍小組長，方便後續安排。愛宴相關問題，請洽惠珍小組長。</p>
+    <div style="text-align:center;margin:12px 0;"><img src="images/2026-聯合感恩主日愛宴.jpg" style="width:100%;border-radius:8px;" alt="12/27 聯合感恩主日暨會後愛宴"></div>
+    <p class="sub-hd">2. 【讓家偉大｜教會義賣品募集】</p>
     <p style="margin-top:6px;">為宣教工人訓練中心建置事工，義賣轉為常態推展。首次主責為巴拿巴小組，12/6（日）主日後於會議室、主日學走道及圖書館開賣；12/27（日）愛宴後加設親子互動攤位。11 月起主日後開始募集物資，相關事項請洽詢惠珍小組長。</p>
-    <div style="text-align:center;margin:12px 0;">
-      <img src="images/2026-讓家偉大義賣.jpg" style="width:100%;border-radius:8px;" alt="讓家偉大｜教會義賣品募集">
-    </div>
-    <p class="sub-hd">4. 【招募兒主老師】</p>
-    <p style="margin-top:6px;">今天請兒主所有孩子都進副堂，家瑜老師帶大家藝術創作-黏土作畫。</p>
-    <p class="sub-hd">5. 新秀【聖經速讀獎勵】</p>
-    <p style="margin-top:6px;">凡 9/1～12/13 完成每日速讀進度的兄姊，請於 12/16（三）前回覆慧祺傳道（原 12/21 截止），並改於 12/20（日）主日領取精美小禮物，一起天天親近神，在真理中扎根！</p>
-    <p class="sub-hd">6. 新秀【聖誕福音茶會 Vs 聖誕報佳音】</p>
-    <p style="margin-top:6px;">12/19（六）晚間舉辦聖誕福音茶會，邀請親友一同聆聽「為愛而降」的好消息；12/24（四）晚間前往加灣、三棧、秀林、富世、崇德報佳音，以詩歌將主愛與祝福暖進部落與社區，福音傳遍新秀！</p>
-    <p class="sub-hd">7. 本堂【靈糧午餐】</p>
+    <div style="text-align:center;margin:12px 0;"><img src="images/2026-讓家偉大義賣-2.jpg" style="width:100%;border-radius:8px;" alt="讓家偉大｜教會義賣品募集"></div>
+    <p class="sub-hd">3. 【第三屆門徒培育系統開始報名】</p>
+    <p style="margin-top:6px;">渴望生命扎根真理、經歷突破、成為主耶穌門徒的兄姊，邀請您投入第三屆門徒培育系統。這不只是課程，更是回應呼召的行動。邀請已經受洗並願意委身在花蓮靈糧堂主日與小組生活的弟兄姊妹一同接受裝備，建造教會，回應大使命。</p>
+    <p class="mini-hd">【日程】</p>
+    <table style="table-layout:fixed;margin-top:6px;">
+      <colgroup><col style="width:32%;"><col style="width:68%;"></colgroup>
+      <tbody>
+        <tr><td>一壘營會</td><td class="td-left">1/16　09:00～17:00</td></tr>
+        <tr><td>一壘週六上午實體班</td><td class="td-left">1/23、1/30、2/13、2/20、3/6、3/13、3/20<br>10:00～12:00</td></tr>
+        <tr><td>二壘營會</td><td class="td-left">4/10　09:00～17:00</td></tr>
+        <tr><td>二壘班</td><td class="td-left">4/17、4/24、5/8、5/15<br>09:00～12:00</td></tr>
+        <tr><td>三壘班</td><td class="td-left">5/22、5/29、6/5、6/12<br>09:00～12:00</td></tr>
+        <tr><td>結業典禮</td><td class="td-left">6/19　10:00～12:00</td></tr>
+      </tbody>
+    </table>
+    <div style="text-align:center;margin:12px 0;"><img src="images/2026-第三屆門徒培育報名.jpg" style="width:100%;border-radius:8px;" alt="第三屆門徒培育系統開始報名"></div>
+    <p class="sub-hd">4. 【12 月宣教工人訓練中心建地・感恩禮拜】</p>
+    <p style="margin-top:6px;">這塊地是神託付的宣教前哨，將來工人要從這裡被裝備、差派到偏鄉與列國。12/20（日）下午 3:00，一同站上這片土地，數算主恩、獻上感恩，為土地規劃與供應同心守望。聚會約 45 分鐘，請自行前往，邀請你成為這片土地的守望者！</p>
+    <div style="text-align:center;margin:12px 0;"><img src="images/2026-工人訓練中心感恩禮拜-2.jpg" style="width:100%;border-radius:8px;" alt="12 月宣教工人訓練中心建地・感恩禮拜"></div>
+    <p class="sub-hd">5. 【我們的家，一起來做家事】</p>
+    <p style="margin-top:6px;">家人們，邀請你一起預備教會環境，迎接每週日回家的家人與新朋友！小組、團契、家庭或好友都可以自由組隊，認領一週一次的環境整理。認領區域分為大堂區與副堂區（含交誼區、會議室、兒主教室、圖書室、育兒室）。詳細資訊請進入認領表單查詢和進行認領。</p>
+    <div style="text-align:center;margin:12px 0;"><img src="images/2026-一起來做家事.jpg" style="width:100%;border-radius:8px;" alt="我們的家，一起來做家事"></div>
+    <div style="text-align:center;margin:12px 0 4px;"><a href="https://liff.line.me/2007843015-Jp3cQmGa" target="_blank" style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">一起來做家事</a></div>
+    <div style="text-align:center;margin:12px 0 4px;"><a href="https://liff.line.me/2007843015-Kv3Ipgbp" target="_blank" style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">家事認領查詢</a></div>
+    <p class="sub-hd">6. 新秀【聖誕報佳音】</p>
+    <p style="margin-top:6px;">12/24（四）晚間 7:00 於福音中心集合，前往新秀的兄姊家報佳音；12/23（三）晚間 7:30 練唱排練。邀請兄姊踴躍參與，帶著詩歌與愛，將聖誕平安與福音好消息傳遍新秀！</p>
+    <p class="sub-hd">7. 新秀【聖誕福音感恩歡聚】</p>
+    <p style="margin-top:6px;">原訂 12/19（六）改至 12/26（六）下午 4:30–7:30 在福音中心舉行！有美食、歡唱、刮刮卡、交換禮物及生命故事分享。邀請每家預備一道菜及交換禮物（成人 300 元以上、兒少 300 元以下），在愛的季節裡，廣邀親友來同聚，讓福音暖進每顆心。</p>
+    <p class="sub-hd">8. 本堂【靈糧午餐】</p>
     <p style="margin-top:6px;">需要訂購靈糧午餐的弟兄姐妹，請點以下按鈕加入 LINE 群組訂餐，訂餐截止日為每週五晚上九點前。</p>
     <div style="text-align:center;margin:12px 0 4px;">
       <a href="https://line.me/ti/g/n-BP4caNxM" target="_blank"
@@ -313,13 +440,13 @@ a{color:#2C2C2A;text-decoration:underline;}
         <tr><th>日期</th><th>靈修進度</th><th>速讀進度</th></tr>
       </thead>
       <tbody>
-        <tr><td>11/29</td><td class="td-left">歷代志上 3:1-24</td><td class="td-left">何西阿書 7-11</td></tr>
-        <tr><td>11/30</td><td class="td-left">歷代志上 4:1-43</td><td class="td-left">何西阿書 12-14、約珥書 1-2</td></tr>
-        <tr><td>12/01</td><td class="td-left">歷代志上 5:1-26</td><td class="td-left">約珥書 3、阿摩司書 1-4</td></tr>
-        <tr><td>12/02</td><td class="td-left">歷代志上 6:1-48</td><td class="td-left">阿摩司書 5-9</td></tr>
-        <tr><td>12/03</td><td class="td-left">歷代志上 6:49-81</td><td class="td-left">俄巴底亞書、約拿書</td></tr>
-        <tr><td>12/04</td><td class="td-left">歷代志上 7:1-40</td><td class="td-left">彌迦書 1-5</td></tr>
-        <tr><td>12/05</td><td class="td-left">歷代志上 8:1-40</td><td class="td-left">彌迦書 6-7、那鴻書</td></tr>
+        <tr><td>12/06</td><td class="td-left">歷代志上 9:1-44</td><td class="td-left">哈巴谷書、西番雅書 1-2</td></tr>
+        <tr><td>12/07</td><td class="td-left">歷代志上 10:1-14</td><td class="td-left">西番雅書 3、哈該書、撒迦利亞書 1-2</td></tr>
+        <tr><td>12/08</td><td class="td-left">歷代志上 11:1-9</td><td class="td-left">撒迦利亞書 3-7</td></tr>
+        <tr><td>12/09</td><td class="td-left">歷代志上 11:10-47</td><td class="td-left">撒迦利亞書 8-12</td></tr>
+        <tr><td>12/10</td><td class="td-left">歷代志上 12:1-40</td><td class="td-left">撒迦利亞書 13-14、瑪拉基書 1-3</td></tr>
+        <tr><td>12/11</td><td class="td-left">歷代志上 13:1-14</td><td class="td-left">瑪拉基書 4、馬太福音 1-4</td></tr>
+        <tr><td>12/12</td><td class="td-left">歷代志上 14:1-17</td><td class="td-left">馬太福音 5-9</td></tr>
       </tbody>
     </table>
   </div>
@@ -333,12 +460,10 @@ a{color:#2C2C2A;text-decoration:underline;}
   <div class="acc-body">
     <div class="devot">
       <span class="book-title">《荒漠甘泉》</span>
-      <p style="text-align:center;font-weight:700;margin-bottom:10px;">暴風中的音樂</p>
-      <span class="sc">凡管教的事……不覺得快樂……後來卻……。（來十二 11）</span>
-      <p>相傳有位德國男爵，住在萊因河畔的宮堡裡，他在樓塔之間，搭上了若干金屬線，希望這些線，因風吹拂而自然發音，成爲一種類似「伊奧良」式之弦琴。但威風在宮堡之間吹過，那些金屬線沒有産生音樂。</p>
-      <p>某晚，起了暴風，宮堡和附近山地都遭襲擊，男爵走到門口去觀看暴風帶來的恐怖景象，而空中正彌漫著「伊奧良」琴的弦音，蓋過了粗暴的風聲，它需要暴風來奏出音樂。</p>
-      <p>我們知道有許多人，他們在平安順利的時候，從來不會奏出優美的人生音樂來的；但是一遭遇了狂風暴雨，就奏出悠揚絕倫的音樂來了──這音樂精美得會叫我們驚奇！</p>
-      <p>如果你用正當的方法去對付現在的困難，上帝必使你「後來」所結的果子比先前更豐更美。──選</p>
+      <p style="text-align:center;font-weight:700;margin-bottom:10px;">主耶穌再來</p>
+      <span class="sc">我必快來，你要持守你所有的，免得人奪去你的冠冕。（啟三 11）</span>
+      <p>這是莫勒（George Mueller）先生所作的見證：「一八二九年七月上帝啟示我主耶穌再來的真理。並叫我看見我以前等候全世界的人得救，是一個極大的錯誤；這樣的啟示在我身上所產生的效果乃是：從我靈裡激起了一種憐憫滅亡的罪人和酣睡的世界的心情；於是我就想道：『當主耶穌遲延的時候，我豈不應該替祂喚醒沉睡的人們呢？』」</p>
+      <p>完美世界的來臨，或許還要經過許多艱苦的歲月和艱苦的工作，但它的迹象是樂觀的，如果我看見日落時所啓示的天使，展開它勝利的翅翼，或者明天早晨海外傳來消息，耶穌基督又在橄欖山出現，重掌世界統馭權，我決不會不相信。主耶穌再來的預兆，一天一天增多了。沉睡的教會阿，醒來罷！基督徒阿，你有沒有預備戴冠冕、執王權、登王位呢？──泰爾美其（Rev. T. Dewitt Talmage）。</p>
     </div>
   </div>
 </div>
@@ -366,29 +491,28 @@ a{color:#2C2C2A;text-decoration:underline;}
     <p class="sub-hd">主日講員</p>
     <table style="table-layout:fixed;">
       <thead>
-        <tr><th style="width:15%;">地點／日期</th><th style="width:21.25%;">12/6</th><th style="width:21.25%;">12/13</th><th style="width:21.25%;">12/20</th><th style="width:21.25%;">12/27</th></tr>
+        <tr><th style="width:15%;">地點／日期</th><th style="width:21.25%;">12/13</th><th style="width:21.25%;">12/20</th><th style="width:21.25%;">12/27</th><th style="width:21.25%;">2027/1/3</th></tr>
       </thead>
       <tbody>
-        <tr><td>本堂</td><td>蔡俊杰 牧師</td><td>林大偉 牧師</td><td>蔡俊杰 牧師</td><td>感恩主日</td></tr>
-        <tr><td>新秀</td><td>鍾慧祺 傳道</td><td>直播</td><td>直播</td><td>至本堂聯合聚會</td></tr>
+        <tr><td>本堂</td><td>林大偉 牧師</td><td>蔡俊杰 牧師</td><td>感恩主日</td><td>蔡俊杰 牧師</td></tr>
+        <tr><td>新秀</td><td>直播</td><td>直播</td><td>與本堂聯合聚會</td><td>直播</td></tr>
       </tbody>
     </table>
-    <p class="sub-hd">服事人員</p>
+    <p class="sub-hd">服事人員（12/6）</p>
     <table style="table-layout:fixed;">
-      <colgroup><col style="width:15%;"><col style="width:21.25%;"><col style="width:21.25%;"><col style="width:21.25%;"><col style="width:21.25%;"></colgroup>
+      <colgroup><col style="width:15%;"><col style="width:42.5%;"><col style="width:42.5%;"></colgroup>
       <thead>
-        <tr><th rowspan="2">服事人員</th><th colspan="2">本堂</th><th colspan="2">新秀</th></tr>
-        <tr><th>11/29</th><th>12/6</th><th>11/29</th><th>12/6</th></tr>
+        <tr><th>服事人員</th><th>本堂</th><th>新秀</th></tr>
       </thead>
       <tbody>
-        <tr><td>招待</td><td>豐盛小組</td><td>愛家&amp;A+小組</td><td>郭秀蘭、江韶雲</td><td>李芝吟、金阿紅</td></tr>
-        <tr><td>攝影直播</td><td>黎雅文</td><td>林感恩</td><td></td><td></td></tr>
-        <tr><td>音控</td><td>鄧文豪</td><td>鄧文豪（蔣仕軒）</td><td>溫聖民</td><td>林志祥（葉聖榮）</td></tr>
-        <tr><td>字幕</td><td>陳曉琪</td><td>王姿云</td><td>王馨怡</td><td>謝雅玲</td></tr>
-        <tr><td>敬拜主領</td><td>劉瑞華</td><td>陽振君</td><td>鍾慧祺</td><td>申秀雯</td></tr>
-        <tr><td>敬拜歌手</td><td>曹金花、胡浩偉</td><td>陳勇誠、李忠祥</td><td>申秀雯、謝雅玲</td><td>申婷婷</td></tr>
-        <tr><td>司琴</td><td>趙郡頡</td><td>黃欣慈</td><td></td><td>曾麒恩</td></tr>
-        <tr><td>司鼓／吉他</td><td>曾麒恩</td><td>林庭軒</td><td>鍾慧祺</td><td></td></tr>
+        <tr><td>招待</td><td>愛家&amp;A+小組</td><td>方美珍、金阿紅</td></tr>
+        <tr><td>攝影直播</td><td>林感恩</td><td></td></tr>
+        <tr><td>音控</td><td>鄧文豪（蔣仕軒）</td><td>林志祥（葉聖榮）</td></tr>
+        <tr><td>字幕</td><td>王姿云</td><td>謝雅玲</td></tr>
+        <tr><td>敬拜主領</td><td>陽振君</td><td>申秀雯</td></tr>
+        <tr><td>敬拜歌手</td><td>陳勇誠、李忠祥</td><td>申婷婷</td></tr>
+        <tr><td>司琴</td><td>黃欣慈</td><td>曾麒恩</td></tr>
+        <tr><td>司鼓／吉他／貝斯</td><td>林庭軒</td><td></td></tr>
       </tbody>
     </table>
     <p class="sub-hd">上週聚會報告</p>
@@ -398,11 +522,10 @@ a{color:#2C2C2A;text-decoration:underline;}
         <tr><th>聚會／地點</th><th>本堂</th><th>新秀</th></tr>
       </thead>
       <tbody>
-        <tr><td>主日崇拜</td><td>97 人</td><td>40 人</td></tr>
-        <tr><td>兒童主日</td><td>12 人</td><td>13 人</td></tr>
-        <tr><td>視訊崇拜</td><td></td><td></td></tr>
-        <tr><td>成人小組</td><td>7 組 58 人</td><td></td></tr>
-        <tr><td>學生小組</td><td>6 人</td><td>2 人</td></tr>
+        <tr><td>主日崇拜</td><td>95 人</td><td>37 人</td></tr>
+        <tr><td>兒童主日</td><td>15 人</td><td>16 人</td></tr>
+        <tr><td>成人小組</td><td>8 組 68 人</td><td>3 組 17 人</td></tr>
+        <tr><td>學生小組</td><td>4 人</td><td>6 人</td></tr>
         <tr><td>禱告會</td><td></td><td></td></tr>
         <tr><td>裝備課程</td><td></td><td></td></tr>
       </tbody>
@@ -415,9 +538,9 @@ a{color:#2C2C2A;text-decoration:underline;}
         <tr><td>愛家</td><td>每週三 19:30</td><td>水源畢士大</td><td>每週三 19:30</td></tr>
         <tr><td>嗎哪</td><td>每週三 19:00</td><td>巴拿巴</td><td>每週四 09:30</td></tr>
         <tr><td>以琳</td><td>每週三 19:00</td><td>豐盛</td><td>每週五 19:30</td></tr>
-        <tr><td>A+</td><td>每週五 20:00</td><td>得力</td><td>每週四 19:30</td></tr>
-        <tr><td>盼望</td><td>每週五 20:00</td><td>社青</td><td>隔週三 19:00</td></tr>
-        <tr><td>標竿親子</td><td>一、三週週五 19:30</td><td>學生</td><td>每週六 17:00</td></tr>
+        <tr><td>A+</td><td>每週五 20:00</td><td>盼望</td><td>每週五 20:00</td></tr>
+        <tr><td>標竿親子</td><td>一、三週週五 19:30</td><td>社青</td><td>隔週三 19:30</td></tr>
+        <tr><td>學生</td><td>每週六 17:30</td><td></td><td></td></tr>
       </tbody>
     </table>
     <p class="sub-hd">新秀小組聚會資訊</p>
@@ -425,7 +548,8 @@ a{color:#2C2C2A;text-decoration:underline;}
       <colgroup><col style="width:15%;"><col style="width:28.3333%;"><col style="width:28.3333%;"><col style="width:28.3333%;"></colgroup>
       <thead><tr><th>小組</th><th>時間</th><th>小組</th><th>時間</th></tr></thead>
       <tbody>
-        <tr><td>約書亞</td><td>每週三 19:30</td><td>學生</td><td>每週六 17:30</td></tr>
+        <tr><td>約書亞</td><td>每週三 19:30</td><td>安心</td><td>每週日 12:00</td></tr>
+        <tr><td>興起</td><td>每週三 19:30</td><td>學生</td><td>每週六 17:30</td></tr>
       </tbody>
     </table>
   </div>

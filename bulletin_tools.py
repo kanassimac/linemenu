@@ -202,8 +202,8 @@ def cmd_finalize(args) -> int:
 
     # 2. 結構檢查
     n_acc = doc.count('class="acc-title"')
-    if n_acc != 10:
-        warns.append(f"摺疊區塊數量為 {n_acc}，預期 10")
+    if n_acc != 11:
+        warns.append(f"摺疊區塊數量為 {n_acc}，預期 11")
     for ph in PLACEHOLDERS:
         if ph in doc:
             warns.append(f"發現疑似未填的佔位文字：{ph}")
