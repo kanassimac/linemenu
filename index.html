@@ -411,7 +411,8 @@ a{color:#2C2C2A;text-decoration:underline;}
     <p class="sub-hd">4. 【12 月宣教工人訓練中心建地・感恩禮拜】</p>
     <p style="margin-top:6px;">這塊地是神託付的宣教前哨，將來工人要從這裡被裝備、差派到偏鄉與列國。12/20（日）下午 3:00，一同站上這片土地，數算主恩、獻上感恩，為土地規劃與供應同心守望。聚會約 45 分鐘，請自行前往，邀請你成為這片土地的守望者！</p>
     <div style="text-align:center;margin:12px 0;"><img src="images/2026-工人訓練中心感恩禮拜-2.jpg" style="width:100%;border-radius:8px;" alt="12 月宣教工人訓練中心建地・感恩禮拜"></div>
-    <p class="sub-hd">5. 【我們的家，一起來做家事】</p>
+    <!-- 家事認領：id="chores" 供 LINE 選單直接跳轉，每期請保留此 id（編號可變） -->
+    <p class="sub-hd" id="chores">5. 【我們的家，一起來做家事】</p>
     <p style="margin-top:6px;">家人們，邀請你一起預備教會環境，迎接每週日回家的家人與新朋友！小組、團契、家庭或好友都可以自由組隊，認領一週一次的環境整理。認領區域分為大堂區與副堂區（含交誼區、會議室、兒主教室、圖書室、育兒室）。詳細資訊請進入認領表單查詢和進行認領。</p>
     <div style="text-align:center;margin:12px 0;"><img src="images/2026-一起來做家事.jpg" style="width:100%;border-radius:8px;" alt="我們的家，一起來做家事"></div>
     <div style="text-align:center;margin:12px 0 4px;"><a href="https://liff.line.me/2007843015-Jp3cQmGa" target="_blank" style="display:inline-block;background:#6F9CC6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:1.2em;padding:12px 32px;border-radius:10px;letter-spacing:.04em;">線上家事認領</a></div>
@@ -620,6 +621,43 @@ function setFont(sz){
     document.getElementById(id).classList.toggle('active',s===sz);
   });
 }
+
+/* ===== 深層連結：LINE 選單可直接開到指定區塊 =====
+   支援三種寫法（任一即可）：
+   1. ?go=chores                 一般網址或 LIFF 網址皆可
+   2. #chores                    一般網址
+   3. ?liff.state=...            LIFF 轉址時 LINE 自動帶入（本頁未載入 LIFF SDK，需自行解析）
+   找不到對應 id 時停在頁首，不會報錯 */
+function getTargetId(){
+  const p=new URLSearchParams(location.search);
+  let id=p.get('go')||location.hash.replace('#','');
+  const st=p.get('liff.state'); // 例如 "?go=chores" 或 "#chores"
+  if(!id&&st){
+    const h=st.indexOf('#');
+    if(h>-1){id=st.slice(h+1);}
+    else{id=new URLSearchParams(st.split('?')[1]||'').get('go')||'';}
+  }
+  return id;
+}
+function goToTarget(smooth){
+  const id=getTargetId();
+  if(!id)return;
+  const el=document.getElementById(id);
+  if(!el)return;
+  // 目標在收合的區塊內時先展開
+  const body=el.closest('.acc-body');
+  if(body&&!body.classList.contains('open')){
+    body.classList.add('open');
+    body.previousElementSibling.classList.add('open');
+  }
+  // 扣掉頂端固定字級列的高度，避免標題被遮住
+  const bar=document.querySelector('.topbar');
+  const top=el.getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-8;
+  window.scrollTo({top:top,behavior:smooth?'smooth':'auto'});
+}
+goToTarget(false);                                     // 先立即跳轉
+window.addEventListener('load',()=>goToTarget(false)); // 上方圖片載入後版面會變長，再校正一次
+window.addEventListener('hashchange',()=>goToTarget(true));
 </script>
 </body>
 </html>
