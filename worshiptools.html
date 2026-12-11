@@ -314,32 +314,55 @@
     .lib-list li:hover:not(.on) { background: var(--gray-1); }
   }
 
+  /* 手機版：字級按鈕包成一組（外觀與原本相同）；分隔線與左欄底色只在電腦版出現 */
+  .fz { display: flex; align-items: center; gap: 6px; }
+  .splitter, .lbg { display: none; }
+
   @media (min-width: 1024px) {
-    :root { --wrap: 1180px; }
-    /* 頂部列：內容與下方對齊，不再拉滿整個螢幕 */
-    .fontbar, .tabs, .dates, .libbar {
-      padding-left: max(16px, calc((100% - var(--wrap)) / 2 + 16px));
-      padding-right: max(16px, calc((100% - var(--wrap)) / 2 + 16px));
-    }
-    .tab { flex: 0 1 200px; }
-    main { max-width: var(--wrap); padding: 18px 16px 48px; }
+    :root { --wrap: 1560px; --side: max(16px, calc((100% - var(--wrap)) / 2 + 16px)); }
 
-    /* 場次資訊：日期在左，同工名單分三欄排開 */
-    .card.info { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; padding: 18px 22px; }
-    .info-top { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
-    .info .kv, .roster-toggle, .info .roster { grid-column: 2; }
-    .info .kv { grid-template-columns: repeat(3, auto minmax(0, 1fr)); gap: 8px 14px; }
+    /* 頂部：字級（左）＋頁籤（中）＋使用回饋（右）合併成一列，下方資訊區多出一列空間 */
+    .top { display: grid; grid-template-columns: var(--side) auto minmax(0, 1fr) auto var(--side); }
+    .top::before { content: ''; grid-row: 1; grid-column: 1 / -1; background: var(--blue); }   /* 第一列的藍色底 */
+    .fontbar { display: contents; }
+    .fz { grid-row: 1; grid-column: 2; align-self: center; padding: 6px 18px 0 0; }
+    .tabs { grid-row: 1; grid-column: 3; padding: 10px 0 0; background: transparent; }
+    .tab { flex: 0 1 180px; }
+    .fontbar .top-report { grid-row: 1; grid-column: 4; align-self: center; height: 32px; margin: 6px 0 0 18px; }
+    .dates, .libbar { grid-row: 2; grid-column: 1 / -1; padding-left: var(--side); padding-right: var(--side); }
+    main { max-width: var(--wrap); padding: 16px 16px 40px; }
 
-    /* 播放器：左欄 影片＋控制鈕＋曲目；右欄 歌詞／歌譜（自己捲動，不必整頁往下拉） */
-    .card.player { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(0, 1.15fr);
-                   grid-template-areas: "media panel" "ctrls panel" "tracks panel"; grid-template-rows: auto auto 1fr;
-                   column-gap: 22px; align-items: start; padding: 18px; }
-    .player .media { grid-area: media; }
-    .player .ctrls { grid-area: ctrls; position: static; margin: 10px 0 0; padding: 0; box-shadow: none; }
-    .player .tracks { grid-area: tracks; }
-    .player .panel { grid-area: panel; margin-top: 0; position: sticky; top: calc(var(--top-h, 0px) + 16px);
-                     max-height: calc(100vh - var(--top-h, 0px) - 34px); overflow-y: auto; }
+    /* 播放頁：左區 服事資訊、影片、播放控制、歌單｜中間 可拖曳的分隔線｜右區 歌詞／歌譜 */
+    main:has(> .player) { display: grid; align-items: start;
+      grid-template-columns: minmax(0, var(--left-w, 42%)) 18px minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr auto; }
+    main:has(> .player) > .info, main:has(> .player) > .setlist-head { grid-column: 1; grid-row: 1; margin-bottom: 12px; }
+    main:has(> .player) > .foot { grid-column: 1; grid-row: 5; margin-top: 12px; }
+    .player { display: contents; }                   /* 播放器的各部分直接排進左右兩區 */
+    .lbg { display: block; grid-column: 1; grid-row: 2 / 5; align-self: stretch;     /* 左區下半部的白色卡片底 */
+           background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius); }
+    .player .media { grid-column: 1; grid-row: 2; margin: 16px 16px 0; }
+    .player .ctrls { grid-column: 1; grid-row: 3; position: static; margin: 10px 16px 0; padding: 0; box-shadow: none; background: transparent; }
+    .player .tracks { grid-column: 1; grid-row: 4; margin: 6px 16px 12px; }
+    .player .panel { grid-column: 3; grid-row: 1 / -1; margin: 0; background: var(--white);
+                     position: sticky; top: calc(var(--top-h, 0px) + 16px);
+                     max-height: calc(100vh - var(--top-h, 0px) - 32px); overflow-y: auto; }
     .player .panel-head { position: sticky; top: 0; z-index: 1; }
+
+    .splitter { display: flex; justify-content: center; grid-column: 2; grid-row: 1 / -1; align-self: stretch;
+                cursor: col-resize; touch-action: none; outline: none; }
+    .splitter::before { content: ''; width: 2px; border-radius: 1px; background: var(--gray-2); transition: background .15s; }
+    .splitter .grip { position: sticky; top: calc(var(--top-h, 0px) + 40vh); align-self: flex-start; margin-left: -12px;
+                      width: 10px; height: 44px; border-radius: 5px; background: var(--gray-3); transition: background .15s; }
+    .splitter:hover::before, .splitter:focus-visible::before, body.resizing .splitter::before { background: var(--blue); }
+    .splitter:hover .grip, .splitter:focus-visible .grip, body.resizing .splitter .grip { background: var(--blue); }
+    body.resizing { cursor: col-resize; user-select: none; -webkit-user-select: none; }
+    body.resizing iframe { pointer-events: none; }   /* 拖曳經過影片時，滑鼠不會被 YouTube 吃掉 */
+
+    /* 服事資訊：依左區寬度自動排成一欄、兩欄或三欄 */
+    .card.info { container-type: inline-size; }
+    @container (min-width: 520px) { .info .kv { grid-template-columns: repeat(2, auto minmax(0, 1fr)); gap: 8px 14px; } }
+    @container (min-width: 820px) { .info .kv { grid-template-columns: repeat(3, auto minmax(0, 1fr)); } }
 
     /* 個人頁籤：服事卡片兩欄 */
     main[data-view="me"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-items: start; }
@@ -349,7 +372,7 @@
     /* 曲目查詢：清單兩欄 */
     .lib-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
     .lib-list li.on { margin: 0 -8px; padding-left: 10px; padding-right: 10px; border-radius: 10px; }
-    .selbar { padding-left: max(16px, calc((100% - var(--wrap)) / 2 + 16px)); padding-right: max(16px, calc((100% - var(--wrap)) / 2 + 16px)); }
+    .selbar { padding-left: var(--side); padding-right: var(--side); }
 
     /* 回饋、YouTube 視窗：畫面中央的對話框，不從底部滑出 */
     .mask { align-items: center; }
@@ -361,11 +384,13 @@
 
 <div class="top" id="top">
   <div class="fontbar" id="fontbar">
-    <span>字級</span>
-    <button data-fz="0.9">小</button>
-    <button data-fz="1">中</button>
-    <button data-fz="1.15">大</button>
-    <button data-fz="1.3">特大</button>
+    <div class="fz">
+      <span>字級</span>
+      <button data-fz="0.9">小</button>
+      <button data-fz="1">中</button>
+      <button data-fz="1.15">大</button>
+      <button data-fz="1.3">特大</button>
+    </div>
     <button class="top-report" id="topReport" aria-label="使用回饋"></button>
   </div>
   <nav class="tabs">
@@ -451,7 +476,7 @@ const LIFF_ID = '2007843015-jGJQsDWB';             // LINE 登入與分享；使
 const SUNDAY_SWITCH_HOUR = 13;                     // 主日當天幾點後切換到下一週
 const OTHER_SWITCH_HOUR = 22;                      // 非主日聚會當天幾點後視為結束
 const SITE_PARAM = { main: '本堂', xinxiu: '新秀', me: '個人', lib: '曲目' };
-const APP_VER = '1211a';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
+const APP_VER = '1211b';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
 const LYR_FUZZ = 0.8;                              // 歌詞搜尋「一般」門檻：每 5 個字容許錯 1 個字（1 = 必須完全相符）
 const LYR_FUZZ_LOOSE = 0.7;                        // 一般找不到任何歌時，自動改用「寬鬆」再找一次
 
@@ -710,6 +735,8 @@ function toView(info, it, leader) {
 function playerHTML() {
   return `
     <section class="card player" id="player">
+      <div class="lbg"></div>
+      <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="拖曳調整左右寬度" tabindex="0" title="拖曳調整寬度，點兩下恢復預設"><span class="grip"></span></div>
       <div class="media" id="media"><div id="ytBox"></div><div class="cover" id="cover"></div></div>
       <div class="ctrls">
        <div class="crow">
@@ -1937,6 +1964,52 @@ document.addEventListener('keydown', e => {
   if (box && btn) { box.hidden = !WIDE.matches; btn.classList.toggle('open', WIDE.matches); }
   if (!$('#dates').hidden) centerChip();
 });
+
+/* ═════════════ 電腦版：拖曳分隔線調整左右寬度（記在本機） ═════════════ */
+const SPLIT_MIN = 0.28, SPLIT_MAX = 0.68, SPLIT_DEF = 0.42;   // 左區佔內容寬度的比例
+function setSplit(r, save) {
+  r = Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, r));
+  $('#main').style.setProperty('--left-w', (r * 100).toFixed(2) + '%');
+  if (save) writePref('split', r.toFixed(4));
+  return r;
+}
+setSplit(+readPref('split') || SPLIT_DEF, false);
+(function bindSplitter() {
+  const main = $('#main');
+  const ratioAt = (x) => {                           // 滑鼠位置 → 左區比例（扣掉內距）
+    const r = main.getBoundingClientRect(), cs = getComputedStyle(main);
+    const left = r.left + parseFloat(cs.paddingLeft), width = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return (x - left - 9) / width;
+  };
+  let drag = null;
+  main.addEventListener('pointerdown', e => {
+    const sp = e.target.closest('#splitter');
+    if (!sp || e.button !== 0) return;
+    e.preventDefault();
+    drag = { id: e.pointerId, el: sp, r: 0 };
+    sp.setPointerCapture(e.pointerId);
+    document.body.classList.add('resizing');
+  });
+  main.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.r = setSplit(ratioAt(e.clientX), false);
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.r) writePref('split', drag.r.toFixed(4));
+    drag = null;
+    document.body.classList.remove('resizing');
+  };
+  main.addEventListener('pointerup', end);
+  main.addEventListener('pointercancel', end);
+  main.addEventListener('dblclick', e => { if (e.target.closest('#splitter')) setSplit(SPLIT_DEF, true); });   // 點兩下恢復預設
+  main.addEventListener('keydown', e => {           // 鍵盤：選到分隔線後按 ←／→ 調整
+    if (!e.target.closest('#splitter') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault();
+    const cur = +readPref('split') || SPLIT_DEF;
+    setSplit(cur + (e.key === 'ArrowLeft' ? -0.02 : 0.02), true);
+  });
+})();
 
 /* ═════════════ 啟動 ═════════════ */
 function initLiff() {
