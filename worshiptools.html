@@ -316,7 +316,8 @@
 
   /* 手機版：字級按鈕包成一組（外觀與原本相同）；分隔線與左欄底色只在電腦版出現 */
   .fz { display: flex; align-items: center; gap: 6px; }
-  .splitter, .lbg { display: none; }
+  .splitter, .lbg, .psw { display: none; }
+  .ph-act { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
 
   @media (min-width: 1024px) {
     :root { --wrap: 1560px; --side: max(16px, calc((100% - var(--wrap)) / 2 + 16px)); }
@@ -348,6 +349,14 @@
                      position: sticky; top: calc(var(--top-h, 0px) + 16px);
                      max-height: calc(100vh - var(--top-h, 0px) - 32px); overflow-y: auto; }
     .player .panel-head { position: sticky; top: 0; z-index: 1; }
+
+    /* 「歌詞／歌譜」移到右區標題列（全螢幕左邊）；控制列只剩分享、YouTube，兩鈕自動平分寬度 */
+    .player .ctrls #bPanel { display: none; }
+    .psw { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--gray-2); }
+    .psw button { height: 28px; padding: 0 12px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--gray-4); }
+    .psw button.on { color: var(--white); background: var(--blue); }
+    .psw button.na:not(.on) { color: var(--gray-3); }
+    .psw button:hover:not(.on) { color: var(--blue); }
 
     .splitter { display: flex; justify-content: center; grid-column: 2; grid-row: 1 / -1; align-self: stretch;
                 cursor: col-resize; touch-action: none; outline: none; }
@@ -476,7 +485,7 @@ const LIFF_ID = '2007843015-jGJQsDWB';             // LINE 登入與分享；使
 const SUNDAY_SWITCH_HOUR = 13;                     // 主日當天幾點後切換到下一週
 const OTHER_SWITCH_HOUR = 22;                      // 非主日聚會當天幾點後視為結束
 const SITE_PARAM = { main: '本堂', xinxiu: '新秀', me: '個人', lib: '曲目' };
-const APP_VER = '1211b';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
+const APP_VER = '1211c';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
 const LYR_FUZZ = 0.8;                              // 歌詞搜尋「一般」門檻：每 5 個字容許錯 1 個字（1 = 必須完全相符）
 const LYR_FUZZ_LOOSE = 0.7;                        // 一般找不到任何歌時，自動改用「寬鬆」再找一次
 
@@ -911,6 +920,12 @@ function resetPlayer() {
 }
 
 /* ═════════════ 歌詞／歌譜區塊 ═════════════ */
+/** 電腦版：右區標題列的「歌詞／歌譜」切換鈕（手機版用 CSS 隱藏，仍使用控制列的按鈕） */
+function panelSwitchHTML(v, on) {
+  const b = (k, t, has) => `<button class="${k === on ? 'on' : ''}${has ? '' : ' na'}" data-psw="${k}"${k === on ? ' aria-pressed="true"' : ''}>${t}</button>`;
+  return `<span class="psw" role="group" aria-label="切換歌詞或歌譜">${b('lyr', '歌詞', !!v.lyrics)}${b('sheet', '歌譜', v.sheets.length > 0)}</span>`;
+}
+
 function renderPanels() {
   const v = S.view[P.cur];
   const lp = $('#lyrPanel'), sp = $('#sheetPanel');
@@ -920,7 +935,7 @@ function renderPanels() {
 
   lp.hidden = P.panel !== 'lyr';
   if (P.panel === 'lyr') {
-    lp.innerHTML = `<div class="panel-head"><span>歌詞｜${esc(v.title)}</span>${v.lyrics ? '<button class="fs-btn" data-fsl>⛶ 全螢幕</button>' : ''}</div>` +
+    lp.innerHTML = `<div class="panel-head"><span>歌詞｜${esc(v.title)}</span><div class="ph-act">${panelSwitchHTML(v, 'lyr')}${v.lyrics ? '<button class="fs-btn" data-fsl>⛶ 全螢幕</button>' : ''}</div></div>` +
       (v.lyrics ? `<div class="lyr-body">${lyricsHTML(v.lyrics)}</div>` : '<div class="panel-empty">這首歌沒有歌詞資料</div>');
   }
 
@@ -934,7 +949,7 @@ function renderPanels() {
     const sig = `${P.cur}|${sh ? sh.driveId : ''}`;
     if (sp.dataset.song !== sig || !sp.innerHTML) {  // 同一份不重新載入，避免歌譜閃爍
       const label = sh ? (sh.key ? `（${esc(sh.key)} 調）` : (v.sheets.length > 1 ? '（原版）' : '')) : '';
-      sp.innerHTML = `<div class="panel-head"><span>歌譜｜${esc(v.title)}${label}</span>${open}</div>${keyTabsHTML(v, sh)}${body}`;
+      sp.innerHTML = `<div class="panel-head"><span>歌譜｜${esc(v.title)}${label}</span><div class="ph-act">${panelSwitchHTML(v, 'sheet')}${open}</div></div>${keyTabsHTML(v, sh)}${body}`;
       sp.dataset.song = sig;
       if (sh && sh.driveId) loadSheet(P.cur);
     }
@@ -1893,6 +1908,11 @@ $('#main').addEventListener('click', e => {
     return;
   }
   if (e.target.closest('#bPanel')) { cyclePanel(); return; }
+  const psw = e.target.closest('[data-psw]');
+  if (psw) {                                        // 電腦版右區：直接切到歌詞或歌譜
+    if (psw.dataset.psw !== P.panel) { P.panel = psw.dataset.psw; renderPanels(); }
+    return;
+  }
   if (e.target.closest('#bShare')) return share(P.cur);
   if (e.target.closest('#bYT')) return openYTDlg();
   if (e.target.closest('[data-fsv]') || e.target.closest('#sheetPages img')) return openViewer('sheet');
