@@ -420,7 +420,7 @@
     <button class="tab" data-site="本堂">本堂</button>
     <button class="tab" data-site="新秀">新秀</button>
     <button class="tab me" data-site="個人">個人</button>
-    <button class="tab lib" data-site="曲目">曲目查詢</button>
+    <button class="tab lib" data-site="曲目">歌庫查詢</button>
   </nav>
   <div class="dates" id="dates"></div>
   <div class="libbar" id="libbar" hidden>
@@ -499,7 +499,7 @@ const LIFF_ID = '2007843015-jGJQsDWB';             // LINE 登入與分享；使
 const SUNDAY_SWITCH_HOUR = 13;                     // 主日當天幾點後切換到下一週
 const OTHER_SWITCH_HOUR = 22;                      // 非主日聚會當天幾點後視為結束
 const SITE_PARAM = { main: '本堂', xinxiu: '新秀', me: '個人', lib: '曲目' };
-const APP_VER = '1216a';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
+const APP_VER = '1217a';                           // 版本號：顯示在歌庫查詢右上方，用來確認手機載入的是新版
 const LYR_FUZZ = 0.8;                              // 歌詞搜尋「一般」門檻：每 5 個字容許錯 1 個字（1 = 必須完全相符）
 const LYR_FUZZ_LOOSE = 0.7;                        // 一般找不到任何歌時，自動改用「寬鬆」再找一次
 
@@ -629,8 +629,23 @@ function applyFresh(fresh) {
   render();
 }
 
-function initFromURL() {
+/**
+ * 讀取網址參數（含 LIFF 暫存在 liff.state 的參數）
+ * 從 LINE 選單開 liff.line.me/…?site=me 時，liff.init() 完成前 site 會先放在 liff.state
+ * 這裡只讀不改，不影響 LIFF 初始化
+ */
+function urlParams() {
   const p = new URLSearchParams(location.search);
+  const st = p.get('liff.state');                    // 例如 "?site=me" 或 "/?site=me"
+  if (st && st.indexOf('?') > -1) {
+    const q = st.slice(st.indexOf('?') + 1).split('#')[0];
+    new URLSearchParams(q).forEach((v, k) => { if (!p.has(k)) p.set(k, v); });
+  }
+  return p;
+}
+
+function initFromURL() {
+  const p = urlParams();
   const site = SITE_PARAM[p.get('site')] || p.get('site');
   if (site === '本堂' || site === '新秀' || site === '個人' || site === '曲目') S.site = site;
   const list = siteList(S.site === '個人' || S.site === '曲目' ? '本堂' : S.site);
@@ -1643,7 +1658,7 @@ async function loadLib() {
   try {
     const d = window.__LIB_MOCK__ || await fetch(API_URL + '?library=1').then(r => r.json());
     if (d.error) throw new Error(d.error);
-    if (!Array.isArray(d.songs)) throw new Error('伺服器尚未部署曲目查詢的新版本');
+    if (!Array.isArray(d.songs)) throw new Error('伺服器尚未部署歌庫查詢的新版本');
     const changed = !LIB.data || LIB.data.ver !== d.ver;
     LIB.data = d; LIB.error = '';
     try { localStorage.setItem(LIB_KEY, JSON.stringify(d)); } catch (e) {}
@@ -1678,7 +1693,7 @@ function libMatches() {
  * 4. 整首歌詞串成一段比對，跨兩句的片段也找得到
  */
 // 標點與符號（半形、全形、中文標點、各種引號破折號）：不用 \p{P}，避免舊手機無法解析而整頁失效
-const LYR_PUNCT = /[\s!-/:-@[-`{-~ -¿ -⁯⸀-⹿　-〿︰-﹏＀-／：-＠［-｀｛-･]/g;
+const LYR_PUNCT = /[\s!-/:-@[-`{-~\u00A0-\u00BF\u2000-\u206F\u2E00-\u2E7F\u3000-\u303F\uFE30-\uFE4F\uFF00-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65]/g;
 function normLyr(s) {
   return String(s || '').toLowerCase()
     .replace(/[祢妳]/g, '你').replace(/[祂她它牠]/g, '他').replace(/裏/g, '裡')
@@ -1769,7 +1784,7 @@ function snippetHTML(lines, a, b, raw) {
 function renderLib() {
   try { renderLibInner(); }
   catch (err) {                                     // 任何錯誤都顯示訊息，不留下其他頁籤的畫面
-    $('#main').innerHTML = `<div class="card err"><div>曲目查詢暫時無法顯示</div><div class="src">${esc(err.message)}</div><button onclick="LIB.data=null;loadLib();renderLib()">重新載入</button></div>`;
+    $('#main').innerHTML = `<div class="card err"><div>歌庫查詢暫時無法顯示</div><div class="src">${esc(err.message)}</div><button onclick="LIB.data=null;loadLib();renderLib()">重新載入</button></div>`;
   }
 }
 
@@ -1834,7 +1849,7 @@ function renderSetlist() {
   S.view = songs.map(s => toView(s, { name: s.name }, ''));
   $('#main').innerHTML = `
     <section class="card setlist-head">
-      <div><div class="when">練習清單</div><span class="type">曲目查詢｜${songs.length} 首</span></div>
+      <div><div class="when">練習清單</div><span class="type">歌庫查詢｜${songs.length} 首</span></div>
       <button class="back-btn" data-lib-act="back">‹ 返回選歌</button>
     </section>
     ${playerHTML()}`;
@@ -2086,8 +2101,9 @@ freshPromise.catch(() => {});
 load(freshPromise);
 liffDone = initLiff();
 liffDone.then(() => { urlReady = true; syncURL(); });
-if (new URLSearchParams(location.search).get('site') === 'me') refreshMe();
-if (new URLSearchParams(location.search).get('site') === 'lib') loadLib();
+const startSite = urlParams().get('site');       // 從 Rich Menu 帶入的頁籤（可能暫存在 liff.state）
+if (startSite === 'me') refreshMe();
+if (startSite === 'lib') loadLib();
 </script>
 </body>
 </html>
