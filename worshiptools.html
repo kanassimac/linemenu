@@ -221,6 +221,8 @@
   .roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .role { padding: 4px 11px; border-radius: 10px; font-size: calc(16px * var(--fz)); font-weight: 800; color: var(--white); background: var(--blue); }
   .svc .kv { font-size: calc(16px * var(--fz)); }
+  .svc-tags { margin: -2px 0 8px; }
+  .svc-notes { margin: -6px 0 10px; }
   .svc-songs { margin-top: 8px; font-size: calc(16px * var(--fz)); color: var(--black); }
   .svc-songs b { color: var(--gray-4); font-weight: 600; margin-right: 6px; }
   .go { width: 100%; margin-top: 12px; height: 42px; border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--blue); background: var(--blue-lt); }
@@ -499,7 +501,7 @@ const LIFF_ID = '2007843015-jGJQsDWB';             // LINE 登入與分享；使
 const SUNDAY_SWITCH_HOUR = 13;                     // 主日當天幾點後切換到下一週
 const OTHER_SWITCH_HOUR = 22;                      // 非主日聚會當天幾點後視為結束
 const SITE_PARAM = { main: '本堂', xinxiu: '新秀', me: '個人', lib: '曲目' };
-const APP_VER = '1217a';                           // 版本號：顯示在歌庫查詢右上方，用來確認手機載入的是新版
+const APP_VER = '1217b';                           // 版本號：顯示在歌庫查詢右上方，用來確認手機載入的是新版
 const LYR_FUZZ = 0.8;                              // 歌詞搜尋「一般」門檻：每 5 個字容許錯 1 個字（1 = 必須完全相符）
 const LYR_FUZZ_LOOSE = 0.7;                        // 一般找不到任何歌時，自動改用「寬鬆」再找一次
 
@@ -634,14 +636,17 @@ function applyFresh(fresh) {
  * 從 LINE 選單開 liff.line.me/…?site=me 時，liff.init() 完成前 site 會先放在 liff.state
  * 這裡只讀不改，不影響 LIFF 初始化
  */
+const TAB_ALIAS = { personal: 'me', songs: 'lib' };   // 相容舊版 Rich Menu 的 ?tab= 參數
 function urlParams() {
-  const p = new URLSearchParams(location.search);
-  const st = p.get('liff.state');                    // 例如 "?site=me" 或 "/?site=me"
-  if (st && st.indexOf('?') > -1) {
-    const q = st.slice(st.indexOf('?') + 1).split('#')[0];
-    new URLSearchParams(q).forEach((v, k) => { if (!p.has(k)) p.set(k, v); });
+  const raw = new URLSearchParams(location.search), out = new URLSearchParams();
+  raw.forEach((v, k) => { if (k !== 'liff.state') out.set(k, v); });   // 同名參數以最後一個為準
+  let st = raw.get('liff.state') || '';               // 例如 "?site=me" 或 "/?site=me"
+  if (/%3F|%3D/i.test(st)) { try { st = decodeURIComponent(st); } catch (e) {} }   // 被多編碼一次時再解一次
+  if (st.indexOf('?') > -1) {                         // Rich Menu 帶入的參數優先於端點網址原有的參數
+    new URLSearchParams(st.slice(st.indexOf('?') + 1).split('#')[0]).forEach((v, k) => out.set(k, v));
   }
-  return p;
+  if (TAB_ALIAS[out.get('tab')]) out.set('site', TAB_ALIAS[out.get('tab')]);
+  return out;
 }
 
 function initFromURL() {
@@ -1578,6 +1583,7 @@ function renderMe() {
     const songs = (s.songs || []).map(x => ((S.data.songs[x.key] || {}).title || x.name) + (x.type === 'response' ? '（回應）' : ''));
     const rows = [['團練', s.practice], ['主領', s.leader], ['講員', s.speaker]]
       .filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    const tg = tagsHTML(s);                          // 聖餐主日／奉獻主日（與本堂、新秀頁籤相同）
     return `<section class="card svc ${isPast ? 'past' : ''}">
       <div class="svc-top">
         <span class="svc-date">${md(it.date)}（${WD[toDate(it.date).getDay()]}）</span>
@@ -1585,8 +1591,10 @@ function renderMe() {
         <span class="svc-label">${esc(it.label)}</span>
         ${isNext ? '<span class="next-tag">下次</span>' : ''}
       </div>
+      ${tg.chips ? `<div class="sub svc-tags">${tg.chips}</div>` : ''}${tg.notes ? `<div class="svc-notes">${tg.notes}</div>` : ''}
       <div class="roles">${it.roles.map(r => `<span class="role">${esc(r)}</span>`).join('')}</div>
       ${rows ? `<dl class="kv">${rows}</dl>` : ''}
+      ${eventsHTML(s)}
       <div class="svc-songs"><b>歌單</b>${songs.length ? esc(songs.join('、')) : '尚未公布'}</div>
       <button class="go" data-go="${esc(it.site)}|${it.date}">查看歌單與歌譜</button>
     </section>`;
