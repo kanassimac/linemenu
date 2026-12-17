@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>花蓮靈糧堂敬拜團員手冊｜2027 年版</title>
+<style>
+:root{
+  --fs:17px;
+  --c-primary:#6F9CC6;--c-primary-light:#DEE2E9;
+  --c-gold:#8EA2BE;--c-gold-light:#DEE2E9;
+  --c-text:#2C2C2A;--c-muted:#8EA2BE;
+  --c-border:#A4C4D8;--c-bg:#F4F7FA;--c-white:#FFFFFF;
+  --r:12px;--r-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;font-size:var(--fs);background:var(--c-bg);color:var(--c-text);line-height:1.8;-webkit-text-size-adjust:100%;}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:100;background:#6F9CC6;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px;}
+.topbar-left{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.topbar-label{color:#FFFFFF;font-size:12px;font-weight:700;}
+.tb-btn{background:rgba(255,255,255,.2);border:none;color:#FFFFFF;border-radius:6px;padding:5px 11px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;transition:background .15s;white-space:nowrap;}
+.tb-btn.active{background:rgba(255,255,255,.45);font-weight:700;}
+.tb-btn:active{background:rgba(255,255,255,.6);}
+.topbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+/* header */
+.header{background:var(--c-primary);color:#FFFFFF;padding:10px 18px 12px;text-align:center;}
+.header-name{font-size:1.2em;font-weight:700;letter-spacing:.05em;color:#FFFFFF;}
+.header-issue{font-size:1em;color:#FFFFFF;margin-top:4px;}
+/* goal */
+.goal{background:var(--c-gold-light);border-left:4px solid var(--c-gold);padding:14px 16px;text-align:center;}
+.goal .g-label{font-size:1em;font-weight:700;color:#2C2C2A;margin-bottom:4px;text-align:center;}
+.goal .g-main{font-size:1em;font-weight:700;color:#2C2C2A;margin-bottom:4px;text-align:center;}
+.goal ol{list-style:none;padding:0;}
+.goal li{font-size:1em;color:#2C2C2A;margin-bottom:3px;font-weight:400;text-align:center;}
+/* vision */
+.vision{background:#fff;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);padding:12px 16px;text-align:center;}
+.vision .v-label{font-size:1em;font-weight:700;color:#2C2C2A;display:block;margin-bottom:4px;text-align:center;}
+.vision .v-main{font-size:1em;font-weight:700;color:#2C2C2A;line-height:1.6;text-align:center;}
+.vision .v-sub{font-size:1em;color:#2C2C2A;line-height:1.75;text-align:center;}
+/* section */
+.section{margin:10px 10px 0;background:var(--c-white);border-radius:var(--r);overflow:hidden;border:1px solid var(--c-border);}
+/* accordion */
+.acc-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;gap:10px;}
+.acc-hd:active{background:var(--c-bg);}
+.acc-title{font-weight:700;font-size:1.2em;color:#2C2C2A;flex:1;text-align:center;}
+.acc-chev{width:18px;height:18px;border-right:2.5px solid #A4C4D8;border-bottom:2.5px solid #A4C4D8;transform:rotate(45deg);margin-top:-4px;transition:transform .2s;flex-shrink:0;}
+.acc-hd.open .acc-chev{transform:rotate(-135deg);margin-top:4px;}
+.acc-body{display:none;padding:0 15px 15px;border-top:1px solid var(--c-border);}
+.acc-body.open{display:block;}
+/* paragraph text */
+p,li{text-align:justify;}
+/* tables base */
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:1em;table-layout:fixed;}
+th{background:var(--c-primary-light);color:#2C2C2A;padding:8px 6px;font-weight:700;border:1px solid var(--c-border);text-align:center;vertical-align:middle;}
+td{padding:8px 6px;border:1px solid var(--c-border);vertical-align:middle;line-height:1.6;text-align:center;color:#2C2C2A;}
+tr:nth-child(even) td{background:#EEF2F6;}
+.td-left{text-align:left !important;}
+/* sub heading */
+.sub-hd{font-size:1em;font-weight:700;color:#2C2C2A;letter-spacing:.04em;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--c-border);}
+.sub-hd:first-child{margin-top:12px;}
+/* list（手冊條列） */
+.hb-list{padding-left:1.5em;margin-top:6px;}
+.hb-list li{margin-bottom:6px;}
+.hb-list ul{padding-left:1.2em;margin-top:4px;}
+.hb-list ul li{list-style:disc;margin-bottom:4px;}
+.warn{margin-top:6px;background:var(--c-bg);border-left:4px solid var(--c-primary);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:8px 12px;font-weight:700;}
+/* prayer-item 樣式（沿用為條目卡） */
+.prayer-item{padding:10px 0;border-bottom:1px dashed var(--c-border);font-size:1em;line-height:1.75;color:#2C2C2A;}
+.prayer-item:last-child{border-bottom:none;}
+/* hero / timeline / quote（沿用籌建消息樣式） */
+.bp-hero{margin-top:12px;background:linear-gradient(135deg,#46739F 0%,#6F9CC6 65%,#94B8D8 100%);border-radius:var(--r-sm);padding:18px 16px 16px;color:#FFFFFF;text-align:center;}
+.bp-hero p{text-align:center;color:#FFFFFF;}
+.bp-hero .bp-kicker{font-size:.85em;letter-spacing:.3em;opacity:.9;}
+.bp-hero .bp-head{font-size:1.35em;font-weight:700;line-height:1.5;margin:6px 0 8px;}
+.bp-hero .bp-line{font-size:.95em;line-height:1.7;}
+.bp-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
+.bp-tag{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);color:#FFFFFF;border-radius:999px;padding:2px 12px;font-size:.9em;font-weight:700;}
+.bp-tl{list-style:none;margin:14px 0 4px 8px;padding:0 0 0 18px;border-left:3px solid var(--c-border);}
+.bp-tl li{position:relative;padding:0 0 12px 6px;text-align:left;}
+.bp-tl li::before{content:"";position:absolute;left:-27px;top:.4em;width:15px;height:15px;border-radius:50%;background:#FFFFFF;border:3px solid var(--c-primary);box-sizing:border-box;}
+.bp-tl li.now::before{background:var(--c-primary);}
+.bp-tl li:last-child{padding-bottom:0;}
+.bp-tl .yr{display:block;font-weight:700;color:#46739F;}
+.bp-tl li.now .yr{color:#2C2C2A;}
+.bp-quote{margin-top:12px;background:var(--c-bg);border-left:4px solid var(--c-primary);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 12px;font-weight:700;text-align:left;}
+/* stat tiles */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.stat{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:10px 6px;text-align:center;}
+.stat .k{display:block;font-size:.85em;color:#2C2C2A;}
+.stat .v{display:block;font-size:1.25em;font-weight:700;color:#2C2C2A;line-height:1.4;}
+.stat.wide{grid-column:1/-1;}
+.stat.hl{background:var(--c-primary);border-color:var(--c-primary);}
+.stat.hl .k,.stat.hl .v{color:#FFFFFF;}
+/* role tiles（同工身分） */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.role{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:10px;}
+.role .rt{display:block;font-weight:700;font-size:1.1em;text-align:center;color:#46739F;}
+.role .rd{display:block;font-size:.92em;text-align:center;line-height:1.6;margin-top:4px;}
+/* gesture grid（手勢） */
+.gest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.gest{border:1px solid var(--c-border);border-radius:var(--r-sm);overflow:hidden;background:#fff;}
+.gest img{display:block;width:100%;height:auto;}
+.gest .cap{padding:6px 4px;text-align:center;font-weight:700;font-size:.95em;line-height:1.5;}
+.gest .cap small{display:block;font-weight:400;font-size:.85em;}
+.gest .cap .term{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed var(--c-border);font-weight:700;font-size:.8em;color:#46739F;line-height:1.5;}
+.mini-hd{font-weight:700;margin-top:12px;text-align:left;}
+/* 選歌思維 */
+.think{margin-top:10px;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:10px 12px;}
+.think .tq{font-weight:700;color:#46739F;margin-bottom:4px;text-align:left;}
+.think p+p{margin-top:6px;}
+.think .bp-tl{margin:10px 0 6px 8px;}
+.note{font-size:.85em;color:#5F6B7A;margin-top:6px;text-align:left;}
+a{color:#2C2C2A;text-decoration:underline;}
+</style>
+</head>
+<body>
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-label">字級</span>
+    <button class="tb-btn" id="fS" onclick="setFont(14)">小</button>
+    <button class="tb-btn active" id="fM" onclick="setFont(17)">中</button>
+    <button class="tb-btn" id="fL" onclick="setFont(20)">大</button>
+    <button class="tb-btn" id="fXL" onclick="setFont(23)">特大</button>
+  </div>
+  <div class="topbar-right">
+    <button class="tb-btn" onclick="collapseAll()">收合</button>
+    <button class="tb-btn" onclick="expandAll()">展開</button>
+  </div>
+</div>
+<!-- Header -->
+<div class="header">
+  <div class="header-name">敬拜團員手冊</div>
+</div>
+<!-- 教會異象（固定） -->
+<div class="vision">
+  <p class="v-label">【教會異象】</p>
+  <p class="v-main">倚靠聖靈的大能和引導</p>
+  <p class="v-main">創建在四方面榮耀神的健康教會</p>
+  <p class="v-sub">盡力促進基督身體的合一</p>
+  <p class="v-sub">生活中竭力遵行聖經教訓</p>
+  <p class="v-sub">禱告敬拜恩膏化與國度化</p>
+  <p class="v-sub">不斷拓展本地與海外宣教</p>
+</div>
+<!-- 內容區 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">教會年度目標</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p style="margin-top:10px;">敬拜團是教會異象的一部分，與牧養、門訓、福音、宣教同行；教會異象中的「禱告敬拜恩膏化與國度化」，正是交在我們手上的託付。我們是敬拜者，也是帶領者與教導者，帶領並教導會眾敬拜神，在敬拜中一同領受神話語中的應許與呼召，並看見這些應許與呼召如何藉著教會異象與年度目標，落實在個人、家庭、城市與國家。</p>
+    <p style="margin-top:8px;">所以，年度目標不是「每週都要唱年度主題」的硬性規定，而是團隊同心事奉的方向：讓異象在一整年的敬拜中反覆被唱出、被領受、被回應，直到它活在我們的生活中。</p>
+    <p style="margin-top:8px;">每一場敬拜不必涵蓋三項目標。教會鼓勵主領聚焦其中一項，在帶領時具體說出今天要傳達的是哪一項年度目標，或用自己的話分享，幫助會眾明白這一首詩歌要回應什麼、尋求什麼、委身什麼。</p>
+    <table>
+      <colgroup><col style="width:28%;"><col style="width:72%;"></colgroup>
+      <thead><tr><th colspan="2">年度目標一｜重整對齊主：竭力認識神的話並落實在生活中來磨塑屬靈生命</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;">選歌方向</td><td>神的話、悔改、更新、聖潔、順服</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <colgroup><col style="width:28%;"><col style="width:72%;"></colgroup>
+      <thead><tr><th colspan="2">年度目標二｜委身事奉主：積極接受裝備訓練來投入教會、職場與國度事工</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;">選歌方向</td><td>獻上自己、回應呼召、跟隨耶穌、彼此服事</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <colgroup><col style="width:28%;"><col style="width:72%;"></colgroup>
+      <thead><tr><th colspan="2">年度目標三｜投資傳揚主：努力擺上時間、金錢與其他資源來推動神國開展</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;">選歌方向</td><td>宣教、萬民敬拜、奉獻、差遣、神的國度</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">主日選歌</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p class="sub-hd">1. 選歌規範</p>
+    <ol class="hb-list">
+      <li><strong>敬拜詩歌三首為限</strong>：為了幫助會眾熟悉詩歌、投入敬拜，每場主日的敬拜詩歌最多三首，加上回應詩歌，最多四首。</li>
+      <li><strong>新歌</strong>：每次限一首（近三個月沒唱過即算新歌）。</li>
+      <li><strong>一個月前開歌</strong>：請在一個月前完成開歌。樂手和歌手的服事週期近，一個月內可能就有一到兩場服事，提早開歌，同工才有充足的時間消化和預備。選歌方向請參考下方第 3 點。</li>
+    </ol>
+    <p class="sub-hd">2. 選歌思維</p>
+    <p style="margin-top:6px;">選歌時，可以問自己三個問題。</p>
+    <div class="think">
+      <p class="tq">問題一｜這組歌最後一首，停在誰身上？</p>
+      <p><strong>說明：</strong>最後一首歌唱完，會眾的心停在哪裡，就會帶著什麼回家。所以要看看最後一首歌，是讓大家想到神、想到神要我們做什麼，還是只想到自己需要什麼。</p>
+      <p><strong>舉例：</strong>如果最後一首唱的是「求祢賜福我、保守我的家」，大家心裡想的是自己的需要。如果最後一首唱的是「我願順服祢、跟隨祢」，大家帶回家的是願意照著神的心意過生活。</p>
+    </div>
+    <div class="think">
+      <p class="tq">問題二｜這首歌是在敬拜神自己，還是把讚美當成換取結果的方法？</p>
+      <p><strong>說明：</strong>我們敬拜，是因為神值得，不是為了讓神替我們做事。向神求幫助沒有問題，要小心的是這種想法：「只要我讚美、我宣告，神就一定會成就。」這樣就把讚美當成交換的條件了。</p>
+      <p><strong>舉例：</strong>「祢是信實的，我要稱頌祢」，是在讚美神自己。「只要我們大聲讚美，鎖鏈就會斷開、病就會好」，讚美就變成一個開關，好像按下去，結果就會出來。</p>
+    </div>
+    <div class="think">
+      <p class="tq">問題三｜這組歌和信息，有沒有連成一個完整的脈絡？</p>
+      <p><strong>說明：</strong>敬拜不只是講道前的暖場。主領可以只選兩首敬拜詩歌，把第三首留到講道之後，讓大家用這首歌回應剛剛聽到的信息。這是建議的做法，不是規定。</p>
+      <ul class="bp-tl">
+        <li><span class="yr">第一首</span>敬拜詩歌</li>
+        <li><span class="yr">第二首</span>敬拜詩歌</li>
+        <li><span class="yr">牧者</span>信息</li>
+        <li class="now"><span class="yr">第三首</span>回應詩歌</li>
+      </ul>
+      <p><strong>舉例：</strong>這週的信息如果講「回應神的呼召」，前兩首先唱讚美神的歌；講完道之後，第三首唱一首表達「我願意被神使用」的歌，讓大家用歌聲回應神。</p>
+    </div>
+    <p class="sub-hd">3. 選歌方向</p>
+    <p class="mini-hd">3-1 年度目標</p>
+    <p style="margin-top:6px;">依三項年度目標選歌，各目標的選歌方向請見「教會年度目標」。</p>
+    <p class="mini-hd">3-2 每月例行</p>
+    <p style="margin-top:6px;">每月第一週為聖餐主日；第二及第四週為奉獻主日。</p>
+    <table>
+      <colgroup><col style="width:28%;"><col style="width:72%;"></colgroup>
+      <tbody>
+        <tr><td style="font-weight:700;">聖餐主日</td><td class="td-left">十字架、寶血立約、記念主、肢體合一、等候主再來</td></tr>
+        <tr><td style="font-weight:700;">奉獻主日</td><td class="td-left">感恩、奉獻、管家職分、神的國度</td></tr>
+      </tbody>
+    </table>
+    <p class="mini-hd">3-3 靈修進度</p>
+    <p style="margin-top:6px;">開歌時參看當週的教會靈修進度經文。每週靈修進度刊登在電子週報。</p>
+    <p class="mini-hd">3-4 節期活動</p>
+    <p style="margin-top:6px;">即使還不知道講題，也能從教會行事曆預想那一週的屬靈需要。</p>
+    <table>
+      <colgroup><col style="width:15%;"><col style="width:42.5%;"><col style="width:42.5%;"></colgroup>
+      <thead><tr><th>日期</th><th>那一週</th><th>選歌方向</th></tr></thead>
+      <tbody>
+        <tr><th colspan="3">上半年</th></tr>
+        <tr><td>2/7</td><td class="td-left">春節期間</td><td class="td-left">感恩、祝福、家庭</td></tr>
+        <tr><td>3/28</td><td class="td-left">復活節（前一天全國嚴肅會）</td><td class="td-left">十字架、復活、得勝、悔改</td></tr>
+        <tr><td>5/9</td><td class="td-left">母親節</td><td class="td-left">天父的愛、家庭、感恩</td></tr>
+        <tr><td>5/16</td><td class="td-left">聖靈降臨節</td><td class="td-left">聖靈的同在與工作</td></tr>
+        <tr><td>6/20</td><td class="td-left">亞庇短宣回來、門訓結業後</td><td class="td-left">差遣、回應呼召、委身</td></tr>
+        <tr><th colspan="3">下半年</th></tr>
+        <tr><td>8/1</td><td class="td-left">原住民族日</td><td class="td-left">合一、創造、列國列邦</td></tr>
+        <tr><td>9 月</td><td class="td-left">宣教月（9/26 宣教士差派禮）</td><td class="td-left">萬民敬拜、神的國度、獻上生命</td></tr>
+        <tr><td>10/31</td><td class="td-left">教會研經週之後</td><td class="td-left">渴慕神的話、真理、順服</td></tr>
+        <tr><td>11/28</td><td class="td-left">畢士大主日</td><td class="td-left">憐憫、愛人、服事</td></tr>
+        <tr><td>12/26</td><td class="td-left">感恩見證會</td><td class="td-left">救恩、神的信實、數算恩典</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ⑤ 同工的身分與主日帶領 -->
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">同工的身分與主日帶領</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p class="sub-hd">我們的服事，是幫助會眾專注於神</p>
+    <ol class="hb-list">
+      <li>音控、投影、樂手與主領彼此配搭</li>
+      <li>減少口語指令與流程中斷</li>
+      <li>留意動作、表情與言語是否使人分心</li>
+      <li>上台前就預備好自己的心</li>
+      <li>台上台下，都是敬拜者</li>
+    </ol>
+    <p class="bp-quote">今天的服事，有沒有幫助弟兄姊妹更專注於神？</p>
+    <p class="sub-hd">同工的四個身分</p>
+    <div class="role-grid">
+      <div class="role"><span class="rt">敬拜者</span><span class="rd">自己先來到神面前</span></div>
+      <div class="role"><span class="rt">代禱者</span><span class="rd">為會眾、團隊與教會的屬靈需要禱告</span></div>
+      <div class="role"><span class="rt">帶領者</span><span class="rd">幫助團隊與會眾一同回應神，不是完成聚會流程</span></div>
+      <div class="role"><span class="rt">牧養者</span><span class="rd">關心配搭同工的生命，建立彼此信任</span></div>
+    </div>
+    <p class="sub-hd">主日帶領的三個提醒</p>
+    <div class="prayer-item"><p><strong>1. 會前禱告後，不要重新開場</strong><br>承接禱告的氛圍，自然進入敬拜。</p></div>
+    <div class="prayer-item"><p><strong>2. 避免一直 Cue 流程</strong><br>必要的引導保留，讓會眾意識到神，而不是流程。</p></div>
+    <div class="prayer-item"><p><strong>3. 靈歌、方言之後，帶出悟性的禱告</strong><br>讓會眾明白並同心回應（林前 14:15、26）。</p></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">敬拜團隊須知</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p class="sub-hd">共同須知</p>
+    <ol class="hb-list">
+      <li>所有同工皆須是已受洗的基督徒。</li>
+      <li>穩定參與教會主日崇拜並委身小組半年以上。</li>
+      <li>需清楚認知自己在音樂事奉上的呼召，並委身於音樂敬拜的事奉。</li>
+      <li>敬拜團隊裡的同工在花蓮靈糧堂主要服事的區塊就是敬拜團，因此請同工注意服事的優先次序。（順序：委身花蓮靈糧堂→小組牧養→敬拜團服事→教會其它事工），因此建議同工們在參與任何其它服事時，請慎重衡量自身狀況。</li>
+      <li>服裝要求整齊、端莊。三不原則：不露肩、不露身、不露腿。</li>
+      <li>順服主領跟 MD 的帶領與權柄。</li>
+      <li>服事練團準時：主日樂手 9:45 前抵達，主領準時。</li>
+      <li>服事互換後，一定要通知排班同工。</li>
+      <li>休息制度：若經禱告後想退出敬拜團，請主動找敬拜部主責傳道同工商談，並請於前一季告知，以便安排服事輪值。</li>
+    </ol>
+    <p class="sub-hd">溝通管道</p>
+    <table>
+      <colgroup><col style="width:38%;"><col style="width:62%;"></colgroup>
+      <thead><tr><th>管道</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;">FB 社團<br>「花蓮靈糧堂｜敬拜、影音同工」</td><td class="td-left">主領發佈團練資訊與活動；「歌曲清單」資料庫</td></tr>
+        <tr><td style="font-weight:700;">教會官方 LINE@</td><td class="td-left">問題、建議與主日服事回饋（可用語音訊息）</td></tr>
+        <tr><td style="font-weight:700;">主日敬拜事工群組</td><td class="td-left">只發佈臨時通知（回應詩歌、聚會異動）</td></tr>
+        <tr><td style="font-weight:700;">各分工群組</td><td class="td-left">各分工內部協調</td></tr>
+      </tbody>
+    </table>
+      <p class="sub-hd">主領</p>
+    <p class="mini-hd">1. 開歌與活動發佈</p>
+    <ul class="hb-list" style="padding-left:1.2em;">
+      <li style="list-style:disc;">一個月前開歌：參看教會行事曆與靈修進度經文，選定歌單。</li>
+      <li style="list-style:disc;">最晚請於團練前兩週在 FB 發佈活動，並列出團練及主日日期、樂團（含歌手樂手）編制名單、敬拜歌曲及參考連結與歌曲段落（歌曲段落一起提供，可讓歌樂手提早預備）。</li>
+      <li style="list-style:disc;">音樂調性、曲風、歌序（橋段變化）於前一週先與 MD 確認詩歌調性與音樂曲風，並發佈在活動上告知團員，並提供符合要求的影音連結供團員參考練習。</li>
+    </ul>
+    <p class="warn">『請不要』在團練時才提出轉換調性或更改詩歌、大改歌序的要求！</p>
+    <p class="mini-hd">2. 帶領團隊練習</p>
+    <ul class="hb-list" style="padding-left:1.2em;">
+      <li style="list-style:disc;">「守時」決定團隊的品質，請大家遵守「團練集合時間」以維持練團的效率。至於樂器架設、場地預備等工作，應於團練時間前預備好，請協助並提醒相關同工。</li>
+      <li style="list-style:disc;">團練或敬拜時，音場控制與需求先以「內場」（耳機監聽）為主，內場調配好後再評估是否須調整外場狀況。（外場請放心交給音控同工）。</li>
+      <li style="list-style:disc;">主領與歌手的音量平衡、獨唱 Solo、合音等橋段請告知音控同工。</li>
+      <li style="list-style:disc;">服事完畢後請提醒同工們交回監聽設備、整理樂器。</li>
+    </ul>
+      <p class="sub-hd">樂手與歌手</p>
+    <p class="mini-hd">1. 前置預備</p>
+    <ul class="hb-list" style="padding-left:1.2em;">
+      <li style="list-style:disc;">主領於一個月前開歌，最晚於團練前兩週在 FB 發佈活動，請留意 FB 社團訊息。若尚未發佈，請主動聯絡主領。</li>
+      <li style="list-style:disc;">FB 社團內有提供「歌曲清單」資料庫，請自行列印歌譜並練習，並做好個人譜務整理的習慣（建議歌手把歌詞背熟）。</li>
+      <li style="list-style:disc;">拿到詩歌後，請先以發佈的影音連結為練習的範例。</li>
+      <li style="list-style:disc;">為能熟悉自己的聲音，平常練習時可錄音，這可以幫助你在服事技巧上的突破。</li>
+    </ul>
+    <p class="mini-hd">2. 團練須知</p>
+    <ul class="hb-list" style="padding-left:1.2em;">
+      <li style="list-style:disc;">團練是讓每個樂器做「整合」，而非「團體練習」，因此請在團練前充分練習，做好預備。</li>
+      <li style="list-style:disc;">請提前到場做好樂器的預備，並完成 Sound Check（聲音測試）。</li>
+      <li style="list-style:disc;">Sound Check 時，請按著音控同工的指示，還沒輪到時，請不要彈奏。</li>
+      <li style="list-style:disc;">樂手請一律佩戴耳機接上監聽系統。</li>
+      <li style="list-style:disc;">隨時注意主領手勢，全力配合支持主領。</li>
+      <li style="list-style:disc;">團練過程中有任何問題，請於團練時提出，主日服事時切勿再提出任何細節的調整。</li>
+      <li style="list-style:disc;">團練完畢後，請將樂器復原、協助場地恢復（蓋上防塵布、收線等）。</li>
+    </ul>
+    <p class="mini-hd">3. 服事須知</p>
+    <ul class="hb-list" style="padding-left:1.2em;">
+      <li style="list-style:disc;">盡全力配合主領在帶領敬拜時的動作或是需求。例如：禱告時麥克風請貼近嘴巴大聲禱告，不要放生主領。</li>
+      <li style="list-style:disc;">服事完畢後，請將歌詞（譜）帶走，協助場地恢復。</li>
+    </ul>
+      <p class="sub-hd">團隊中各服事人員的配搭服事</p>
+    <ul class="hb-list" style="padding-left:1.2em;margin-top:12px;">
+      <li style="list-style:disc;">留意歌手間眼神互動，養成彼此觀看的習慣，有助於聲音同步。</li>
+      <li style="list-style:disc;">有唱和音請事先告知，方便團隊知道如何配搭。</li>
+      <li style="list-style:disc;">歌手可以事先練好合音並與主領討論哪個段落進入。</li>
+      <li style="list-style:disc;">歌曲銜接中，若主領指示歌曲繼續，即便主領沒進歌，歌手都應再進歌時機點進歌。</li>
+      <li style="list-style:disc;">帶領團隊有禱告分享的時間，建議 15~20 分鐘。</li>
+      <li style="list-style:disc;">衡量團隊狀況，適度要求團員的技巧，但不要要求完全與 CD 一樣。</li>
+      <li style="list-style:disc;">音控與字幕同工都是敬拜團的一員，在分享或禱告中不要忽略他們。</li>
+      <li style="list-style:disc;">字幕請於要唱下一句之前投放，並留意句子與句子間的空白長度。自由敬拜時請不要放字幕避免會眾分心。</li>
+    </ul>
+    </div>
+</div>
+
+<div class="section">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">手勢與歌曲段落</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <p class="sub-hd">手勢</p>
+    <div class="gest-grid">
+      <div class="gest"><img src="images/敬拜手冊-手勢-從頭開始.jpg" alt="從頭開始"><div class="cap">從頭開始</div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-進入副歌.jpg" alt="進入副歌"><div class="cap">進入副歌</div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-進入橋段.jpg" alt="進入橋段"><div class="cap">進入橋段<small>Bridge 或 Pre-Chorus</small></div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-重覆尾句.jpg" alt="重覆尾句"><div class="cap">重覆尾句</div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-升調.jpg" alt="升調"><div class="cap">升調</div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-歌曲結束.jpg" alt="歌曲結束，或音樂停止"><div class="cap">歌曲結束，或音樂停止<small>大部份指鼓手</small></div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-手指擺動.jpg" alt="手指擺動"><div class="cap">手指擺動</div></div>
+      <div class="gest"><img src="images/敬拜手冊-手勢-食指劃圈.jpg" alt="食指劃圈"><div class="cap">食指劃圈</div></div>
+    </div>
+    <p class="note" style="font-size:.95em;color:#2C2C2A;">「手指擺動」及「食指劃圈」皆可用於自由敬拜、間奏、樂器彈奏的通用手勢。</p>
+    <div class="gest-grid">
+      <div class="gest"><img src="images/敬拜手冊-手勢-換下一首歌.jpg" alt="換下一首歌"><div class="cap">換下一首歌<small>手掌左右擺動</small></div></div>
+    </div>
+    <p class="sub-hd">歌曲段落術語</p>
+    <table>
+      <colgroup><col style="width:45%;"><col style="width:55%;"></colgroup>
+      <thead><tr><th>術語／簡稱</th><th>中文解釋</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;">Intro／In</td><td class="td-left">前奏</td></tr>
+        <tr><td style="font-weight:700;">Verse／V</td><td class="td-left">主歌</td></tr>
+        <tr><td style="font-weight:700;">Pre-Chorus／PC</td><td class="td-left">副歌前</td></tr>
+        <tr><td style="font-weight:700;">Chorus／Ch</td><td class="td-left">副歌</td></tr>
+        <tr><td style="font-weight:700;">Bridge／BD</td><td class="td-left">橋段</td></tr>
+        <tr><td style="font-weight:700;">Free Worship／FW</td><td class="td-left">自由敬拜</td></tr>
+        <tr><td style="font-weight:700;">Ending／E</td><td class="td-left">尾句</td></tr>
+        <tr><td style="font-weight:700;">Outro</td><td class="td-left">尾奏</td></tr>
+        <tr><td style="font-weight:700;">Session</td><td class="td-left">特殊對點設計</td></tr>
+        <tr><td style="font-weight:700;">Break Down</td><td class="td-left">整體弱下</td></tr>
+        <tr><td style="font-weight:700;">BuildUp</td><td class="td-left">漸強</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 2027 敬拜同工大聚 -->
+<div class="section" style="margin-bottom:10px;">
+  <div class="acc-hd" onclick="toggle(this)">
+    <div class="acc-title">2027 敬拜同工大聚</div>
+    <div class="acc-chev"></div>
+  </div>
+  <div class="acc-body">
+    <div class="stat-grid">
+      <div class="stat"><span class="k">第一次</span><span class="v">2/14</span><span class="k">新秀</span></div>
+      <div class="stat"><span class="k">第二次</span><span class="v">5/23</span><span class="k">本堂</span></div>
+      <div class="stat"><span class="k">第三次</span><span class="v">8/1</span><span class="k">新秀</span></div>
+      <div class="stat"><span class="k">第四次</span><span class="v">11/14</span><span class="k">本堂</span></div>
+    </div>
+  </div>
+</div>
+<script>
+function toggle(hd){
+  hd.classList.toggle('open');
+  hd.nextElementSibling.classList.toggle('open');
+}
+function expandAll(){
+  document.querySelectorAll('.acc-hd').forEach(h=>{
+    h.classList.add('open');
+    h.nextElementSibling.classList.add('open');
+  });
+}
+function collapseAll(){
+  document.querySelectorAll('.acc-hd').forEach(h=>{
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+}
+const fontMap={fS:14,fM:17,fL:20,fXL:23};
+function setFont(sz){
+  document.documentElement.style.setProperty('--fs',sz+'px');
+  Object.entries(fontMap).forEach(([id,s])=>{
+    document.getElementById(id).classList.toggle('active',s===sz);
+  });
+}
+</script>
+</body>
+</html>
