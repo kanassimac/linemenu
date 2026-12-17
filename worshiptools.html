@@ -69,8 +69,22 @@
   .roster-toggle { display: flex; align-items: center; gap: 4px; margin-top: 12px; padding: 6px 0 0; width: 100%;
                    border-top: 1px dashed var(--gray-2); font-size: calc(16px * var(--fz)); font-weight: 600; color: var(--blue); }
   .roster-toggle svg { transition: transform .2s; }
-  .roster-toggle.open svg { transform: rotate(180deg); }
+  .roster-toggle.open svg { transform: rotate(180deg); }
   .roster { margin-top: 8px; }
+
+  /* ── 【新增】日期下方：聖餐主日／奉獻主日；服事名單之前：教會活動 ── */
+  .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+  .sub .type { margin-top: 0; }
+  .stag { display: inline-block; padding: 1px 10px; border-radius: 10px; font-size: calc(13px * var(--fz)); font-weight: 800; }
+  .stag.communion { color: #A33A2E; background: #FBEAE7; }
+  .stag.offering { color: #9A5A12; background: var(--orange-lt); }
+  .stag-note { margin-top: 4px; font-size: calc(14px * var(--fz)); font-weight: 600; color: #9A5A12; }
+  .events { margin-top: 12px; padding: 10px 12px; border-radius: 12px; border-left: 4px solid var(--orange); background: var(--orange-lt); }
+  .events-h { margin-bottom: 2px; font-size: calc(13px * var(--fz)); font-weight: 800; color: #9A5A12; letter-spacing: .04em; }
+  .events ul { list-style: none; }
+  .events li { padding: 3px 0; font-size: calc(16px * var(--fz)); font-weight: 700; line-height: 1.5; }
+  .events .ed { margin-right: 6px; font-size: calc(14px * var(--fz)); font-weight: 600; color: var(--gray-4); }
+  .events .en { display: block; font-size: calc(14px * var(--fz)); font-weight: 500; color: var(--gray-4); }
 
   /* ── 播放器卡：影片 → 功能鈕 → 歌詞／歌譜 → 曲目清單 ── */
   .player { padding: 16px; }
@@ -485,7 +499,7 @@ const LIFF_ID = '2007843015-jGJQsDWB';             // LINE 登入與分享；使
 const SUNDAY_SWITCH_HOUR = 13;                     // 主日當天幾點後切換到下一週
 const OTHER_SWITCH_HOUR = 22;                      // 非主日聚會當天幾點後視為結束
 const SITE_PARAM = { main: '本堂', xinxiu: '新秀', me: '個人', lib: '曲目' };
-const APP_VER = '1211c';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
+const APP_VER = '1216a';                           // 版本號：顯示在曲目查詢右上方，用來確認手機載入的是新版
 const LYR_FUZZ = 0.8;                              // 歌詞搜尋「一般」門檻：每 5 個字容許錯 1 個字（1 = 必須完全相符）
 const LYR_FUZZ_LOOSE = 0.7;                        // 一般找不到任何歌時，自動改用「寬鬆」再找一次
 
@@ -688,6 +702,26 @@ function ytId(url) {
   return m ? m[1] : '';
 }
 
+/**
+ * 【新增】日期下方：聖餐主日／奉獻主日（GAS 依日期自動標記，tags 欄位）
+ * 奉獻主日的說明（為宣教工人訓練中心及經常費禱告）顯示在標記下一行
+ */
+function tagsHTML(s) {
+  const tags = s.tags || [];                       // 舊版快取資料沒有 tags，視為沒有標記
+  return {
+    chips: tags.map(t => `<span class="stag ${t.name === '聖餐主日' ? 'communion' : 'offering'}">${esc(t.name)}</span>`).join(''),
+    notes: tags.filter(t => t.note).map(t => `<div class="stag-note">${esc(t.note)}</div>`).join('')
+  };
+}
+/** 【新增】服事名單之前：後台「重要活動」勾選的教會活動（events 欄位） */
+function eventsHTML(s) {
+  const evs = s.events || [];
+  if (!evs.length) return '';
+  return `<div class="events"><div class="events-h">教會活動</div><ul>${evs.map(ev =>
+    `<li><span class="ed">${md(ev.date)}（${WD[toDate(ev.date).getDay()]}）</span>${esc(ev.title)}${ev.note ? `<span class="en">${esc(ev.note)}</span>` : ''}</li>`
+  ).join('')}</ul></div>`;
+}
+
 function renderService() {
   resetPlayer();
   const s = currentService();
@@ -701,16 +735,19 @@ function renderService() {
     .filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
   const roster = Object.entries(s.roster || {}).filter(r => r[1])
     .map(r => `<dt>${esc(r[0].replace('禱告&報告', '禱告報告'))}</dt><dd>${esc(r[1])}</dd>`).join('');
+  const tg = tagsHTML(s);
 
   let html = `
   <section class="card info">
     <div class="info-top">
       <div>
         <div class="when">${md(s.date)}（${WD[d.getDay()]}）</div>
-        <span class="type">${esc(S.site)}｜${esc(s.label)}</span>
+        <div class="sub"><span class="type">${esc(S.site)}｜${esc(s.label)}</span>${tg.chips}</div>
+        ${tg.notes}
       </div>
     </div>
     <dl class="kv">${rows}</dl>
+    ${eventsHTML(s)}
     ${roster ? `<button class="roster-toggle${WIDE.matches ? ' open' : ''}" id="rosterBtn">服事名單 ${ICON.chev}</button>
     <dl class="kv roster" id="roster"${WIDE.matches ? '' : ' hidden'}>${roster}</dl>` : ''}
   </section>`;
@@ -1641,7 +1678,7 @@ function libMatches() {
  * 4. 整首歌詞串成一段比對，跨兩句的片段也找得到
  */
 // 標點與符號（半形、全形、中文標點、各種引號破折號）：不用 \p{P}，避免舊手機無法解析而整頁失效
-const LYR_PUNCT = /[\s\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E\u00A0-\u00BF\u2000-\u206F\u2E00-\u2E7F\u3000-\u303F\uFE30-\uFE4F\uFF00-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65]/g;
+const LYR_PUNCT = /[\s!-/:-@[-`{-~ -¿ -⁯⸀-⹿　-〿︰-﹏＀-／：-＠［-｀｛-･]/g;
 function normLyr(s) {
   return String(s || '').toLowerCase()
     .replace(/[祢妳]/g, '你').replace(/[祂她它牠]/g, '他').replace(/裏/g, '裡')
