@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KTV 導唱播放器</title>
+<meta name="claude:search" content="在瀏覽器裡播放卡拉 OK 影片的播放器。使用者載入同一首歌的伴唱版與原唱版兩個檔案，兩者同步播放，可一鍵切換伴唱或導唱，並調整導唱人聲的大小。深色舞台畫面加上大型切換鍵，類似 KTV 點歌機的原唱導唱鍵，附歌單與自動配對檔名。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#150c17;--panel:#221429;--deep:#0e0710;--line:#3b2843;--ink:#f6eef3;--mute:#bba9ba;--on:#ff4f6d;--off:#35d0c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;background:var(--line);padding:0 14px}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--off);outline-offset:2px}
+.mute{color:var(--mute);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 16px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:900}
+header p{margin:0}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+</style>
+<header>
+  <h1>KTV 導唱播放器</h1>
+  <p class="mute">伴唱檔與原唱檔同步播放，一鍵切換導唱。檔案只在你的瀏覽器裡播放，不會上傳。</p>
+</header>
+
+<main>
+<style>
+#player{background:#000;border-radius:16px;overflow:hidden;position:relative}
+#stage{position:relative;aspect-ratio:16/9;background:#000}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+#stage video.show{display:block}
+#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:14px;padding:24px;color:var(--mute)}
+#empty b{font-size:clamp(22px,3.2vw,36px);color:var(--ink);line-height:1.2}
+#empty .pick{justify-self:center}
+#badge{position:absolute;top:14px;right:14px;padding:6px 18px;border-radius:999px;font-weight:900;font-size:clamp(18px,2.6vw,30px);opacity:.35;transition:opacity .3s;pointer-events:none;display:none}
+#badge.show{opacity:1}
+#msg,#novid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);padding:14px 20px;border-radius:12px;text-align:center;max-width:90%}
+#msg{display:none}
+#bar{background:var(--panel);padding:10px 14px 14px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+input[type=range]{accent-color:var(--off);height:44px;width:100%;margin:0}
+.t{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);min-width:3.2em}
+#td{text-align:end}
+.ic{width:48px;padding:0;display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:currentColor}
+#playBtn{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--deep)}
+#vocalBtn{display:flex;padding:4px;gap:4px;background:var(--deep);border-radius:14px;min-height:56px;margin-inline:auto}
+#vocalBtn span{padding:0 20px;display:grid;place-items:center;border-radius:10px;font-weight:900;font-size:19px;color:var(--mute);transition:background .12s}
+#vocalBtn:not(.on) .a{background:var(--off);color:#062320}
+#vocalBtn.on .b{background:var(--on);color:#2a0710}
+.sl{display:flex;align-items:center;gap:8px;flex:1 1 220px}
+.sl label{font-size:14px;color:var(--mute);white-space:nowrap}
+.sl input{flex:1;width:auto}
+.sl output{font-size:14px;width:3.4em;text-align:end;font-variant-numeric:tabular-nums}
+#level{accent-color:var(--on)}
+#player:fullscreen{border-radius:0;display:flex;flex-direction:column}
+#player:fullscreen #stage{flex:1;aspect-ratio:auto}
+#player:-webkit-full-screen{border-radius:0;display:flex;flex-direction:column;width:100%;height:100%}
+#player:-webkit-full-screen #stage{flex:1;aspect-ratio:auto}
+#player.pfs{position:fixed;inset:0;z-index:50;border-radius:0;display:flex;flex-direction:column}
+#player.pfs #stage{flex:1;aspect-ratio:auto}
+</style>
+<section id="player" aria-label="播放器">
+  <div id="stage">
+    <video id="vK" playsinline preload="auto"></video>
+    <video id="vV" playsinline preload="auto"></video>
+    <div id="empty">
+      <b>選一首歌開始唱</b>
+      <span>每首歌準備兩個檔案：伴唱版（KALA）與原唱版</span>
+      <label class="pick">加入歌曲檔案<input class="sr" type="file" id="files2" multiple accept="video/*,audio/*,.mp4,.m4v,.mov,.webm,.mp3,.m4a,.wav"></label>
+    </div>
+    <div id="novid" hidden>這個檔案沒有畫面，只有聲音</div>
+    <div id="msg" role="status"></div>
+    <div id="badge" aria-hidden="true">伴唱</div>
+  </div>
+  <div id="bar">
+    <div class="row">
+      <span class="t" id="tc">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="播放進度" style="flex:1">
+      <span class="t" id="td">0:00</span>
+    </div>
+    <div class="row">
+      <button class="ic" id="prevBtn" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ic" id="playBtn" aria-label="播放"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button class="ic" id="nextBtn" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button id="vocalBtn" aria-pressed="false" aria-label="切換伴唱或導唱（快捷鍵 V）"><span class="a">伴唱</span><span class="b">導唱</span></button>
+      <button class="ic" id="fsBtn" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="sl"><label for="level">導唱人聲</label><input type="range" id="level" min="0" max="100" step="5" value="100"><output id="levelOut">100%</output></div>
+      <div class="sl"><label for="vol">總音量</label><input type="range" id="vol" min="0" max="100" step="1" value="90"><output id="volOut">90%</output></div>
+    </div>
+  </div>
+</section>
+
+<style>
+aside{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:16px;padding:16px}
+.card h2{font-size:19px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.card p{margin:8px 0}
+.pick{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--off);color:#062320;font-weight:700;cursor:pointer}
+#list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#list li{background:var(--deep);border-radius:12px;padding:8px;display:grid;gap:6px;border:2px solid transparent}
+#list li.cur{border-color:var(--on)}
+.song{background:none;text-align:start;display:grid;gap:2px;padding:4px 6px;width:100%}
+.song b{font-size:16px}
+.song span{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.act{display:flex;gap:6px;justify-content:flex-end}
+.act button{min-height:36px;font-size:14px;padding:0 12px}
+.warn{color:#ffb4c0;font-size:14px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;min-height:36px;font-weight:500}
+.f{display:grid;gap:4px;margin:10px 0;font-size:14px;color:var(--mute)}
+.f input[type=text],select{background:var(--deep);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;font-size:16px;color:var(--ink)}
+.f input[type=file]{font-size:14px}
+.inl{display:flex;gap:8px;align-items:center}
+.inl button{min-height:40px;padding:0 10px;font-size:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14px}
+dt kbd{background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font:inherit}
+dd{margin:0;color:var(--mute)}
+body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;border:3px dashed var(--off);border-radius:20px;background:rgba(21,12,23,.85);display:grid;place-items:center;font-size:28px;font-weight:900;z-index:60}
+</style>
+<aside>
+  <section class="card">
+    <h2>歌單 <span class="mute" id="count"></span></h2>
+    <label class="pick">加入歌曲檔案<input class="sr" type="file" id="files" multiple accept="video/*,audio/*,.mp4,.m4v,.mov,.webm,.mp3,.m4a,.wav"></label>
+    <p class="mute">可一次選多個檔案，依檔名自動配對。檔名含 KALA、伴奏、伴唱、卡拉、Inst、off vocal 的視為伴唱檔，其餘視為原唱檔。也可以直接把檔案拖進頁面。</p>
+    <ol id="list"></ol>
+    <p class="warn" id="warn"></p>
+    <details>
+      <summary>手動配對一首歌</summary>
+      <label class="f">伴唱檔（KALA）<input type="file" id="mK" accept="video/*,audio/*"></label>
+      <label class="f">原唱檔（有人聲）<input type="file" id="mV" accept="video/*,audio/*"></label>
+      <label class="f">歌名（可空白）<input type="text" id="mName" autocomplete="off"></label>
+      <button id="mAdd">加入歌單</button>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>設定</h2>
+    <label class="f">畫面使用
+      <select id="screen"><option value="k">伴唱檔的影片</option><option value="v">原唱檔的影片</option></select>
+    </label>
+    <div class="f">
+      <span>原唱檔對齊微調：<output id="offOut">0 ms</output></span>
+      <input type="range" id="off" min="-1000" max="1000" step="10" value="0" aria-label="原唱檔對齊微調（毫秒）">
+      <div class="inl"><button id="offM">早 10 ms</button><button id="offP">晚 10 ms</button><button id="off0">歸零</button></div>
+      <span>兩個檔案開頭不一樣長時才需要調。調到切換導唱時伴奏不會跳動、沒有回音感即可。</span>
+    </div>
+    <label class="inl" style="min-height:44px"><input type="checkbox" id="auto" checked style="width:20px;height:20px">播完自動下一首</label>
+    <p class="mute" id="mode">尚未載入歌曲</p>
+  </section>
+
+  <section class="card">
+    <h2>快捷鍵</h2>
+    <dl>
+      <dt><kbd>V</kbd></dt><dd>切換伴唱與導唱</dd>
+      <dt><kbd>空白鍵</kbd></dt><dd>播放或暫停</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>倒退或快轉 5 秒</dd>
+      <dt><kbd>N</kbd></dt><dd>下一首</dd>
+      <dt><kbd>F</kbd></dt><dd>全螢幕</dd>
+    </dl>
+  </section>
+</aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const vK=$('vK'),vV=$('vV');
+const S={songs:[],cur:-1,ctx:null,mode:'',buf:{k:null,v:null},src:{k:null,v:null},playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,level:1,vol:.9,off:0,screen:'k',auto:true,urls:[],load:0,dragging:false};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+// iPhone 靜音鍵開啟時 Web Audio 會沒聲音，Safari 17 以上可改成「播放」類型
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+
+// ===== 音訊線路：伴唱 gK、原唱 gV 兩路，匯入總音量 master =====
+function ensureCtx(){
+  if(S.ctx)return;
+  const C=window.AudioContext||window.webkitAudioContext;
+  S.ctx=new C();
+  S.master=S.ctx.createGain();S.gK=S.ctx.createGain();S.gV=S.ctx.createGain();
+  S.gK.connect(S.master);S.gV.connect(S.master);S.master.connect(S.ctx.destination);
+  S.master.gain.value=S.vol;S.gK.gain.value=1;S.gV.gain.value=0;
+  applyMix(.005);
+}
+// 相容模式才用：讓兩個 <video> 的聲音也走同一組音量控制
+function ensureEl(){
+  if(S.eK)return;
+  S.eK=S.ctx.createMediaElementSource(vK);S.eV=S.ctx.createMediaElementSource(vV);
+  S.eK.connect(S.gK);S.eV.connect(S.gV);
+}
+function ramp(g,val,r){const t=S.ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(val,t+Math.max(r,.005))}
+// 關鍵：伴唱×(1-v) + 原唱×v = 伴奏 + v×人聲。伴奏音量不變，只有人聲隨 v 變大變小
+function applyMix(r=.02){
+  if(!S.ctx)return;
+  const v=S.vocalOn?S.level:0;
+  ramp(S.gK,1-v,r);ramp(S.gV,v,r);
+}
+
+function decode(file){
+  return file.arrayBuffer().then(ab=>new Promise((res,rej)=>{
+    const p=S.ctx.decodeAudioData(ab,res,rej);
+    if(p&&p.then)p.then(res,rej);
+  }));
+}
+function meta(el){
+  return new Promise((res,rej)=>{
+    if(el.readyState>=1)return res();
+    const ok=()=>{clean();res()},bad=()=>{clean();rej(el.error)},clean=()=>{el.removeEventListener('loadedmetadata',ok);el.removeEventListener('error',bad)};
+    el.addEventListener('loadedmetadata',ok);el.addEventListener('error',bad);
+  });
+}
+function msg(t){const m=$('msg');m.textContent=t;m.style.display=t?'block':'none'}
+
+// ===== 載入一首歌：優先把兩個音軌解碼進記憶體（取樣級同步），失敗才用相容模式 =====
+async function loadSong(i,autoplay){
+  if(i<0||i>=S.songs.length)return;
+  stop();
+  const id=++S.load;S.cur=i;const s=S.songs[i];
+  S.urls.forEach(u=>URL.revokeObjectURL(u));
+  S.urls=[URL.createObjectURL(s.k),URL.createObjectURL(s.v)];
+  vK.src=S.urls[0];vV.src=S.urls[1];
+  S.buf={k:null,v:null};S.dur=0;S.paused=0;S.mode='';
+  ensureCtx();S.ctx.resume().catch(()=>{});
+  renderList();renderTime();
+  msg('正在讀取音訊，影片較大時需要幾秒鐘…');
+  let mode='buffer';
+  try{
+    const [bk,bv]=await Promise.all([decode(s.k),decode(s.v)]);
+    if(id!==S.load)return;
+    S.buf={k:bk,v:bv};S.dur=bk.duration;
+  }catch(e){
+    if(id!==S.load)return;
+    mode='element';
+    try{
+      ensureEl();
+      await Promise.all([meta(vK),meta(vV)]);
+      if(id!==S.load)return;
+      S.dur=vK.duration||0;
+    }catch(e2){
+      if(id!==S.load)return;
+      msg('這首歌的檔案瀏覽器無法播放，請轉成 MP4（H.264＋AAC）或 MP3 再試。');
+      $('mode').textContent='無法播放';return;
+    }
+  }
+  S.mode=mode;
+  vK.muted=vV.muted=(mode==='buffer');
+  await meta(vis()).catch(()=>{});
+  if(id!==S.load)return;
+  msg('');showScreen();
+  $('mode').textContent=mode==='buffer'?'精準同步模式：兩個音軌已載入，人聲量可任意調整。':'相容模式：同步精度較低，人聲量建議只用 0% 或 100%，避免回音感。';
+  $('badge').style.display='block';renderVocal();renderTime();renderList();
+  if(autoplay)play();
+}
+
+const vis=()=>S.screen==='k'?vK:vV;
+const hid=()=>S.screen==='k'?vV:vK;
+const vidTarget=p=>S.screen==='v'?Math.max(0,p+S.off):p;
+function showScreen(){
+  const a=vis(),b=hid();
+  a.classList.add('show');b.classList.remove('show');
+  $('novid').hidden=!(a.readyState>=1&&!a.videoWidth);
+  if(S.mode==='buffer'){
+    b.pause();
+    a.currentTime=vidTarget(pos());
+    if(S.playing)a.play().catch(()=>{});
+  }
+}
+
+function pos(){
+  if(!S.playing)return S.paused;
+  if(S.mode==='buffer')return Math.min(S.dur,Math.max(S.p0,S.ctx.currentTime-S.t0+S.p0));
+  return vK.currentTime;
+}
+
+function mk(key,buf,g,off,when){
+  if(off>=buf.duration)return;
+  const s=S.ctx.createBufferSource();s.buffer=buf;s.connect(g);
+  s.start(when,Math.max(0,off));S.src[key]=s;
+  if(key==='k')s.onended=()=>{if(S.src.k===s&&S.playing)end()};
+}
+function stopSrc(){
+  for(const k of ['k','v']){const s=S.src[k];if(s){S.src[k]=null;try{s.stop()}catch(e){}s.disconnect()}}
+}
+// 兩個音軌用同一個起始時間點啟動，誤差為零
+function startBuf(p){
+  stopSrc();
+  const when=S.ctx.currentTime+.05;
+  mk('k',S.buf.k,S.gK,p,when);
+  const pv=p+S.off;
+  if(pv>=0)mk('v',S.buf.v,S.gV,pv,when);else mk('v',S.buf.v,S.gV,0,when-pv);
+  S.t0=when;S.p0=p;
+}
+
+async function play(){
+  if(!S.mode){if(S.cur<0&&S.songs.length)loadSong(0,true);return}
+  ensureCtx();S.ctx.resume().catch(()=>{});
+  if(S.playing)return;
+  let p=S.paused;if(p>=S.dur-.1)p=0;
+  S.playing=true;renderPlay();
+  if(S.mode==='buffer'){
+    startBuf(p);const a=vis();a.currentTime=vidTarget(p);a.play().catch(()=>{});
+  }else{
+    vK.currentTime=p;vV.currentTime=Math.max(0,p+S.off);
+    try{await Promise.all([vK.play(),vV.play()])}
+    catch(e){S.playing=false;vK.pause();vV.pause();renderPlay();msg('瀏覽器擋下了播放，請再按一次播放鍵。');setTimeout(()=>msg(''),2500);return}
+  }
+  tick();
+}
+function pause(){
+  if(!S.playing)return;
+  S.paused=pos();S.playing=false;stopSrc();
+  vK.pause();vV.pause();vK.playbackRate=vV.playbackRate=1;
+  renderPlay();renderTime();
+}
+function stop(){pause();S.paused=0}
+function end(){
+  if(!S.playing)return;
+  pause();S.paused=0;
+  if(S.auto&&S.cur<S.songs.length-1)loadSong(S.cur+1,true);else seek(0);
+}
+function seek(p){
+  if(!S.mode)return;
+  p=Math.max(0,Math.min(S.dur-.05,p));
+  if(S.mode==='buffer'){
+    if(S.playing)startBuf(p);else S.paused=p;
+    vis().currentTime=vidTarget(p);
+  }else{
+    if(!S.playing)S.paused=p;
+    vK.currentTime=p;vV.currentTime=Math.max(0,p+S.off);
+  }
+  renderTime();
+}
+
+// 影片跟著音訊走：差太多就直接跳，差一點就微調播放速度追上
+function nudge(el,t){
+  if(!(t<el.duration))return;
+  const d=el.currentTime-t;
+  if(Math.abs(d)>.3){el.currentTime=t;el.playbackRate=1}
+  else if(Math.abs(d)>.03)el.playbackRate=1-Math.max(-.08,Math.min(.08,d));
+  else if(el.playbackRate!==1)el.playbackRate=1;
+}
+let raf=0;
+function tick(){
+  cancelAnimationFrame(raf);
+  const step=()=>{
+    if(!S.playing)return;
+    const p=pos();
+    if(S.mode==='buffer'){
+      const a=vis();
+      if(!a.seeking&&a.readyState>=2)nudge(a,vidTarget(p));
+      if(a.paused&&!a.ended&&vidTarget(p)<a.duration)a.play().catch(()=>{});
+      if(p>=S.dur-.02)return end();
+    }else{
+      if(!vK.seeking&&!vV.seeking)nudge(vV,Math.max(0,vK.currentTime+S.off));
+    }
+    renderTime();raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+vK.addEventListener('ended',()=>{if(S.mode==='element'&&S.playing)end()});
+
+// ===== 導唱切換 =====
+let bt;
+function toggleVocal(on=!S.vocalOn){
+  S.vocalOn=on;ensureCtx();applyMix();renderVocal();
+  const b=$('badge');b.classList.add('show');clearTimeout(bt);bt=setTimeout(()=>b.classList.remove('show'),1500);
+}
+function renderVocal(){
+  const btn=$('vocalBtn'),b=$('badge');
+  btn.classList.toggle('on',S.vocalOn);btn.setAttribute('aria-pressed',S.vocalOn);
+  b.textContent=S.vocalOn?'導唱':'伴唱';
+  b.style.background=S.vocalOn?'var(--on)':'var(--off)';
+  b.style.color=S.vocalOn?'#2a0710':'#062320';
+}
+
+// ===== 畫面更新 =====
+function renderTime(){
+  const p=pos();
+  if(!S.dragging){$('seek').value=S.dur?Math.round(p/S.dur*1000):0;$('tc').textContent=fmt(p)}
+  $('td').textContent=fmt(S.dur);
+}
+function renderPlay(){
+  $('playIcon').setAttribute('d',S.playing?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5v14l11-7z');
+  $('playBtn').setAttribute('aria-label',S.playing?'暫停':'播放');
+}
+function renderList(){
+  $('list').innerHTML=S.songs.map((s,i)=>`<li class="${i===S.cur?'cur':''}"><button class="song" data-i="${i}"><b>${i+1}. ${esc(s.name)}</b><span>伴唱：${esc(s.k.name)}</span><span>原唱：${esc(s.v.name)}</span></button><div class="act"><button data-sw="${i}">伴唱原唱對調</button><button data-rm="${i}">移除</button></div></li>`).join('');
+  $('count').textContent=S.songs.length?`共 ${S.songs.length} 首`:'';
+  $('empty').style.display=S.cur<0?'':'none';
+}
+
+// ===== 檔名自動配對 =====
+const KT=['karaoke','kala','卡拉ok','卡拉','伴奏','伴唱','純音樂','instrumental','off vocal','offvocal','消音','inst','mr'];
+const VT=['原唱','導唱','人聲','vocal','完整版'];
+const ascii=t=>/^[a-z ]+$/.test(t);
+const rx=t=>ascii(t)?new RegExp('(^|[^a-z0-9])'+t.replace(' ','[\\s_-]*')+'(?=[^a-z0-9]|$)','gi'):new RegExp(t,'gi');
+const noExt=n=>n.replace(/\.[^.]+$/,'');
+const isKala=n=>KT.some(t=>rx(t).test(noExt(n)));
+function strip(name){
+  let s=noExt(name);
+  for(const t of [...KT,...VT])s=s.replace(rx(t),(m,p1)=>ascii(t)?(p1||'')+' ':' ');
+  return s.replace(/版(?=[\s_\-()（）\[\]【】]|$)/g,' ').replace(/[\s_\-.()（）\[\]【】]+/g,' ').trim();
+}
+function addFiles(files){
+  files=[...files].filter(f=>/^(video|audio)\//.test(f.type)||/\.(mp4|m4v|mov|webm|mkv|mp3|m4a|aac|wav|ogg|flac)$/i.test(f.name));
+  if(!files.length)return;
+  const K=new Map(),V=new Map();
+  for(const f of files)(isKala(f.name)?K:V).set(strip(f.name).toLowerCase(),f);
+  const added=[];
+  for(const [key,k] of K){
+    if(V.has(key)){const v=V.get(key);added.push({name:strip(v.name)||noExt(v.name),k,v});V.delete(key);K.delete(key)}
+  }
+  // 剛好剩一個伴唱檔、一個原唱檔時，直接配成一首
+  if(K.size===1&&V.size===1){const k=[...K.values()][0],v=[...V.values()][0];added.push({name:strip(v.name)||noExt(v.name),k,v});K.clear();V.clear()}
+  const left=[...K.values(),...V.values()].map(f=>f.name);
+  const first=S.songs.length;
+  S.songs.push(...added);
+  $('warn').textContent=left.length?`有 ${left.length} 個檔案沒有配對成功：${left.join('、')}。請改用下方「手動配對」加入。`:'';
+  renderList();
+  if(added.length&&S.cur<0)loadSong(first,false);
+}
+
+// ===== 事件 =====
+$('files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('files2').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('mAdd').addEventListener('click',()=>{
+  const k=$('mK').files[0],v=$('mV').files[0];
+  if(!k||!v){$('warn').textContent='手動配對需要同時選伴唱檔與原唱檔。';return}
+  S.songs.push({name:$('mName').value.trim()||strip(v.name)||noExt(v.name),k,v});
+  $('mK').value='';$('mV').value='';$('mName').value='';$('warn').textContent='';
+  renderList();if(S.cur<0)loadSong(S.songs.length-1,false);
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!==undefined){loadSong(+b.dataset.i,true);return}
+  if(b.dataset.sw!==undefined){
+    const i=+b.dataset.sw,s=S.songs[i];[s.k,s.v]=[s.v,s.k];
+    renderList();if(i===S.cur)loadSong(i,false);return;
+  }
+  if(b.dataset.rm!==undefined){
+    const i=+b.dataset.rm;
+    if(i===S.cur){
+      stop();S.load++;S.cur=-1;S.mode='';S.buf={k:null,v:null};S.dur=0;
+      for(const v of [vK,vV]){v.removeAttribute('src');v.load();v.classList.remove('show')}
+      $('badge').style.display='none';$('novid').hidden=true;msg('');$('mode').textContent='尚未載入歌曲';
+    }else if(i<S.cur)S.cur--;
+    S.songs.splice(i,1);renderList();renderTime();
+  }
+});
+$('playBtn').addEventListener('click',()=>S.playing?pause():play());
+$('prevBtn').addEventListener('click',()=>{if(pos()>3||S.cur<=0)seek(0);else loadSong(S.cur-1,true)});
+$('nextBtn').addEventListener('click',()=>{if(S.cur<S.songs.length-1)loadSong(S.cur+1,true)});
+$('vocalBtn').addEventListener('click',()=>toggleVocal());
+const sk=$('seek');
+sk.addEventListener('input',()=>{S.dragging=true;$('tc').textContent=fmt(sk.value/1000*S.dur)});
+sk.addEventListener('change',()=>{S.dragging=false;seek(sk.value/1000*S.dur)});
+$('level').addEventListener('input',e=>{S.level=e.target.value/100;$('levelOut').textContent=e.target.value+'%';applyMix(.05)});
+$('vol').addEventListener('input',e=>{S.vol=e.target.value/100;$('volOut').textContent=e.target.value+'%';if(S.ctx)ramp(S.master,S.vol,.05)});
+function setOff(ms,resync){
+  ms=Math.max(-1000,Math.min(1000,Math.round(ms/10)*10));
+  S.off=ms/1000;$('off').value=ms;$('offOut').textContent=ms+' ms';
+  if(resync&&S.playing){if(S.mode==='buffer')startBuf(pos());else vV.currentTime=Math.max(0,vK.currentTime+S.off)}
+}
+$('off').addEventListener('input',e=>setOff(+e.target.value,false));
+$('off').addEventListener('change',e=>setOff(+e.target.value,true));
+$('offM').addEventListener('click',()=>setOff(S.off*1000-10,true));
+$('offP').addEventListener('click',()=>setOff(S.off*1000+10,true));
+$('off0').addEventListener('click',()=>setOff(0,true));
+$('screen').addEventListener('change',e=>{S.screen=e.target.value;if(S.mode)showScreen()});
+$('auto').addEventListener('change',e=>{S.auto=e.target.checked});
+
+const P=$('player');
+async function fs(){
+  if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  if(P.classList.contains('pfs')){P.classList.remove('pfs');return}
+  try{const f=P.requestFullscreen||P.webkitRequestFullscreen;if(!f)throw 0;await f.call(P)}catch(e){P.classList.add('pfs')}
+}
+$('fsBtn').addEventListener('click',fs);
+
+addEventListener('keydown',e=>{
+  const t=e.target;
+  if(e.metaKey||e.ctrlKey||e.altKey||t.matches('input[type=text],input[type=file],textarea,select'))return;
+  const k=e.key;
+  if(k===' '&&t.tagName!=='BUTTON'){e.preventDefault();S.playing?pause():play()}
+  else if(k==='v'||k==='V')toggleVocal();
+  else if((k==='ArrowRight'||k==='ArrowLeft')&&t.type!=='range'){e.preventDefault();seek(pos()+(k==='ArrowRight'?5:-5))}
+  else if(k==='n'||k==='N'){if(S.cur<S.songs.length-1)loadSong(S.cur+1,true)}
+  else if(k==='f'||k==='F')fs();
+  else if(k==='Escape')P.classList.remove('pfs');
+});
+
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');addFiles(e.dataTransfer.files)});
+
+renderList();renderPlay();renderVocal();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
