@@ -84,6 +84,11 @@ main{max-width:1440px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:20px;
 #lyr.editing #lyrEdit{display:block}
 #lyr.editing #lyrText,#lyr.editing #lyrEmpty{display:none!important}
 #lyr.editing #lyrEditBtn{background:var(--off);color:#062320}
+#alignBox{display:none;gap:4px}
+#lyr.editing #alignBox{display:inline-flex}
+#alignBox button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+#lyrText.left,#lyrEdit.left{text-align:left}
+#lyrEdit{text-align:center}
 </style>
     <div id="lyr">
       <div id="lyrHead">
@@ -91,6 +96,7 @@ main{max-width:1440px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:20px;
         <button id="fsDown" aria-label="歌詞字變小">A−</button>
         <output id="fsOut">28</output>
         <button id="fsUp" aria-label="歌詞字變大">A＋</button>
+        <span id="alignBox" role="group" aria-label="歌詞對齊"><button id="alL" aria-pressed="false">靠左</button><button id="alC" aria-pressed="true">置中</button></span>
         <button id="lyrEditBtn">編輯</button>
         <label title="載入 .txt 或 .lrc 歌詞檔">載入<input class="sr" type="file" id="lyrFile" accept=".txt,.lrc,text/plain"></label>
       </div>
@@ -290,7 +296,7 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
 const $=id=>document.getElementById(id);
 const vK=$('vK'),vV=$('vV');
 const PRE=['前奏','主歌','導歌','副歌','橋段','間奏','尾奏'];
-const S={songs:[],cur:-1,song:null,ctx:null,mode:'',buf:{k:null,v:null},voice:null,playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,urls:[],load:0,dragging:false,col:null,wq:{},tm:{},
+const S={songs:[],cur:-1,song:null,ctx:null,mode:'',buf:{k:null,v:null},voice:null,playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,urls:[],load:0,dragging:false,col:null,wq:{},tm:{},pend:{},
   set:{level:100,vol:90,fade:.6,screen:'k',auto:true,lyr:true,lfs:28,pre:1000,xt:800,xm:'x'}};
 try{Object.assign(S.set,JSON.parse(localStorage.getItem('ktv-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('ktv-set',JSON.stringify(S.set))}catch(e){}};
@@ -325,16 +331,18 @@ const IDB={
   all(s){return this.run(s,'readonly',o=>o.getAll())},
   keys(s){return this.run(s,'readonly',o=>o.getAllKeys())}
 };
-const META=['id','name','kName','vName','kSize','vSize','lyrics','markers','off','order','updated'];
+const META=['id','name','kName','vName','kSize','vSize','lyrics','align','markers','off','order','updated'];
 const metaOf=s=>{const m={};for(const k of META)m[k]=s[k];m.markers=(s.markers||[]).map(x=>({id:x.id,t:x.t,label:x.label}));return m};
-function newSong(o){return Object.assign({id:uid('s'),name:'',kName:'',vName:'',kSize:0,vSize:0,lyrics:'',markers:[],off:0,order:Date.now(),updated:Date.now(),has:false,k:null,v:null},o)}
+function newSong(o){return Object.assign({id:uid('s'),name:'',kName:'',vName:'',kSize:0,vSize:0,lyrics:'',align:'c',markers:[],off:0,order:Date.now(),updated:Date.now(),has:false,k:null,v:null},o)}
 // 歌曲資料變動後 0.7 秒存一次：本機一份，雲端一份
 function saveMeta(s,now){
   s.updated=Date.now();
   clearTimeout(S.tm[s.id]);
-  const go=()=>{IDB.put('meta',s.id,metaOf(s)).catch(()=>{});cloudPut(s)};
-  if(now)go();else S.tm[s.id]=setTimeout(go,700);
+  const go=()=>{delete S.pend[s.id];IDB.put('meta',s.id,metaOf(s)).catch(()=>{});cloudPut(s)};
+  if(now)go();else{S.pend[s.id]=go;S.tm[s.id]=setTimeout(go,700)}
 }
+// 關閉或重新整理頁面前，把還沒存的變動立刻存下
+addEventListener('pagehide',()=>{for(const id in S.pend){clearTimeout(S.tm[id]);S.pend[id]()}});
 async function storeInfo(){
   try{const e=await navigator.storage.estimate();$('store').textContent=`影音檔存在這台裝置的瀏覽器：已用 ${mb(e.usage||0)}，上限約 ${mb(e.quota||0)}。`}catch(e){}
 }
@@ -649,6 +657,9 @@ function renderLyrics(){
   $('lyrEmpty').style.display=txt?'none':'grid';
   if(document.activeElement!==$('lyrEdit'))$('lyrEdit').value=txt;
   $('lyrEditBtn').disabled=!s;
+  const left=!!(s&&s.align==='l');
+  $('lyrText').classList.toggle('left',left);$('lyrEdit').classList.toggle('left',left);
+  $('alL').setAttribute('aria-pressed',left);$('alC').setAttribute('aria-pressed',!left);
 }
 function applyFont(){$('lyr').style.setProperty('--lfs',S.set.lfs+'px');$('fsOut').textContent=S.set.lfs}
 function setLyrics(txt){const s=S.song;if(!s)return;s.lyrics=txt;saveMeta(s);renderLyrics();renderList()}
@@ -830,6 +841,9 @@ $('lyrEditBtn').addEventListener('click',()=>{
   p.classList.toggle('editing',on);$('lyrEditBtn').textContent=on?'完成':'編輯';
   if(on){$('lyrEdit').value=S.song&&S.song.lyrics||'';$('lyrEdit').focus()}else renderLyrics();
 });
+function setAlign(a){const s=S.song;if(!s)return;s.align=a;saveMeta(s,true);renderLyrics();$('lyrEdit').focus()}
+$('alL').addEventListener('click',()=>setAlign('l'));
+$('alC').addEventListener('click',()=>setAlign('c'));
 $('lyrEdit').addEventListener('input',e=>{if(S.song){S.song.lyrics=e.target.value;saveMeta(S.song)}});
 $('lyrEdit').addEventListener('blur',()=>{renderLyrics();renderList()});
 $('lyrFile').addEventListener('change',async e=>{
