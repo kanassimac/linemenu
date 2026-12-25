@@ -137,6 +137,9 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
 #vocalBtn.on .sw::after{transform:translateX(28px)}
 #vocalBtn.on .st{color:var(--on)}
 #lyrBtn[aria-pressed=true]{background:var(--off);color:#062320}
+#repBtn{display:flex;align-items:center;gap:6px;padding:0 12px}
+#repBtn svg{width:20px;height:20px;fill:currentColor}
+#repBtn[aria-pressed=true]{background:var(--mk);color:#2b1d00}
 .sl{display:flex;align-items:center;gap:8px;flex:1 1 220px}
 .sl label{font-size:14px;color:var(--mute);white-space:nowrap}
 .sl input{flex:1;width:auto}
@@ -182,6 +185,7 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
       <button class="ic" id="prevBtn" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
       <button class="ic" id="playBtn" aria-label="播放"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
       <button class="ic" id="nextBtn" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button id="repBtn" aria-pressed="false" title="單曲循環（快捷鍵 O）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/><path d="M11 9.5h1.6V15H11z"/></svg>單曲</button>
       <div class="mid">
         <button id="vocalBtn" aria-pressed="false" aria-label="人聲開關（快捷鍵 V）">人聲 <span class="st" id="vocalSt">關</span><span class="sw" aria-hidden="true"></span></button>
         <button id="lyrBtn" aria-pressed="true">歌詞欄</button>
@@ -304,7 +308,7 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
       <div class="inl"><button id="offM">早 10 ms</button><button id="offP">晚 10 ms</button><button id="off0">歸零</button></div>
       <span>兩個檔案開頭不一樣長時才需要調，每首歌分開存。</span>
     </div>
-    <label class="inl" style="min-height:44px"><input type="checkbox" id="auto" style="width:20px;height:20px">播完自動下一首</label>
+    <label class="inl" style="min-height:44px"><input type="checkbox" id="auto" style="width:20px;height:20px">播完自動下一首（單曲循環開著時不換歌）</label>
     <p class="mute" id="mode">尚未載入歌曲</p>
   </section>
 
@@ -312,7 +316,7 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
     <h2>快捷鍵</h2>
     <dl>
       <dt><kbd>V</kbd></dt><dd>人聲開或關</dd>
-      <dt><kbd>空白鍵</kbd></dt><dd>播放或暫停</dd>
+      <dt><kbd>空白鍵</kbd></dt><dd>播放或暫停（不管游標停在哪個按鈕上）</dd>
       <dt><kbd>M</kbd></dt><dd>在目前位置加記號</dd>
       <dt><kbd>1</kbd>～<kbd>9</kbd></dt><dd>跳到第幾個記號</dd>
       <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>倒退或快轉 5 秒</dd>
@@ -323,6 +327,7 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
       <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>倒退或前進一步（步距在播放列設定）</dd>
       <dt><kbd>L</kbd></dt><dd>顯示或隱藏歌詞欄</dd>
       <dt><kbd>N</kbd></dt><dd>下一首</dd>
+      <dt><kbd>O</kbd></dt><dd>開關單曲循環</dd>
       <dt><kbd>F</kbd></dt><dd>全螢幕</dd>
     </dl>
   </section>
@@ -337,7 +342,7 @@ const $=id=>document.getElementById(id);
 const vK=$('vK'),vV=$('vV');
 const PRE=['前奏','主歌','導歌','副歌','橋段','間奏','尾奏'];
 const S={songs:[],cur:-1,song:null,ctx:null,speed:1,loop:false,prevP:null,shiftOn:false,want:false,mode:'',buf:{k:null,v:null},voice:null,playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,urls:[],load:0,dragging:false,col:null,wq:{},tm:{},pend:{},
-  set:{step:.5,level:100,vol:90,fade:.6,screen:'k',auto:true,lyr:true,lfs:28,pre:1000,xt:800,xm:'x'}};
+  set:{rep:false,step:.5,level:100,vol:90,fade:.6,screen:'k',auto:true,lyr:true,lfs:28,pre:1000,xt:800,xm:'x'}};
 try{Object.assign(S.set,JSON.parse(localStorage.getItem('ktv-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('ktv-set',JSON.stringify(S.set))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -693,6 +698,12 @@ function pause(){
 function stop(){pause();S.paused=0}
 function end(){
   if(!S.playing)return;
+  if(S.set.rep){
+    // 精準模式直接從頭接著播，不中斷；相容模式影片已結束，要重新開始播放
+    // 畫面更新迴圈在呼叫 end() 時已停止，要重新啟動
+    if(S.mode==='buffer'){seek(0);tick()}else{pause();S.paused=0;play()}
+    return;
+  }
   pause();S.paused=0;
   if(S.set.auto&&S.cur<S.songs.length-1)loadSong(S.cur+1,true);else seek(0);
 }
@@ -856,6 +867,10 @@ $('abSec').addEventListener('change',e=>{
 });
 $('abClr').addEventListener('click',()=>{const ab=abOf();if(!ab)return;ab.a=ab.b=null;S.loop=false;saveMeta(S.song,true);renderAB()});
 
+// ===== 單曲循環 =====
+function setRep(on){S.set.rep=on;saveSet();$('repBtn').setAttribute('aria-pressed',on);$('repBtn').title=on?'單曲循環：開（快捷鍵 O）':'單曲循環：關（快捷鍵 O）'}
+$('repBtn').addEventListener('click',()=>setRep(!S.set.rep));
+
 // ===== 步進：用來找 A、B 點等精確位置 =====
 function step(dir){
   if(!S.mode)return;
@@ -974,7 +989,7 @@ $('marks').addEventListener('pointerdown',e=>{
 });
 $('marks').addEventListener('keydown',e=>{
   const el=e.target.closest('.mk');if(!el)return;const m=findM(el.dataset.id);
-  if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();jumpMarker(m)}
+  if(m&&e.key==='Enter'){e.preventDefault();e.stopPropagation();jumpMarker(m)}
 });
 
 // ===== 檔名自動配對 =====
@@ -1120,7 +1135,7 @@ addEventListener('keydown',e=>{
   const t=e.target;
   if(e.metaKey||e.ctrlKey||e.altKey||t.matches('input[type=text],input[type=number],input[type=file],textarea,select'))return;
   const k=e.key;
-  if(k===' '&&t.tagName!=='BUTTON'){e.preventDefault();S.playing?pause():play()}
+  if(k===' '){e.preventDefault();if(!e.repeat)S.playing?pause():play()}
   else if(k==='v'||k==='V')toggleVocal();
   else if(k==='m'||k==='M')addMarker('記號');
   else if(k==='l'||k==='L')setLyrVisible(!S.set.lyr);
@@ -1135,10 +1150,15 @@ addEventListener('keydown',e=>{
   else if(k===']')setKey((S.song&&S.song.key||0)+1);
   else if(/^[1-9]$/.test(k)){const m=S.song&&S.song.markers[+k-1];if(m)jumpMarker(m)}
   else if((k==='ArrowRight'||k==='ArrowLeft')&&t.type!=='range'){e.preventDefault();seek(pos()+(k==='ArrowRight'?5:-5))}
+  else if(k==='o'||k==='O')setRep(!S.set.rep);
   else if(k==='n'||k==='N'){if(S.cur<S.songs.length-1)loadSong(S.cur+1,true)}
   else if(k==='f'||k==='F')fs();
   else if(k==='Escape')P.classList.remove('pfs');
 });
+// 瀏覽器在放開空白鍵時會「按下」焦點所在的按鈕（例如設 B），這裡擋掉，避免 A、B 點被改掉
+addEventListener('keyup',e=>{
+  if(e.key===' '&&!e.target.matches('input[type=text],input[type=number],textarea,select'))e.preventDefault();
+},true);
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
 addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');addFiles(e.dataTransfer.files)});
@@ -1150,7 +1170,7 @@ $('vol').value=st.vol;$('volOut').textContent=st.vol+'%';
 $('fade').value=st.fade;$('fadeOut').textContent=(+st.fade).toFixed(1)+' 秒';
 $('screen').value=st.screen;$('auto').checked=st.auto;
 $('stSz').value=String(st.step);$('pre').value=st.pre;$('xt').value=st.xt;$('xm').value=st.xm;
-applyFont();setLyrVisible(st.lyr);
+applyFont();setLyrVisible(st.lyr);setRep(st.rep);
 renderList();renderSongInfo();renderPlay();renderVocal();
 (async()=>{
   try{
