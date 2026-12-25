@@ -149,6 +149,8 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
 .grp .val{min-width:4.4em;background:var(--deep);border:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:700}
 .grp .val.chg{border-color:var(--mk);color:var(--mk)}
 #setA.chg,#setB.chg{color:var(--mk)}
+.grp select{min-height:40px;padding:0 8px;font-size:15px}
+#stT{font-variant-numeric:tabular-nums;font-size:15px;min-width:5.6em;color:var(--ink)}
 #loopBtn[aria-pressed=true]{background:var(--mk);color:#2b1d00;border-color:var(--mk)}
 .abrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .abrow b{font-size:15px;margin-inline-end:4px}
@@ -194,6 +196,7 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
       <div class="grp" role="group" aria-label="速度"><span>速度</span><button id="spD" aria-label="速度減 0.1">−0.1</button><button id="spV" class="val" title="按一下回到 1.0x">1.0x</button><button id="spU" aria-label="速度加 0.1">＋0.1</button></div>
       <div class="grp" role="group" aria-label="Key"><span>Key</span><button id="kD" aria-label="降半音">降 ♭</button><button id="kV" class="val" title="按一下回到原調">原調</button><button id="kU" aria-label="升半音">升 ♯</button></div>
       <div class="grp" role="group" aria-label="AB 段落循環"><span>循環</span><button id="setA" title="把 A 點設在目前位置（快捷鍵 A）">設 A</button><button id="setB" title="把 B 點設在目前位置（快捷鍵 B）">設 B</button><button id="loopBtn" class="val" aria-pressed="false" title="開關 A 到 B 循環（快捷鍵 R）">關</button></div>
+      <div class="grp" role="group" aria-label="步進"><span>步進</span><button id="stB" title="倒退一步（快捷鍵 ,）">倒退</button><select id="stSz" aria-label="每一步多少秒"><option value="0.05">0.05 秒</option><option value="0.1">0.1 秒</option><option value="0.5">0.5 秒</option><option value="1">1 秒</option><option value="5">5 秒</option></select><button id="stF" title="前進一步（快捷鍵 .）">前進</button><output id="stT" aria-label="目前精確時間">0:00.000</output></div>
     </div>
   </div>
 </section>
@@ -317,6 +320,7 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
       <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>降或升半音</dd>
       <dt><kbd>A</kbd> <kbd>B</kbd></dt><dd>在目前位置設 A 點或 B 點</dd>
       <dt><kbd>R</kbd></dt><dd>開關 AB 循環</dd>
+      <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>倒退或前進一步（步距在播放列設定）</dd>
       <dt><kbd>L</kbd></dt><dd>顯示或隱藏歌詞欄</dd>
       <dt><kbd>N</kbd></dt><dd>下一首</dd>
       <dt><kbd>F</kbd></dt><dd>全螢幕</dd>
@@ -333,7 +337,7 @@ const $=id=>document.getElementById(id);
 const vK=$('vK'),vV=$('vV');
 const PRE=['前奏','主歌','導歌','副歌','橋段','間奏','尾奏'];
 const S={songs:[],cur:-1,song:null,ctx:null,speed:1,loop:false,prevP:null,shiftOn:false,want:false,mode:'',buf:{k:null,v:null},voice:null,playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,urls:[],load:0,dragging:false,col:null,wq:{},tm:{},pend:{},
-  set:{level:100,vol:90,fade:.6,screen:'k',auto:true,lyr:true,lfs:28,pre:1000,xt:800,xm:'x'}};
+  set:{step:.5,level:100,vol:90,fade:.6,screen:'k',auto:true,lyr:true,lfs:28,pre:1000,xt:800,xm:'x'}};
 try{Object.assign(S.set,JSON.parse(localStorage.getItem('ktv-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('ktv-set',JSON.stringify(S.set))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -517,7 +521,7 @@ registerProcessor('ktv-ps',P);`;
 // 精準模式下變速會連音高一起變，所以變調器要再補回來；相容模式由影片元素自己保持音高
 const pitchFactor=()=>Math.pow(2,(S.song&&S.song.key||0)/12)/(S.mode==='buffer'?S.speed:1);
 // 變調器延遲多少秒（只有接上時才算），用來讓畫面和加記號對準耳朵聽到的位置
-const lat=()=>S.shiftOn?(S.lat||0)*S.speed:0;
+const lat=()=>S.shiftOn&&S.playing?(S.lat||0)*S.speed:0;
 function updateShift(){
   if(!S.ctx)return;
   const f=pitchFactor();S.want=Math.abs(f-1)>1e-4;
@@ -820,7 +824,7 @@ function setLoop(on){
 }
 function renderAB(force){
   const s=S.song,ab=abOf(),ok=!!S.mode,v=abOk();
-  for(const id of ['setA','setB','loopBtn','aIn','bIn','abSec','abClr'])$(id).disabled=!ok;
+  for(const id of ['setA','setB','loopBtn','aIn','bIn','abSec','abClr','stB','stF'])$(id).disabled=!ok;
   $('loopBtn').setAttribute('aria-pressed',!!(S.loop&&v));$('loopBtn').textContent=S.loop&&v?'開':'關';
   if(force||document.activeElement!==$('aIn'))$('aIn').value=ab&&ab.a!=null?fmtMs(ab.a):'';
   if(force||document.activeElement!==$('bIn'))$('bIn').value=ab&&ab.b!=null?fmtMs(ab.b):'';
@@ -852,6 +856,16 @@ $('abSec').addEventListener('change',e=>{
 });
 $('abClr').addEventListener('click',()=>{const ab=abOf();if(!ab)return;ab.a=ab.b=null;S.loop=false;saveMeta(S.song,true);renderAB()});
 
+// ===== 步進：用來找 A、B 點等精確位置 =====
+function step(dir){
+  if(!S.mode)return;
+  seek(Math.max(0,pos()-lat())+dir*S.set.step);
+  renderAB();
+}
+$('stB').addEventListener('click',()=>step(-1));
+$('stF').addEventListener('click',()=>step(1));
+$('stSz').addEventListener('change',e=>{S.set.step=+e.target.value;saveSet()});
+
 // ===== 人聲開關 =====
 let bt;
 function toggleVocal(on=!S.vocalOn){
@@ -872,6 +886,7 @@ function renderTime(){
   const p=pos();
   if(!S.dragging){$('seek').value=S.dur?Math.round(p/S.dur*1000):0;$('tc').textContent=fmt(p)}
   $('td').textContent=fmt(S.dur);
+  $('stT').textContent=fmtMs(Math.max(0,pos()-lat()));
 }
 function renderPlay(){
   $('playIcon').setAttribute('d',S.playing?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5v14l11-7z');
@@ -1111,6 +1126,8 @@ addEventListener('keydown',e=>{
   else if(k==='l'||k==='L')setLyrVisible(!S.set.lyr);
   else if(k==='-'||k==='_')setSpeed(S.speed-.1);
   else if(k==='='||k==='+')setSpeed(S.speed+.1);
+  else if(k===',')step(-1);
+  else if(k==='.')step(1);
   else if(k==='a'||k==='A')setAB('a',heard());
   else if(k==='b'||k==='B')setAB('b',heard());
   else if(k==='r'||k==='R')setLoop(!S.loop);
@@ -1132,7 +1149,7 @@ $('level').value=st.level;$('levelOut').textContent=st.level+'%';
 $('vol').value=st.vol;$('volOut').textContent=st.vol+'%';
 $('fade').value=st.fade;$('fadeOut').textContent=(+st.fade).toFixed(1)+' 秒';
 $('screen').value=st.screen;$('auto').checked=st.auto;
-$('pre').value=st.pre;$('xt').value=st.xt;$('xm').value=st.xm;
+$('stSz').value=String(st.step);$('pre').value=st.pre;$('xt').value=st.xt;$('xm').value=st.xm;
 applyFont();setLyrVisible(st.lyr);
 renderList();renderSongInfo();renderPlay();renderVocal();
 (async()=>{
