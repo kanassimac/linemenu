@@ -111,7 +111,12 @@ main{max-width:1440px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:20px;
 <style>
 #bar{background:var(--panel);padding:8px 14px 14px;display:grid;gap:6px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-#seekWrap{flex:1;display:grid}
+#seekWrap{flex:1;display:grid;position:relative}
+#ab{position:absolute;top:30px;height:40px;background:rgba(255,201,77,.12);border-inline:2px dashed var(--mk);pointer-events:none;display:none;border-radius:4px}
+#ab.on{background:rgba(255,201,77,.28);border-style:solid}
+#ab::before,#ab::after{position:absolute;top:-2px;font-size:11px;font-weight:900;color:var(--mk)}
+#ab::before{content:"A";left:3px}
+#ab::after{content:"B";right:3px}
 #marks{position:relative;height:30px;margin-inline:9px}
 .mk{position:absolute;bottom:0;transform:translateX(-50%);background:var(--mk);color:#2b1d00;font-size:12px;font-weight:700;line-height:1;padding:5px 7px 6px;border-radius:6px;white-space:nowrap;cursor:grab;touch-action:none;user-select:none;max-width:90px;overflow:hidden;text-overflow:ellipsis;min-height:0}
 .mk::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--mk)}
@@ -137,6 +142,20 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
 .sl input{flex:1;width:auto}
 .sl output{font-size:14px;width:3.4em;text-align:end;font-variant-numeric:tabular-nums}
 #level{accent-color:var(--on)}
+.tk{gap:12px}
+.grp{display:flex;align-items:center;gap:6px;flex:1 1 240px}
+.grp>span{font-size:14px;color:var(--mute);width:2.6em}
+.grp button{min-height:40px;padding:0 12px;font-size:15px}
+.grp .val{min-width:4.4em;background:var(--deep);border:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:700}
+.grp .val.chg{border-color:var(--mk);color:var(--mk)}
+#setA.chg,#setB.chg{color:var(--mk)}
+#loopBtn[aria-pressed=true]{background:var(--mk);color:#2b1d00;border-color:var(--mk)}
+.abrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.abrow b{font-size:15px;margin-inline-end:4px}
+.abrow label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.abrow input{width:7.5em;font-variant-numeric:tabular-nums}
+.abrow select{flex:1 1 180px}
+.abrow button{min-height:44px}
 #player:fullscreen{border-radius:0;display:flex;flex-direction:column}
 #player:fullscreen #view{flex:1}
 #player:fullscreen #stage{aspect-ratio:auto}
@@ -152,6 +171,7 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
       <span class="t" id="tc">0:00</span>
       <div id="seekWrap">
         <div id="marks" aria-label="段落記號（可拖曳）"></div>
+        <div id="ab" aria-hidden="true"></div>
         <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="播放進度">
       </div>
       <span class="t" id="td">0:00</span>
@@ -169,6 +189,11 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
     <div class="row">
       <div class="sl"><label for="level">導唱人聲</label><input type="range" id="level" min="0" max="100" step="5" value="100"><output id="levelOut">100%</output></div>
       <div class="sl"><label for="vol">總音量</label><input type="range" id="vol" min="0" max="100" step="1" value="90"><output id="volOut">90%</output></div>
+    </div>
+    <div class="row tk">
+      <div class="grp" role="group" aria-label="速度"><span>速度</span><button id="spD" aria-label="速度減 0.1">−0.1</button><button id="spV" class="val" title="按一下回到 1.0x">1.0x</button><button id="spU" aria-label="速度加 0.1">＋0.1</button></div>
+      <div class="grp" role="group" aria-label="Key"><span>Key</span><button id="kD" aria-label="降半音">降 ♭</button><button id="kV" class="val" title="按一下回到原調">原調</button><button id="kU" aria-label="升半音">升 ♯</button></div>
+      <div class="grp" role="group" aria-label="AB 段落循環"><span>循環</span><button id="setA" title="把 A 點設在目前位置（快捷鍵 A）">設 A</button><button id="setB" title="把 B 點設在目前位置（快捷鍵 B）">設 B</button><button id="loopBtn" class="val" aria-pressed="false" title="開關 A 到 B 循環（快捷鍵 R）">關</button></div>
     </div>
   </div>
 </section>
@@ -196,6 +221,13 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
   <h2>段落記號 <span class="mute" id="markHint">播放到想記的位置，按下面的段落名稱</span></h2>
   <div class="chips" id="presets"></div>
   <ol id="mlist"></ol>
+  <div class="abrow">
+    <b>AB 循環</b>
+    <label>A 點<input type="text" id="aIn" inputmode="decimal" placeholder="未設定" aria-label="A 點時間"></label>
+    <label>B 點<input type="text" id="bIn" inputmode="decimal" placeholder="未設定" aria-label="B 點時間"></label>
+    <select id="abSec" aria-label="用段落記號設定循環範圍"><option value="">用記號選一段來循環…</option></select>
+    <button id="abClr">清除</button>
+  </div>
   <p class="mute" id="mEmpty">還沒有記號。快捷鍵：M 加記號，數字鍵 1 到 9 跳到第幾個記號。時間軸上的黃色記號可以直接拖曳。</p>
   <div class="xs">
     <label class="f">從記號前多久開始
@@ -204,7 +236,7 @@ input[type=range]{accent-color:var(--off);height:40px;width:100%;margin:0}
     <label class="f">切換過渡時間
       <span class="unit"><input type="number" id="xt" min="0" max="5000" step="10" inputmode="numeric"> 毫秒</span>
     </label>
-    <label class="f">過渡方式
+    <label class="f">過渡方式（也用在 AB 循環跳回 A 點）
       <select id="xm"><option value="x">交叉淡化（同時淡出淡入）</option><option value="s">先淡出，再淡入</option></select>
     </label>
   </div>
@@ -281,6 +313,10 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
       <dt><kbd>M</kbd></dt><dd>在目前位置加記號</dd>
       <dt><kbd>1</kbd>～<kbd>9</kbd></dt><dd>跳到第幾個記號</dd>
       <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>倒退或快轉 5 秒</dd>
+      <dt><kbd>-</kbd> <kbd>=</kbd></dt><dd>速度減或加 0.1</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>降或升半音</dd>
+      <dt><kbd>A</kbd> <kbd>B</kbd></dt><dd>在目前位置設 A 點或 B 點</dd>
+      <dt><kbd>R</kbd></dt><dd>開關 AB 循環</dd>
       <dt><kbd>L</kbd></dt><dd>顯示或隱藏歌詞欄</dd>
       <dt><kbd>N</kbd></dt><dd>下一首</dd>
       <dt><kbd>F</kbd></dt><dd>全螢幕</dd>
@@ -296,7 +332,7 @@ body.drop::after{content:"放開滑鼠加入檔案";position:fixed;inset:12px;bo
 const $=id=>document.getElementById(id);
 const vK=$('vK'),vV=$('vV');
 const PRE=['前奏','主歌','導歌','副歌','橋段','間奏','尾奏'];
-const S={songs:[],cur:-1,song:null,ctx:null,mode:'',buf:{k:null,v:null},voice:null,playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,urls:[],load:0,dragging:false,col:null,wq:{},tm:{},pend:{},
+const S={songs:[],cur:-1,song:null,ctx:null,speed:1,loop:false,prevP:null,shiftOn:false,want:false,mode:'',buf:{k:null,v:null},voice:null,playing:false,t0:0,p0:0,paused:0,dur:0,vocalOn:false,urls:[],load:0,dragging:false,col:null,wq:{},tm:{},pend:{},
   set:{level:100,vol:90,fade:.6,screen:'k',auto:true,lyr:true,lfs:28,pre:1000,xt:800,xm:'x'}};
 try{Object.assign(S.set,JSON.parse(localStorage.getItem('ktv-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('ktv-set',JSON.stringify(S.set))}catch(e){}};
@@ -331,9 +367,9 @@ const IDB={
   all(s){return this.run(s,'readonly',o=>o.getAll())},
   keys(s){return this.run(s,'readonly',o=>o.getAllKeys())}
 };
-const META=['id','name','kName','vName','kSize','vSize','lyrics','align','markers','off','order','updated'];
+const META=['id','name','kName','vName','kSize','vSize','lyrics','align','key','ab','markers','off','order','updated'];
 const metaOf=s=>{const m={};for(const k of META)m[k]=s[k];m.markers=(s.markers||[]).map(x=>({id:x.id,t:x.t,label:x.label}));return m};
-function newSong(o){return Object.assign({id:uid('s'),name:'',kName:'',vName:'',kSize:0,vSize:0,lyrics:'',align:'c',markers:[],off:0,order:Date.now(),updated:Date.now(),has:false,k:null,v:null},o)}
+function newSong(o){return Object.assign({id:uid('s'),name:'',kName:'',vName:'',kSize:0,vSize:0,lyrics:'',align:'c',key:0,ab:{a:null,b:null},markers:[],off:0,order:Date.now(),updated:Date.now(),has:false,k:null,v:null},o)}
 // 歌曲資料變動後 0.7 秒存一次：本機一份，雲端一份
 function saveMeta(s,now){
   s.updated=Date.now();
@@ -396,7 +432,114 @@ async function connect([db,user]){
   setCloud('雲端備份已開啟：歌名、歌詞、段落記號與對齊值存在你的帳號，換裝置也看得到。影音檔只存在各台裝置。');
 }
 
-// ===== 音訊線路：伴唱 gK、原唱 gV，經過跳段用的 xf，再到總音量 =====
+// ===== 變調器：WSOLA 時間伸縮再重新取樣，只改音高、不改長度 =====
+// 只用到自己的欄位，會被整段複製到 AudioWorklet 裡執行
+class PS{
+  constructor(sr){this.sr=sr;this.seq=Math.round(sr*.082);this.seek=Math.round(sr*.028);this.ov=Math.round(sr*.012);this.cap=1<<17;this.p=1;this.reset()}
+  reset(){
+    const c=this.cap,o=this.ov;
+    this.iL=new Float32Array(c);this.iR=new Float32Array(c);this.iN=0;
+    this.sL=new Float32Array(c);this.sR=new Float32Array(c);this.sN=0;
+    this.mL=new Float32Array(o);this.mR=new Float32Array(o);this.mM=new Float32Array(o);
+    this.first=true;this.fr=0;this.rp=0;this.prime=true;
+  }
+  setPitch(p){this.p=Math.min(4,Math.max(.25,p))}
+  // 在搜尋範圍內找與上一段結尾最像的位置，接起來才不會有破音
+  best(){
+    const ov=this.ov,m=this.mM,iL=this.iL,iR=this.iR;let bo=0,bc=-1e30;
+    for(let o=0;o<this.seek;o++){
+      let c=0,e=1e-9;
+      for(let i=0;i<ov;i+=2){const x=iL[o+i]+iR[o+i];c+=x*m[i];e+=x*x}
+      const v=c/Math.sqrt(e);if(v>bc){bc=v;bo=o}
+    }
+    return bo;
+  }
+  process(L,R,oL,oR,n){
+    if(this.iN+n>this.cap)this.iN=0;
+    this.iL.set(L.subarray(0,n),this.iN);this.iR.set(R.subarray(0,n),this.iN);this.iN+=n;
+    const seq=this.seq,ov=this.ov,p=this.p;
+    // 1. 時間伸縮：長度變成 p 倍，音高不變
+    for(;;){
+      const step=(seq-ov)/p+this.fr,skip=Math.floor(step);
+      if(this.iN<Math.max(seq+this.seek,skip+1))break;
+      if(this.sN+seq>this.cap)this.sN=0;
+      const o=this.first?0:this.best(),iL=this.iL,iR=this.iR,sL=this.sL,sR=this.sR;let w=this.sN;
+      for(let i=0;i<ov;i++){const a=i/ov;sL[w]=this.mL[i]*(1-a)+iL[o+i]*a;sR[w]=this.mR[i]*(1-a)+iR[o+i]*a;w++}
+      for(let i=o+ov;i<o+seq-ov;i++){sL[w]=iL[i];sR[w]=iR[i];w++}
+      this.sN=w;
+      for(let i=0;i<ov;i++){const j=o+seq-ov+i;this.mL[i]=iL[j];this.mR[i]=iR[j];this.mM[i]=iL[j]+iR[j]}
+      this.first=false;this.fr=step-skip;
+      iL.copyWithin(0,skip,this.iN);iR.copyWithin(0,skip,this.iN);this.iN-=skip;
+    }
+    // 2. 重新取樣：以 p 倍速讀出，長度回到原本，音高變成 p 倍
+    const sL=this.sL,sR=this.sR;
+    if(this.prime){
+      if(this.sN<(seq-ov)+1024*Math.max(1,p)){oL.fill(0,0,n);oR.fill(0,0,n);return}
+      this.prime=false;
+    }
+    let r=this.rp;
+    for(let j=0;j<n;j++){
+      const x=r|0;
+      if(x+1>=this.sN){oL.fill(0,j,n);oR.fill(0,j,n);this.prime=true;break}
+      const f=r-x;oL[j]=sL[x]+(sL[x+1]-sL[x])*f;oR[j]=sR[x]+(sR[x+1]-sR[x])*f;r+=p;
+    }
+    const used=Math.min(r|0,this.sN);
+    sL.copyWithin(0,used,this.sN);sR.copyWithin(0,used,this.sN);this.sN-=used;this.rp=r-used;
+  }
+}
+async function ensureShifter(){
+  if(S.shiftNode)return S.shiftNode;
+  if(S.shiftP)return S.shiftP;
+  return S.shiftP=(async()=>{
+    const src=PS.toString()+`
+class P extends AudioWorkletProcessor{
+  constructor(){super();this.ps=new PS(sampleRate);this.z=new Float32Array(128);this.port.onmessage=e=>{const d=e.data;if(d.reset)this.ps.reset();if(d.p)this.ps.setPitch(d.p)}}
+  process(i,o){const a=i[0]||[],b=o[0],n=b[0].length;if(this.z.length<n)this.z=new Float32Array(n);const L=a[0]||this.z,R=a[1]||L;this.ps.process(L,R,b[0],b[1]||b[0],n);return true}
+}
+registerProcessor('ktv-ps',P);`;
+    const sr=S.ctx.sampleRate,base=.17; // 實測延遲約 0.16 到 0.21 秒
+    try{
+      const url=URL.createObjectURL(new Blob([src],{type:'application/javascript'}));
+      await S.ctx.audioWorklet.addModule(url);
+      const n=new AudioWorkletNode(S.ctx,'ktv-ps',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'});
+      S.setP=p=>n.port.postMessage({p});S.resetP=()=>n.port.postMessage({reset:1});S.lat=base;
+      S.shiftNode=n;
+    }catch(e){
+      // 備援：不支援 AudioWorklet 的瀏覽器改在主執行緒運算，畫面忙時可能有雜音
+      const n=S.ctx.createScriptProcessor(2048,2,2),ps=new PS(sr);
+      n.onaudioprocess=ev=>{const a=ev.inputBuffer,b=ev.outputBuffer,L=a.getChannelData(0),R=a.numberOfChannels>1?a.getChannelData(1):L;ps.process(L,R,b.getChannelData(0),b.getChannelData(1),b.length)};
+      S.setP=p=>ps.setPitch(p);S.resetP=()=>ps.reset();S.lat=base+4096/sr;
+      S.shiftNode=n;
+    }
+    return S.shiftNode;
+  })();
+}
+// 精準模式下變速會連音高一起變，所以變調器要再補回來；相容模式由影片元素自己保持音高
+const pitchFactor=()=>Math.pow(2,(S.song&&S.song.key||0)/12)/(S.mode==='buffer'?S.speed:1);
+// 變調器延遲多少秒（只有接上時才算），用來讓畫面和加記號對準耳朵聽到的位置
+const lat=()=>S.shiftOn?(S.lat||0)*S.speed:0;
+function updateShift(){
+  if(!S.ctx)return;
+  const f=pitchFactor();S.want=Math.abs(f-1)>1e-4;
+  if(S.want)ensureShifter().then(()=>{S.setP(pitchFactor());route()});else route();
+}
+// 不變速也不變調時，變調器完全拿掉，音質和原本一樣
+function route(){
+  if(S.routing||!S.shiftNode||S.want===S.shiftOn)return;
+  S.routing=true;
+  env(S.master,0,S.ctx.currentTime,.02);
+  setTimeout(()=>{
+    const on=S.want;
+    S.xf.disconnect();
+    if(on){S.resetP();S.setP(pitchFactor());S.xf.connect(S.shiftNode);S.shiftNode.connect(S.master)}
+    else{try{S.shiftNode.disconnect()}catch(e){}S.xf.connect(S.master)}
+    S.shiftOn=on;S.routing=false;
+    env(S.master,S.set.vol/100,S.ctx.currentTime,.03);
+    route();
+  },30);
+}
+
+// ===== 音訊線路：伴唱 gK、原唱 gV，經過跳段用的 xf，（需要時經過變調器）再到總音量 =====
 function ensureCtx(){
   if(S.ctx)return;
   const C=window.AudioContext||window.webkitAudioContext;
@@ -478,6 +621,7 @@ async function loadSong(i,autoplay){
   }
   S.mode=mode;
   vK.muted=vV.muted=(mode==='buffer');
+  S.speed=1;S.loop=false;S.prevP=null;vK.playbackRate=vV.playbackRate=1;vK.preservesPitch=vV.preservesPitch=true;renderTK();updateShift();
   await meta(vis()).catch(()=>{});
   if(id!==S.load)return;
   msg('');showScreen();
@@ -495,7 +639,7 @@ function showScreen(){
 
 function pos(){
   if(!S.playing)return S.paused;
-  if(S.mode==='buffer')return Math.min(S.dur,Math.max(S.p0,S.ctx.currentTime-S.t0+S.p0));
+  if(S.mode==='buffer')return Math.min(S.dur,Math.max(S.p0,S.p0+(S.ctx.currentTime-S.t0)*S.speed));
   return vK.currentTime;
 }
 
@@ -504,10 +648,10 @@ function startVoice(p,fadeIn,delay){
   const now=S.ctx.currentTime,when=now+Math.max(.03,delay||0);
   const gk=S.ctx.createGain(),gv=S.ctx.createGain();
   gk.connect(S.gK);gv.connect(S.gV);
-  const mk=(buf,g,o,w)=>{if(o>=buf.duration)return null;const s=S.ctx.createBufferSource();s.buffer=buf;s.connect(g);s.start(w,Math.max(0,o));return s};
+  const mk=(buf,g,o,w)=>{if(o>=buf.duration)return null;const s=S.ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=S.speed;s.connect(g);s.start(w,Math.max(0,o));return s};
   const V={gk,gv,sk:mk(S.buf.k,gk,p,when),sv:null};
   const pv=p+off();
-  V.sv=pv>=0?mk(S.buf.v,gv,pv,when):mk(S.buf.v,gv,0,when-pv);
+  V.sv=pv>=0?mk(S.buf.v,gv,pv,when):mk(S.buf.v,gv,0,when-pv/S.speed);
   for(const g of [gk,gv]){g.gain.setValueAtTime(fadeIn>0?0:1,now);if(fadeIn>0){g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(1,when+fadeIn)}}
   if(V.sk)V.sk.onended=()=>{if(S.voice===V&&S.playing)end()};
   S.voice=V;S.t0=when;S.p0=p;
@@ -527,9 +671,9 @@ async function play(){
   if(S.playing)return;
   let p=S.paused;if(p>=S.dur-.1)p=0;
   S.playing=true;renderPlay();
-  if(S.mode==='buffer'){startVoice(p,.03,0);const a=vis();a.currentTime=vidT(p);a.play().catch(()=>{})}
+  if(S.mode==='buffer'){startVoice(p,.03,0);const a=vis();a.currentTime=vidT(p);a.playbackRate=S.speed;a.play().catch(()=>{})}
   else{
-    vK.currentTime=p;vV.currentTime=Math.max(0,p+off());
+    vK.currentTime=p;vV.currentTime=Math.max(0,p+off());vK.playbackRate=vV.playbackRate=S.speed;
     try{await Promise.all([vK.play(),vV.play()])}
     catch(e){S.playing=false;vK.pause();vV.pause();renderPlay();msg('瀏覽器擋下了播放，請再按一次播放鍵。');setTimeout(()=>msg(''),2500);return}
   }
@@ -539,7 +683,7 @@ function pause(){
   if(!S.playing)return;
   S.paused=pos();S.playing=false;
   if(S.voice)fadeOutVoice(S.voice,.03);
-  vK.pause();vV.pause();vK.playbackRate=vV.playbackRate=1;
+  vK.pause();vV.pause();vK.playbackRate=vV.playbackRate=S.speed;
   renderPlay();renderTime();
 }
 function stop(){pause();S.paused=0}
@@ -551,6 +695,7 @@ function end(){
 // 一般跳轉（拖進度條、方向鍵）：極短的淡出淡入避免爆音
 function seek(p){
   if(!S.mode)return;
+  S.prevP=null;
   p=clamp(p,0,S.dur-.05);
   if(S.mode==='buffer'){
     if(S.playing){fadeOutVoice(S.voice,.04);startVoice(p,.04,0)}else S.paused=p;
@@ -568,6 +713,7 @@ function dip(T){
 }
 function jumpTo(t){
   if(!S.mode)return;
+  S.prevP=null;
   t=clamp(t,0,S.dur-.05);
   const T=(S.set.xt||0)/1000;
   if(!S.playing||T<.02){seek(t);return}
@@ -589,10 +735,10 @@ const jumpMarker=m=>jumpTo(Math.max(0,m.t-(S.set.pre||0)/1000));
 // 影片跟著音訊走
 function nudge(el,t){
   if(!(t<el.duration))return;
-  const d=el.currentTime-t;
-  if(Math.abs(d)>.3){el.currentTime=t;el.playbackRate=1}
-  else if(Math.abs(d)>.03)el.playbackRate=1-clamp(d,-.08,.08);
-  else if(el.playbackRate!==1)el.playbackRate=1;
+  const d=el.currentTime-t,b=S.speed;
+  if(Math.abs(d)>.3){el.currentTime=t;el.playbackRate=b}
+  else if(Math.abs(d)>.03)el.playbackRate=b*(1-clamp(d,-.08,.08));
+  else if(el.playbackRate!==b)el.playbackRate=b;
 }
 let raf=0;
 function tick(){
@@ -600,9 +746,15 @@ function tick(){
   const step=()=>{
     if(!S.playing)return;
     const p=pos();
+    // AB 循環：音源越過 B 點時跳回 A 點（只在「從 B 前面播到 B」時觸發，手動拖到 B 後面不會被拉回）
+    const ab=abOk();
+    if(S.loop&&ab){
+      if(S.prevP!==null&&S.prevP<ab.b&&p>=ab.b){jumpTo(ab.a);renderTime();raf=requestAnimationFrame(step);return}
+      S.prevP=p;
+    }else S.prevP=null;
     if(S.mode==='buffer'){
       const a=vis();
-      if(!a.seeking&&a.readyState>=2)nudge(a,vidT(p));
+      if(!a.seeking&&a.readyState>=2)nudge(a,vidT(Math.max(0,p-lat())));
       if(a.paused&&!a.ended&&vidT(p)<a.duration)a.play().catch(()=>{});
       if(p>=S.dur-.02)return end();
     }else if(!vK.seeking&&!vV.seeking)nudge(vV,Math.max(0,vK.currentTime+off()));
@@ -611,6 +763,94 @@ function tick(){
   raf=requestAnimationFrame(step);
 }
 vK.addEventListener('ended',()=>{if(S.mode==='element'&&S.playing)end()});
+
+// ===== 速度與 Key =====
+function setSpeed(v){
+  v=clamp(Math.round(v*10)/10,.5,2);
+  if(!S.mode||v===S.speed){renderTK();return}
+  if(S.playing&&S.mode==='buffer'){
+    const now=S.ctx.currentTime;
+    // 以目前位置為新的起點，再改播放速率，不重新起音
+    if(now>=S.t0){S.p0=pos();S.t0=now}
+    for(const s of [S.voice&&S.voice.sk,S.voice&&S.voice.sv])if(s)s.playbackRate.setValueAtTime(v,now);
+  }
+  S.speed=v;
+  if(S.mode==='element'){vK.playbackRate=vV.playbackRate=v}else vis().playbackRate=v;
+  renderTK();updateShift();
+}
+function setKey(k){
+  const s=S.song;if(!s||!S.mode)return;
+  k=clamp(Math.round(k),-6,6);if(k===(s.key||0))return;
+  s.key=k;saveMeta(s);renderTK();updateShift();
+}
+function renderTK(){
+  const k=S.song&&S.song.key||0,ok=!!S.mode;
+  $('spV').textContent=S.speed.toFixed(1)+'x';$('spV').classList.toggle('chg',S.speed!==1);
+  $('kV').textContent=k===0?'原調':(k>0?'+'+k:'−'+(-k));$('kV').classList.toggle('chg',k!==0);
+  for(const id of ['spD','spV','spU','kD','kV','kU'])$(id).disabled=!ok;
+  $('spD').disabled=!ok||S.speed<=.5;$('spU').disabled=!ok||S.speed>=2;
+  $('kD').disabled=!ok||k<=-6;$('kU').disabled=!ok||k>=6;
+}
+$('spD').addEventListener('click',()=>setSpeed(S.speed-.1));
+$('spU').addEventListener('click',()=>setSpeed(S.speed+.1));
+$('spV').addEventListener('click',()=>setSpeed(1));
+$('kD').addEventListener('click',()=>setKey((S.song&&S.song.key||0)-1));
+$('kU').addEventListener('click',()=>setKey((S.song&&S.song.key||0)+1));
+$('kV').addEventListener('click',()=>setKey(0));
+
+// ===== AB 段落循環 =====
+const abOf=()=>{const s=S.song;if(!s)return null;if(!s.ab)s.ab={a:null,b:null};return s.ab};
+// 兩點都設好、而且 B 在 A 之後至少 0.2 秒才算有效
+function abOk(){const ab=abOf();return ab&&ab.a!=null&&ab.b!=null&&ab.b-ab.a>=.2?ab:null}
+const heard=()=>Math.max(0,pos()-lat());
+function setAB(which,t){
+  const s=S.song,ab=abOf();if(!s||!S.mode)return;
+  t=Math.round(clamp(t,0,Math.max(0,S.dur-.05))*1000)/1000;
+  ab[which]=t;
+  // 設反了就自動對調
+  if(ab.a!=null&&ab.b!=null&&ab.a>ab.b){const x=ab.a;ab.a=ab.b;ab.b=x}
+  if(S.loop&&!abOk())S.loop=false;
+  saveMeta(s,true);renderAB();
+}
+function setLoop(on){
+  if(on&&!abOk()){$('markHint').textContent='請先設好 A 點和 B 點，B 要在 A 後面';S.loop=false;renderAB();return}
+  S.loop=on;S.prevP=null;renderAB();
+  // 開啟時如果目前位置不在 A 到 B 之間，直接跳到 A
+  if(on&&S.playing){const ab=abOk(),p=pos();if(p<ab.a||p>=ab.b)jumpTo(ab.a)}
+}
+function renderAB(force){
+  const s=S.song,ab=abOf(),ok=!!S.mode,v=abOk();
+  for(const id of ['setA','setB','loopBtn','aIn','bIn','abSec','abClr'])$(id).disabled=!ok;
+  $('loopBtn').setAttribute('aria-pressed',!!(S.loop&&v));$('loopBtn').textContent=S.loop&&v?'開':'關';
+  if(force||document.activeElement!==$('aIn'))$('aIn').value=ab&&ab.a!=null?fmtMs(ab.a):'';
+  if(force||document.activeElement!==$('bIn'))$('bIn').value=ab&&ab.b!=null?fmtMs(ab.b):'';
+  $('setA').classList.toggle('chg',!!(ab&&ab.a!=null));$('setB').classList.toggle('chg',!!(ab&&ab.b!=null));
+  const band=$('ab');
+  if(v&&S.dur){
+    const fa=v.a/S.dur,fb=v.b/S.dur;
+    band.style.display='block';band.style.left=`calc(9px + (100% - 18px) * ${fa})`;band.style.width=`calc((100% - 18px) * ${fb-fa})`;
+    band.classList.toggle('on',S.loop);
+  }else band.style.display='none';
+  const ms=s?s.markers:[];
+  $('abSec').innerHTML='<option value="">用記號選一段來循環…</option>'+ms.map((m,i)=>{const nx=ms[i+1];return `<option value="${i}">${esc(m.label)}（${fmtMs(m.t)} 到 ${nx?esc(nx.label):'結尾'}）</option>`}).join('');
+}
+$('setA').addEventListener('click',()=>setAB('a',heard()));
+$('setB').addEventListener('click',()=>setAB('b',heard()));
+$('loopBtn').addEventListener('click',()=>setLoop(!S.loop));
+for(const w of ['a','b'])$(w+'In').addEventListener('change',e=>{
+  const v=e.target.value.trim(),ab=abOf();if(!ab)return;
+  if(v===''){ab[w]=null;if(!abOk())S.loop=false;saveMeta(S.song,true);renderAB();return}
+  const t=parseT(v);
+  if(t===null||t<0||t>S.dur){e.target.classList.add('bad');setTimeout(()=>e.target.classList.remove('bad'),1200);e.target.blur();renderAB();return}
+  setAB(w,t);renderAB(true);
+});
+$('abSec').addEventListener('change',e=>{
+  const s=S.song,i=e.target.value;if(!s||i==='')return;
+  const ms=s.markers,m=ms[+i],nx=ms[+i+1],ab=abOf();
+  ab.a=m.t;ab.b=nx?nx.t:Math.max(m.t,S.dur-.05);
+  saveMeta(s,true);setLoop(true);e.target.value='';
+});
+$('abClr').addEventListener('click',()=>{const ab=abOf();if(!ab)return;ab.a=ab.b=null;S.loop=false;saveMeta(S.song,true);renderAB()});
 
 // ===== 人聲開關 =====
 let bt;
@@ -646,7 +886,7 @@ function renderSongInfo(){
   const s=S.song;
   $('lyrTitle').textContent=s?s.name:'歌詞';
   const o=s?s.off||0:0;$('off').value=o;$('offOut').textContent=o+' ms';
-  renderLyrics();renderMarks();
+  renderLyrics();renderMarks();renderTK();
   $('empty').style.display=s?'none':'';
 }
 
@@ -671,12 +911,13 @@ function renderMarks(){
   $('marks').innerHTML=S.dur?ms.map(m=>`<button class="mk" data-id="${esc(m.id)}" style="left:${clamp(m.t/S.dur*100,0,100)}%" title="${esc(m.label)} ${fmtMs(m.t)}">${esc(m.label)}</button>`).join(''):'';
   $('mlist').innerHTML=ms.map((m,i)=>`<li data-id="${esc(m.id)}"><input type="text" class="ml" list="presetList" value="${esc(m.label)}" aria-label="第 ${i+1} 個記號名稱"><input type="text" class="mt" inputmode="decimal" value="${fmtMs(m.t)}" aria-label="第 ${i+1} 個記號時間"><button class="go">${i<9?(i+1)+' ':''}跳</button><button class="now" title="把這個記號移到目前播放位置">對準目前</button><button class="del">刪除</button></li>`).join('');
   $('mEmpty').style.display=ms.length?'none':'';
+  renderAB();
 }
 function findM(id){return S.song&&S.song.markers.find(m=>m.id===id)}
 function addMarker(label){
   const s=S.song;
   if(!s||!S.mode){$('markHint').textContent='請先載入一首歌';return}
-  s.markers.push({id:uid('m'),t:Math.round(pos()*1000)/1000,label:label||'記號'});
+  s.markers.push({id:uid('m'),t:Math.round(Math.max(0,pos()-lat())*1000)/1000,label:label||'記號'});
   sortM(s);saveMeta(s);renderMarks();renderList();
 }
 $('presets').innerHTML=PRE.map(p=>`<button data-p="${p}">＋ ${p}</button>`).join('')+'<button data-p="">＋ 自訂</button>';
@@ -868,6 +1109,13 @@ addEventListener('keydown',e=>{
   else if(k==='v'||k==='V')toggleVocal();
   else if(k==='m'||k==='M')addMarker('記號');
   else if(k==='l'||k==='L')setLyrVisible(!S.set.lyr);
+  else if(k==='-'||k==='_')setSpeed(S.speed-.1);
+  else if(k==='='||k==='+')setSpeed(S.speed+.1);
+  else if(k==='a'||k==='A')setAB('a',heard());
+  else if(k==='b'||k==='B')setAB('b',heard());
+  else if(k==='r'||k==='R')setLoop(!S.loop);
+  else if(k==='[')setKey((S.song&&S.song.key||0)-1);
+  else if(k===']')setKey((S.song&&S.song.key||0)+1);
   else if(/^[1-9]$/.test(k)){const m=S.song&&S.song.markers[+k-1];if(m)jumpMarker(m)}
   else if((k==='ArrowRight'||k==='ArrowLeft')&&t.type!=='range'){e.preventDefault();seek(pos()+(k==='ArrowRight'?5:-5))}
   else if(k==='n'||k==='N'){if(S.cur<S.songs.length-1)loadSong(S.cur+1,true)}
