@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一起來做家事（樣品）</title>
+<style>
+:root{--fs:17px;--p:#6F9CC6;--pd:#46739F;--pl:#DEE2E9;--bd:#A4C4D8;--bg:#F4F7FA;--tx:#2C2C2A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:var(--fs)/1.7 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--tx);-webkit-text-size-adjust:100%}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pd);outline-offset:2px}
+.top{background:var(--pd);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-size:14px}
+.top button{background:none;border:0;border-radius:6px;min-width:38px;min-height:36px;font-weight:700;color:#fff}.top button[aria-pressed=true]{background:#fff;color:var(--pd)}
+header{background:var(--pd);color:#fff;text-align:center;padding:10px 16px 18px}header h1{font-size:1.3em;line-height:1.5}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;justify-content:center}
+nav button{flex:1;max-width:220px;min-height:52px;background:none;border:0;border-bottom:4px solid transparent;font-weight:700}nav button[aria-selected=true]{border-color:var(--pd);color:var(--pd)}
+main{max-width:980px;margin:0 auto;padding:14px 10px 120px}.hi{margin:0 4px 10px}
+.done{background:#fff;border:2px solid var(--pd);border-radius:12px;padding:14px;text-align:center;margin-bottom:12px}.done b{display:block;color:var(--pd);font-size:1.15em}.done:empty{display:none}
+.grid{display:grid;gap:10px}.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 15px}.card h2{font-size:1.05em}
+.team{margin:2px 0 8px;overflow-wrap:anywhere}.saved{background:var(--pl);border-radius:8px;padding:8px 14px;margin:8px 0}.saved small{display:block;font-size:.85em}.saved b{font-size:1.12em}.saved.no{background:#FFF3CD}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.b{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--pd);background:#fff;color:var(--pd);font-weight:700}.b.main{background:var(--pd);color:#fff}.b.red{border-color:#B3261E;color:#B3261E}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin:8px 0}label{display:block;font-size:.92em}
+select,input[type=text],input[type=tel],textarea{width:100%;min-height:48px;margin-top:2px;background:#fff;border:1px solid #7E8FA3;border-radius:8px;padding:6px 10px}select:disabled{background:#EEF2F6;color:#5F6B7A;opacity:1}
+fieldset{border:0}legend{font-weight:700;margin-bottom:6px}.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}
+.slot{display:flex;align-items:center;gap:10px;min-height:50px;border:1px solid var(--bd);border-radius:8px;padding:4px 12px;background:#fff;font-size:1em}.slot input{width:22px;height:22px;accent-color:var(--pd)}.slot:has(:checked){background:var(--pl);border-color:var(--pd)}
+.form{display:grid;gap:14px}.err{color:#B3261E}.err:empty{display:none}
+table{width:100%;border-collapse:collapse;background:#fff}th{background:var(--pl)}th,td{border:1px solid var(--bd);padding:10px;text-align:left;vertical-align:top}th{text-align:center}td:first-child{text-align:center;white-space:nowrap;font-weight:700}
+.st b{color:var(--pd)}.open{color:#2C2C2A}.area{display:none}
+@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}main{padding-top:20px}}
+@media(max-width:759px){table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:10px;background:#fff}td{border:0;border-top:1px solid var(--bd)}td:first-child{background:var(--pl);border-top:0;text-align:left}.area{display:block;font-size:.88em;font-weight:700}table{background:none}}
+</style></head><body>
+<div class="top"><span>樣品：資料為虛構，不會送出</span><span role="group" aria-label="字級"><button data-f="15">小</button><button data-f="17" aria-pressed="true">中</button><button data-f="20">大</button></span></div>
+<header><h1>一起來做家事</h1><p>我們的家，一起照顧</p></header>
+<nav role="tablist"><button role="tab" data-t="mine">我的場次</button><button role="tab" data-t="all">場次查詢</button><button role="tab" data-t="new">我要認領</button></nav>
+<main id="m"></main>
+<script>
+const W='日一二三四五六',H={0:[[750,1050]]};[2,3,4,5,6].forEach(d=>H[d]=[[540,720],[810,1050]]);
+const T=m=>String(m/60|0).padStart(2,0)+':'+String(m%60).padStart(2,0),D=(s,n)=>{const d=new Date(s+'T00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const md=s=>+s.slice(5,7)+'/'+ +s.slice(8),dow=s=>new Date(s+'T00:00Z').getUTCDay(),dt=s=>md(s)+'（'+W[dow(s)]+'）',rg=s=>md(s)+'～'+md(D(s,6));
+const shut=d=>['2027-02-04','2027-02-05'].includes(d)||(d>='2027-02-07'&&d<='2027-02-10');
+const times=d=>shut(d)?[]:(H[dow(d)]||[]).flatMap(([a,b])=>{const o=[];for(let m=a;m<=b-60;m+=30)o.push(T(m));return o});
+const ME={name:'王小美',team:'範例小組',phone:'0912345678'},S=[];for(let i=0;i<13;i++)for(const a of ['大堂','副堂'])S.push({s:D('2027-01-03',7*i),a});
+const put=(i,o)=>Object.assign(S[i],o),g1={who:'王小美',team:'範例小組',mem:'李大明、陳小華、林小安'};
+put(0,{...g1,d:'2027-01-09',t:'10:00'});put(1,{...g1,d:'2027-01-09',t:'10:00'});put(12,{...g1});put(2,{who:'張小強',team:'測試小組',mem:'吳一一、周二二',d:'2027-01-16',t:'14:00'});put(5,{who:'黃大同',team:'示範家庭',mem:'黃小同'});
+const m=document.getElementById('m'),esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');let tab='mine',msg='',ed=null;
+const when=x=>x.d?dt(x.d)+x.t:'還沒選打掃時間';
+const picker=(s,d='',t='')=>`<div class="row"><label>日期<select data-day><option value="">請選擇</option>${[0,1,2,3,4,5,6].map(i=>D(s,i)).filter(x=>times(x).length).map(x=>`<option value="${x}" ${x===d?'selected':''}>${dt(x)}</option>`).join('')}</select></label><label>開始時間<select data-time ${d?'':'disabled'}><option value="">${d?'請選擇':'先選日期'}</option>${d?times(d).map(x=>`<option ${x===t?'selected':''}>${x}</option>`).join(''):''}</select></label></div>`;
+function mine(){const k={};S.filter(x=>x.who===ME.name).forEach(x=>(k[x.s]=k[x.s]||[]).push(x));
+ return `<p class="hi"><b>${ME.name} 平安！</b>這裡是你認領的場次。</p><div class="grid two">`+Object.keys(k).map(s=>{const x=k[s][0];
+ return `<section class="card" data-s="${s}"><h2>${rg(s)}　${k[s].map(y=>y.a).join('、')}</h2><p class="team">參與名單：${esc(x.who+'、'+x.mem)}</p>`+(ed===s+'t'?picker(s,x.d,x.t)+`<p class="err"></p><div class="acts"><button class="b main" data-a="saveT">儲存時間</button><button class="b" data-a="no">先不改</button></div>`:
+ ed===s+'m'?`<label>參與名單（一行一位，不含你自己）<textarea rows="5">${esc(x.mem.split('、').join('\n'))}</textarea></label><div class="acts" style="margin-top:8px"><button class="b main" data-a="saveM">儲存名單</button><button class="b" data-a="no">先不改</button></div>`:
+ ed===s+'c'?`<p class="saved no">確定取消 ${rg(s)} 嗎？取消後會開放給其他人認領。</p><div class="acts"><button class="b red" data-a="cancel">確定取消</button><button class="b" data-a="no">保留這一場</button></div>`:
+ `<div class="saved ${x.d?'':'no'}"><small>${x.d?'打掃時間已登記':'請選擇打掃時間'}</small><b>${when(x)}</b></div><div class="acts"><button class="b ${x.d?'':'main'}" data-a="t">${x.d?'更改時間':'選擇時間'}</button><button class="b" data-a="m">更新名單</button><button class="b red" data-a="c">取消場次</button></div>`)+'</section>'}).join('')+'</div>'+(Object.keys(k).length?'':'<p class="hi">你目前沒有認領場次。</p>')}
+function all(){return `<p class="hi">2027 第一季認領狀況，粗體是主要聯絡人。</p><table><thead><tr><th>場次</th><th>大堂區域</th><th>副堂區域</th></tr></thead><tbody>`+S.filter(x=>x.a==='大堂').map(x=>`<tr><td>${rg(x.s)}</td>`+['大堂','副堂'].map(a=>{const y=S.find(z=>z.s===x.s&&z.a===a);return `<td><span class="area">${a}區域</span>`+(y.who?`<div class="st">${esc(y.team)}<br><b>${esc(y.who)}</b>、${esc(y.mem)}<br>打掃時間：${y.d?when(y):'尚未登記'}</div>`:`<button class="b" data-go="${y.s}|${a}">可以認領</button>`)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>'}
+let want=null;function neu(){return `<div class="form card"><fieldset class="wide"><legend>1. 選擇場次（可以選多場）</legend><div class="slots">${S.map((x,i)=>x.who?'':`<label class="slot"><input type="checkbox" value="${i}" ${want===x.s+'|'+x.a?'checked':''}>${rg(x.s)}　${x.a}</label>`).join('')}</div></fieldset><div class="wide" id="tm"></div>
+<label><b>3. 小組或團契</b>（選填）<input type="text" id="team" value="${ME.team}"></label><label><b>4. 手機</b>（只供教會同工聯繫）<input type="tel" id="ph" value="${ME.phone}"></label>
+<label class="wide"><b>5. 參與名單</b>（一行一位，不含你自己）<textarea id="mem" rows="4"></textarea></label><p class="err wide"></p><button class="b main wide" data-a="claim" style="min-height:52px">確認認領</button></div>`}
+function weeks(){const ids=[...m.querySelectorAll('.slot input:checked')].map(x=>+x.value),k=[...new Set(ids.map(i=>S[i].s))],old={};m.querySelectorAll('#tm [data-s]').forEach(e=>old[e.dataset.s]=[e.querySelector('[data-day]').value,e.querySelector('[data-time]').value]);
+ document.getElementById('tm').innerHTML=k.length?'<p><b>2. 選擇每一場的打掃時間</b>（還不確定可以先空著）</p><div class="grid two">'+k.map(s=>`<div data-s="${s}"><b>${rg(s)}</b>${picker(s,...(old[s]||[]))}</div>`).join('')+'</div>':''}
+function draw(focus){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));m.innerHTML=`<div class="done" role="status" tabindex="-1">${msg}</div>`+({mine,all,new:neu})[tab]();if(tab==='new')weeks();if(focus){scrollTo(0,0);m.firstChild.focus()}msg=''}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;ed=want=null;draw()}};
+document.querySelector('.top').onclick=e=>{const f=e.target.dataset.f;if(f){document.documentElement.style.setProperty('--fs',f+'px');document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===e.target))}};
+m.onchange=e=>{if(e.target.matches('.slot input'))weeks();if(e.target.matches('[data-day]')){const t=e.target.closest('.row').querySelector('[data-time]'),v=t.value,d=e.target.value,o=d?times(d):[];t.disabled=!d;t.innerHTML=`<option value="">${d?'請選擇':'先選日期'}</option>`+o.map(x=>`<option>${x}</option>`).join('');t.value=o.includes(v)?v:''}};
+m.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){want=b.dataset.go;tab='new';return draw(true)}const a=b.dataset.a,c=b.closest('[data-s]'),s=c&&c.dataset.s,my=()=>S.filter(x=>x.s===s&&x.who===ME.name),ok=(t,u)=>{msg=`<b>✓ ${t}</b>${u}`;ed=null;tab='mine';draw(true)};
+ if('tmc'.includes(a)){ed=s+a;draw()}else if(a==='no'){ed=null;draw()}
+ else if(a==='saveT'){const d=c.querySelector('[data-day]').value,t=c.querySelector('[data-time]').value;if(!d||!t)return c.querySelector('.err').textContent='請選擇日期和開始時間';my().forEach(x=>{x.d=d;x.t=t});ok('時間已儲存',rg(s)+'：'+dt(d)+t)}
+ else if(a==='saveM'){const v=c.querySelector('textarea').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).join('、');my().forEach(x=>x.mem=v);ok('名單已更新',rg(s))}
+ else if(a==='cancel'){my().forEach(x=>['who','team','mem','d','t'].forEach(k=>delete x[k]));ok('已取消這一場',rg(s))}
+ else if(a==='claim'){const er=m.querySelector('.form .err'),ids=[...m.querySelectorAll('.slot input:checked')].map(x=>+x.value),q=i=>document.getElementById(i).value.trim();if(!ids.length)return er.textContent='請至少選擇一個場次';if(!/^09\d{8}$/.test(q('ph')))return er.textContent='請填寫 10 碼手機號碼';
+  const tm={};let bad;m.querySelectorAll('#tm [data-s]').forEach(x=>{const v=[x.querySelector('[data-day]').value,x.querySelector('[data-time]').value];if(!v[0]!==!v[1])bad=1;tm[x.dataset.s]=v});if(bad)return er.textContent='有場次選了日期，還沒選開始時間';
+  const mem=q('mem').split(/\n+/).map(x=>x.trim()).filter(Boolean).join('、');ids.forEach(i=>put(i,{who:ME.name,team:q('team'),mem,d:tm[S[i].s][0],t:tm[S[i].s][1]}));ok('認領完成，謝謝你們！','共 '+ids.length+' 場，已列在下方')}};
+draw();
+</script></body></html>
